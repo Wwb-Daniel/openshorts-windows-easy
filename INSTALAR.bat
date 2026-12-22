@@ -8,7 +8,7 @@ echo   OPENSHORTS - INSTALADOR AUTOMATICO PARA WINDOWS (SIN DOCKER)
 echo ============================================================
 echo.
 
-echo [1/4] Verificando herramientas base (uv y FFmpeg)...
+echo [1/4] Verificando herramientas base (uv, FFmpeg y Deno para YouTube)...
 where uv >nul 2>&1
 if errorlevel 1 (
     echo Instalando uv via winget...
@@ -19,6 +19,12 @@ where ffmpeg >nul 2>&1
 if errorlevel 1 (
     echo Instalando FFmpeg via winget...
     winget install --id Gyan.FFmpeg -e --accept-source-agreements --accept-package-agreements
+)
+
+where deno >nul 2>&1
+if errorlevel 1 (
+    echo Instalando Deno via winget (requerido por yt-dlp para descargas de YouTube)...
+    winget install --id DenoLand.Deno -e --accept-source-agreements --accept-package-agreements
 )
 
 for /f "tokens=2*" %%A in ('reg query "HKCU\Environment" /v Path 2^>nul') do set "USER_PATH=%%B"

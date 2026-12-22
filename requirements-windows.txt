@@ -2,7 +2,7 @@ scenedetect==0.7
 transnetv2-pytorch==1.0.5
 ultralytics==8.4.46
 tqdm==4.67.3
-yt-dlp
+yt-dlp[default]
 faster-whisper==1.2.1
 py3langid==0.2.2
 google-genai==1.75.0

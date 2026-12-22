@@ -1747,6 +1747,7 @@ def _download_youtube_video(url, output_dir=".", on_audio=None, allow_paid=True,
             # entry of the list into the SAME outtmpl (the title is the
             # playlist's), paying for all of them and keeping the last.
             'noplaylist': True,
+            'remote_components': ['ejs:github'],
             'extractor_args': extractor_args,
             'http_headers': {
                 'User-Agent': (
@@ -1924,6 +1925,8 @@ def _download_youtube_video(url, output_dir=".", on_audio=None, allow_paid=True,
         guard = RangedFetchGuard(output_dir) if ranged else None
         final = os.path.join(output_dir, f'{sanitized}.mp4')
         capped_files = None
+        import copy as _copy
+        _hls_info = _copy.deepcopy(info) if (not _generic and info.get('_type', 'video') == 'video' and info.get('formats')) else None
         try:
             with (guard or contextlib.nullcontext()), yt_dlp.YoutubeDL(dl_opts) as ydl:
                 if info.get('_type', 'video') == 'video' and info.get('formats'):
@@ -1934,17 +1937,36 @@ def _download_youtube_video(url, output_dir=".", on_audio=None, allow_paid=True,
             # Only the names: the exception's frames hold the file yt-dlp was
             # writing open until they go.
             capped_files = list(e.files)
-        except Exception:
-            if not (guard and guard.fired):
+        except Exception as _dl_err:
+            if (not _generic and not (guard and guard.fired)
+                    and ("403" in str(_dl_err) or "Forbidden" in str(_dl_err))):
+                print("⚠️ HTTPS DASH stream returned 403 Forbidden — retrying with HLS (m3u8) HD stream...")
+                hls_opts = {
+                    **dl_opts,
+                    'format': (
+                        'bestvideo[protocol=m3u8_native][height<=720][vcodec^=avc1]+bestaudio[ext=m4a]/'
+                        'bestvideo[protocol=m3u8_native][height<=1080][vcodec^=avc1]+bestaudio[ext=m4a]/'
+                        'bestvideo[protocol=m3u8_native][height<=1080]+bestaudio/'
+                        'best[height<=720][ext=mp4]/best[ext=mp4]/best'
+                    ),
+                }
+                with (guard or contextlib.nullcontext()), yt_dlp.YoutubeDL(hls_opts) as ydl_hls:
+                    if _hls_info is not None:
+                        _hls_info.pop('requested_formats', None)
+                        ydl_hls.process_ie_result(_hls_info, download=True)
+                    else:
+                        ydl_hls.download([url])
+            elif not (guard and guard.fired):
                 raise
-            # Ended by the guard: ffmpeg closed the file under its working
-            # name, and to yt-dlp that is a failed download.
-            if not os.path.exists(final) and os.path.exists(final + ".part"):
-                os.replace(final + ".part", final)
-            # yt-dlp counted nothing for a download it calls failed: what is
-            # on disk came through this route (the per-GB ledger reads it).
-            if os.path.exists(final) and not (_dl_bytes["total"] + _dl_bytes["partial"]):
-                _dl_bytes["total"] = os.path.getsize(final)
+            else:
+                # Ended by the guard: ffmpeg closed the file under its working
+                # name, and to yt-dlp that is a failed download.
+                if not os.path.exists(final) and os.path.exists(final + ".part"):
+                    os.replace(final + ".part", final)
+                # yt-dlp counted nothing for a download it calls failed: what is
+                # on disk came through this route (the per-GB ledger reads it).
+                if os.path.exists(final) and not (_dl_bytes["total"] + _dl_bytes["partial"]):
+                    _dl_bytes["total"] = os.path.getsize(final)
         if capped_files is not None:
             import gc
             gc.collect()

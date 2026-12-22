@@ -514,7 +514,16 @@ namespace OpenShortsLauncher
             }
             if (ffmpegExe != null) AppendLog("FFmpeg listo: " + ffmpegExe);
 
-            var extraPath = BuildEnhancedPath(uvExe, ffmpegExe);
+            string denoExe = FindTool("deno.exe");
+            if (denoExe == null)
+            {
+                AppendLog("Instalando Deno via winget (para descargas de YouTube sin error 403)...");
+                await RunCommandAsync("winget", "install --id DenoLand.Deno -e --accept-source-agreements --accept-package-agreements", _appDir, null);
+                denoExe = FindTool("deno.exe");
+            }
+            if (denoExe != null) AppendLog("Deno listo: " + denoExe);
+
+            var extraPath = BuildEnhancedPath(uvExe, ffmpegExe, denoExe);
 
             SetProgress(42);
             AppendLog("[3/5] Instalando Python 3.11 y creando entorno virtual (.venv)...");
@@ -551,7 +560,8 @@ namespace OpenShortsLauncher
             string pyExe = Path.Combine(_appDir, ".venv", "Scripts", "python.exe");
             string uvExe = FindTool("uv.exe");
             string ffmpegExe = FindTool("ffmpeg.exe");
-            string extraPath = BuildEnhancedPath(uvExe, ffmpegExe);
+            string denoExe = FindTool("deno.exe");
+            string extraPath = BuildEnhancedPath(uvExe, ffmpegExe, denoExe);
 
             string activeModel = (_cmbModel.SelectedItem as string) ?? NvidiaModels[0];
             bool hasKey = !string.IsNullOrWhiteSpace(_txtApiKey.Text) || !string.IsNullOrWhiteSpace(DefaultEmbeddedNvidiaKeys);
@@ -759,11 +769,16 @@ namespace OpenShortsLauncher
             return string.Join(";", parts);
         }
 
-        private string BuildEnhancedPath(string uvExe, string ffmpegExe)
+        private string BuildEnhancedPath(params string[] toolExes)
         {
             var dirs = new List<string>();
-            if (!string.IsNullOrEmpty(uvExe)) dirs.Add(Path.GetDirectoryName(uvExe));
-            if (!string.IsNullOrEmpty(ffmpegExe)) dirs.Add(Path.GetDirectoryName(ffmpegExe));
+            if (toolExes != null)
+            {
+                foreach (var exe in toolExes)
+                {
+                    if (!string.IsNullOrEmpty(exe)) dirs.Add(Path.GetDirectoryName(exe));
+                }
+            }
             dirs.Add(BuildRegistryPath());
             return string.Join(";", dirs.Where(d => !string.IsNullOrEmpty(d)));
         }
