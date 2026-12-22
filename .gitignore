@@ -70,3 +70,4 @@ CLAUDE.local.md
 # Rust build output
 osrender/target/
 OpenShorts.exe
+private-build/

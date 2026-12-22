@@ -71,10 +71,21 @@ def _timeout() -> float:
         return DEFAULT_TIMEOUT
 
 
-def _headers() -> dict:
+def _api_keys() -> list:
+    """Ordered list of API keys from LLM_API_KEYS and LLM_API_KEY."""
+    keys = []
+    for raw in ((os.environ.get("LLM_API_KEYS") or ""), (os.environ.get("LLM_API_KEY") or "")):
+        for item in raw.split(","):
+            k = item.strip()
+            if k and k not in keys:
+                keys.append(k)
+    return keys or ["ollama"]
+
+
+def _headers(api_key: Optional[str] = None) -> dict:
     # Ollama ignores the key but the OpenAI client convention (and vLLM with
     # --api-key) wants the header present; "ollama" is the documented placeholder.
-    key = (os.environ.get("LLM_API_KEY") or "ollama").strip()
+    key = (api_key or _api_keys()[0]).strip()
     return {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
 
 
@@ -99,19 +110,25 @@ def _is_format_rejection(resp: httpx.Response) -> bool:
         or "format" in body
 
 
-def generate_json(prompt: str, schema: Type[BaseModel], model: Optional[str] = None,
-                  ) -> Tuple[dict, Optional[dict]]:
-    """One chat completion that must come back as JSON matching ``schema``.
+def fallback_models(primary: str) -> list:
+    """Ordered unique list of models to try: primary first, then LLM_FALLBACK_MODELS."""
+    raw = (os.environ.get("LLM_FALLBACK_MODELS") or "").strip()
+    seen = [primary]
+    for item in raw.split(","):
+        m = item.strip()
+        if m and m not in seen:
+            seen.append(m)
+    return seen
 
-    Returns ``(parsed_dict, cost_analysis)`` in the exact shape
-    ``main._run_gemini_stage`` returns, so the caller does not branch on the
-    provider. Raises on HTTP errors, empty bodies and schema violations; the
-    retry policy lives in the caller, same as for Gemini.
-    """
+
+def _generate_json_single(prompt: str, schema: Type[BaseModel], model: str,
+                          api_key: Optional[str] = None,
+                          ) -> Tuple[dict, Optional[dict]]:
+    """Run one chat completion against a specific model and validate JSON."""
     import gemini_worker  # local import: keeps this module free of the google SDK
 
     url = f"{base_url()}/chat/completions"
-    model = model or model_name()
+    is_nvidia = "integrate.api.nvidia.com" in url.lower()
     messages = [
         {"role": "system", "content": "You answer with a single JSON object and nothing else."},
         {"role": "user", "content": prompt},
@@ -119,10 +136,22 @@ def generate_json(prompt: str, schema: Type[BaseModel], model: Optional[str] = N
     last_rejection: Optional[str] = None
     with _client() as client:
         for fmt in _response_formats(schema):
-            body = {"model": model, "messages": messages, "temperature": 0.2, "stream": False}
+            body = {
+                "model": model,
+                "messages": messages,
+                "temperature": 0.2,
+                "max_tokens": 4096,
+                "stream": False,
+            }
             if fmt is not None:
                 body["response_format"] = fmt
-            resp = client.post(url, json=body, headers=_headers())
+            if is_nvidia and ("nemotron" in model.lower() or "qwen" in model.lower()):
+                # Disable chain-of-thought reasoning tokens so content is never null
+                body["chat_template_kwargs"] = {"enable_thinking": False}
+            resp = client.post(url, json=body, headers=_headers(api_key))
+            if resp.status_code in (400, 422) and "chat_template_kwargs" in body:
+                body.pop("chat_template_kwargs", None)
+                resp = client.post(url, json=body, headers=_headers(api_key))
             if fmt is not None and _is_format_rejection(resp):
                 # The server does not know this response_format flavour; the
                 # next loop iteration asks for a looser one.
@@ -130,12 +159,12 @@ def generate_json(prompt: str, schema: Type[BaseModel], model: Optional[str] = N
                 continue
             if resp.status_code >= 400:
                 raise RuntimeError(
-                    f"LLM server {resp.status_code} from {url}: {resp.text[:300]}")
+                    f"LLM server {resp.status_code} from {url} ({model}): {resp.text[:300]}")
             data = resp.json()
             break
         else:
             raise RuntimeError(
-                f"LLM server rejected every response_format variant: {last_rejection}")
+                f"LLM server rejected every response_format variant ({model}): {last_rejection}")
 
     choices = data.get("choices") or []
     text = ""
@@ -145,15 +174,9 @@ def generate_json(prompt: str, schema: Type[BaseModel], model: Optional[str] = N
         if isinstance(text, list):  # some servers return content parts
             text = "".join(p.get("text", "") for p in text if isinstance(p, dict))
     parsed = gemini_worker._parse_json_response_text(text)
-    # Validate against the same schema Gemini enforces server-side, so a
-    # local model that drops a field fails here with a readable error
-    # (retried by the caller) instead of deep inside the clip pipeline.
     validated = schema.model_validate(parsed).model_dump()
 
     usage = data.get("usage") or {}
-    # A hosted endpoint may report what the call cost: xAI as
-    # ``cost_in_usd_ticks`` (1e-10 USD), OpenRouter as ``cost`` (USD). A local
-    # server reports nothing and costs nothing.
     billed = None
     if usage.get("cost_in_usd_ticks") is not None:
         billed = float(usage["cost_in_usd_ticks"]) * 1e-10
@@ -173,3 +196,28 @@ def generate_json(prompt: str, schema: Type[BaseModel], model: Optional[str] = N
         "local": billed is None,
     }
     return validated, cost
+
+
+def generate_json(prompt: str, schema: Type[BaseModel], model: Optional[str] = None,
+                  ) -> Tuple[dict, Optional[dict]]:
+    """One chat completion that must come back as JSON matching ``schema``.
+
+    Automatically rotates through ``LLM_FALLBACK_MODELS`` and ``LLM_API_KEYS``
+    if the primary model/key rate-limits, times out, or fails schema validation.
+    """
+    primary = model or model_name()
+    candidates = fallback_models(primary)
+    keys = _api_keys()
+    last_err: Optional[Exception] = None
+    for idx, candidate in enumerate(candidates):
+        for k_idx, api_key in enumerate(keys):
+            try:
+                return _generate_json_single(prompt, schema, candidate, api_key=api_key)
+            except Exception as exc:
+                last_err = exc
+                if k_idx + 1 < len(keys):
+                    print(f"⚠️ LLM key #{k_idx + 1} failed on '{candidate}' ({exc}); trying backup key...")
+                    continue
+                if idx + 1 < len(candidates):
+                    print(f"⚠️ LLM model '{candidate}' failed ({exc}); falling back to '{candidates[idx + 1]}'...")
+    raise last_err if last_err is not None else RuntimeError("No LLM model available")

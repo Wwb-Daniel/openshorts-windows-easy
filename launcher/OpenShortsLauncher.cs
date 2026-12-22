@@ -18,7 +18,21 @@ namespace OpenShortsLauncher
         private const string RepoZipUrl = "https://github.com/Wwb-Daniel/openshorts-windows-easy/archive/refs/heads/main.zip";
         private const string AppUrl = "http://127.0.0.1:8000/#app";
         private const string HealthUrl = "http://127.0.0.1:8000/health/ready";
-        private const string GeminiKeyUrl = "https://aistudio.google.com/app/apikey";
+        private const string NvidiaKeyUrl = "https://build.nvidia.com/settings/api-keys";
+        private const string NvidiaBaseUrl = "https://integrate.api.nvidia.com/v1";
+
+        // Optional local-only embedded default key(s), comma-separated (leave empty for public GitHub builds!)
+        private const string DefaultEmbeddedNvidiaKeys = "";
+
+        private static readonly string[] NvidiaModels = new[]
+        {
+            "nvidia/nemotron-3.5-super-vl-120b-a12b",
+            "qwen/qwen4-35b-a3b",
+            "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "moonshotai/kimi-k3.1-pro",
+            "minimaxai/minimax-m3.1-flash",
+            "z-ai/glm-5.3-flash"
+        };
 
         private readonly string _appDir;
         private Process _serverProc;
@@ -27,6 +41,8 @@ namespace OpenShortsLauncher
         private Label _lblTitle;
         private Label _lblSubtitle;
         private Label _lblStatus;
+        private ComboBox _cmbModel;
+        private TextBox _txtApiKey;
         private ProgressBar _progress;
         private RichTextBox _logBox;
         private Button _btnPrimary;
@@ -53,11 +69,13 @@ namespace OpenShortsLauncher
             }
 
             InitUi();
+            LoadSavedSettings();
             RefreshUiState();
             AppendLog("Directorio de trabajo: " + _appDir);
+            AppendLog("Proveedor por defecto: NVIDIA NIM (6 modelos con fallback automatico).");
             if (!IsInstalled())
             {
-                AppendLog("Primera vez detectada. Haz clic en 'Instalar e Iniciar OpenShorts' para configurarlo automaticamente (sin Docker ni Node.js).");
+                AppendLog("Primera vez detectada. Haz clic en 'Instalar e Iniciar OpenShorts' para configurarlo automaticamente.");
             }
             else
             {
@@ -67,26 +85,22 @@ namespace OpenShortsLauncher
 
         private void InitUi()
         {
-            Text = "OpenShorts — Creador de Clips Virales (Windows)";
-            Size = new Size(740, 540);
-            MinimumSize = new Size(680, 480);
+            Text = "OpenShorts — Creador de Clips Virales (NVIDIA NIM Edition)";
+            Size = new Size(760, 600);
+            MinimumSize = new Size(700, 520);
             StartPosition = FormStartPosition.CenterScreen;
             BackColor = Color.FromArgb(14, 14, 18);
             ForeColor = Color.FromArgb(242, 242, 246);
             Font = new Font("Segoe UI", 9.5f);
 
-            try
-            {
-                Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
-            }
-            catch { }
+            try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
 
             var header = new Panel
             {
                 Dock = DockStyle.Top,
-                Height = 86,
+                Height = 82,
                 BackColor = Color.FromArgb(20, 20, 26),
-                Padding = new Padding(20, 14, 20, 12)
+                Padding = new Padding(20, 12, 20, 10)
             };
 
             _lblTitle = new Label
@@ -95,16 +109,16 @@ namespace OpenShortsLauncher
                 Font = new Font("Segoe UI", 16f, FontStyle.Bold),
                 ForeColor = Color.White,
                 AutoSize = true,
-                Location = new Point(20, 14)
+                Location = new Point(20, 12)
             };
 
             _lblSubtitle = new Label
             {
-                Text = "Convierte enlaces de YouTube en clips verticales 9:16 con subtitulos e IA (sin Docker)",
-                Font = new Font("Segoe UI", 9.2f),
+                Text = "Clips verticales 9:16 con subtitulos e IA (NVIDIA NIM multi-modelo con fallback automatico)",
+                Font = new Font("Segoe UI", 9.0f),
                 ForeColor = Color.FromArgb(165, 168, 182),
                 AutoSize = true,
-                Location = new Point(22, 46)
+                Location = new Point(22, 44)
             };
 
             _lblStatus = new Label
@@ -114,41 +128,108 @@ namespace OpenShortsLauncher
                 ForeColor = Color.FromArgb(251, 146, 60),
                 AutoSize = true,
                 Anchor = AnchorStyles.Top | AnchorStyles.Right,
-                Location = new Point(520, 20)
+                Location = new Point(540, 18)
             };
 
             header.Controls.Add(_lblTitle);
             header.Controls.Add(_lblSubtitle);
             header.Controls.Add(_lblStatus);
 
+            var configPanel = new Panel
+            {
+                Dock = DockStyle.Top,
+                Height = 86,
+                BackColor = Color.FromArgb(18, 19, 25),
+                Padding = new Padding(20, 8, 20, 8)
+            };
+
+            var lblModel = new Label
+            {
+                Text = "Modelo IA principal (NVIDIA NIM — rota automaticamente si uno falla):",
+                ForeColor = Color.FromArgb(190, 196, 210),
+                Font = new Font("Segoe UI", 8.6f),
+                AutoSize = true,
+                Location = new Point(20, 8)
+            };
+
+            _cmbModel = new ComboBox
+            {
+                DropDownStyle = ComboBoxStyle.DropDownList,
+                BackColor = Color.FromArgb(28, 30, 38),
+                ForeColor = Color.White,
+                FlatStyle = FlatStyle.Flat,
+                Location = new Point(20, 28),
+                Size = new Size(340, 26),
+                Font = new Font("Consolas", 9.0f)
+            };
+            foreach (var m in NvidiaModels) _cmbModel.Items.Add(m);
+            _cmbModel.SelectedIndex = 0;
+
+            var lblKey = new Label
+            {
+                Text = "NVIDIA API Key (nvapi-...):",
+                ForeColor = Color.FromArgb(190, 196, 210),
+                Font = new Font("Segoe UI", 8.6f),
+                AutoSize = true,
+                Location = new Point(375, 8)
+            };
+
+            _txtApiKey = new TextBox
+            {
+                BackColor = Color.FromArgb(28, 30, 38),
+                ForeColor = Color.White,
+                BorderStyle = BorderStyle.FixedSingle,
+                UseSystemPasswordChar = true,
+                Location = new Point(375, 29),
+                Size = new Size(345, 24),
+                Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right,
+                Font = new Font("Consolas", 9.0f)
+            };
+
+            _btnApiKey = MakeButton("Obtener API Key Gratis en NVIDIA Build", Color.FromArgb(26, 40, 30), Color.FromArgb(134, 239, 172), 280, 24, new Point(375, 57), false);
+            _btnApiKey.Font = new Font("Segoe UI", 8.2f);
+            _btnApiKey.Click += (s, e) => OpenUrl(NvidiaKeyUrl);
+
+            var lblHint = new Label
+            {
+                Text = "Fallback: Nemotron 120B → Qwen4 35B → Lightning 30B → Kimi → MiniMax → GLM",
+                ForeColor = Color.FromArgb(128, 134, 150),
+                Font = new Font("Segoe UI", 7.8f),
+                AutoSize = true,
+                Location = new Point(20, 60)
+            };
+
+            configPanel.Controls.Add(lblModel);
+            configPanel.Controls.Add(_cmbModel);
+            configPanel.Controls.Add(lblKey);
+            configPanel.Controls.Add(_txtApiKey);
+            configPanel.Controls.Add(_btnApiKey);
+            configPanel.Controls.Add(lblHint);
+
             var controlsPanel = new Panel
             {
                 Dock = DockStyle.Top,
-                Height = 108,
+                Height = 82,
                 BackColor = Color.FromArgb(14, 14, 18),
-                Padding = new Padding(20, 12, 20, 8)
+                Padding = new Padding(20, 10, 20, 8)
             };
 
-            _btnPrimary = MakeButton("Instalar e Iniciar OpenShorts", Color.FromArgb(249, 115, 22), Color.White, 235, 40, new Point(20, 12), true);
+            _btnPrimary = MakeButton("Instalar e Iniciar OpenShorts", Color.FromArgb(249, 115, 22), Color.White, 240, 38, new Point(20, 10), true);
             _btnPrimary.Click += async (s, e) => await StartOrInstallAsync();
 
-            _btnStop = MakeButton("Detener", Color.FromArgb(55, 32, 36), Color.FromArgb(252, 165, 165), 100, 40, new Point(265, 12), false);
+            _btnStop = MakeButton("Detener", Color.FromArgb(55, 32, 36), Color.FromArgb(252, 165, 165), 100, 38, new Point(270, 10), false);
             _btnStop.Click += (s, e) => StopServer();
 
-            _btnOpenWeb = MakeButton("Abrir App", Color.FromArgb(34, 36, 46), Color.White, 110, 40, new Point(375, 12), false);
+            _btnOpenWeb = MakeButton("Abrir App", Color.FromArgb(34, 36, 46), Color.White, 110, 38, new Point(380, 10), false);
             _btnOpenWeb.Click += (s, e) => OpenUrl(AppUrl);
 
-            _btnOpenClips = MakeButton("Carpeta Clips", Color.FromArgb(34, 36, 46), Color.White, 115, 40, new Point(495, 12), false);
+            _btnOpenClips = MakeButton("Carpeta Clips", Color.FromArgb(34, 36, 46), Color.White, 120, 38, new Point(500, 10), false);
             _btnOpenClips.Click += (s, e) => OpenClipsFolder();
-
-            _btnApiKey = MakeButton("Obtener Gemini API Key Gratis (Google AI Studio)", Color.FromArgb(26, 28, 36), Color.FromArgb(253, 186, 116), 340, 30, new Point(20, 62), false);
-            _btnApiKey.Font = new Font("Segoe UI", 8.8f, FontStyle.Regular);
-            _btnApiKey.Click += (s, e) => OpenUrl(GeminiKeyUrl);
 
             _progress = new ProgressBar
             {
-                Location = new Point(375, 67),
-                Size = new Size(325, 20),
+                Location = new Point(20, 56),
+                Size = new Size(700, 16),
                 Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right,
                 Style = ProgressBarStyle.Continuous,
                 Minimum = 0,
@@ -160,13 +241,12 @@ namespace OpenShortsLauncher
             controlsPanel.Controls.Add(_btnStop);
             controlsPanel.Controls.Add(_btnOpenWeb);
             controlsPanel.Controls.Add(_btnOpenClips);
-            controlsPanel.Controls.Add(_btnApiKey);
             controlsPanel.Controls.Add(_progress);
 
             var logContainer = new Panel
             {
                 Dock = DockStyle.Fill,
-                Padding = new Padding(20, 4, 20, 18),
+                Padding = new Padding(20, 2, 20, 16),
                 BackColor = Color.FromArgb(14, 14, 18)
             };
 
@@ -177,7 +257,7 @@ namespace OpenShortsLauncher
                 BackColor = Color.FromArgb(9, 9, 13),
                 ForeColor = Color.FromArgb(215, 222, 232),
                 BorderStyle = BorderStyle.FixedSingle,
-                Font = new Font("Consolas", 9.0f),
+                Font = new Font("Consolas", 8.8f),
                 WordWrap = true
             };
 
@@ -185,6 +265,7 @@ namespace OpenShortsLauncher
 
             Controls.Add(logContainer);
             Controls.Add(controlsPanel);
+            Controls.Add(configPanel);
             Controls.Add(header);
 
             FormClosing += (s, e) => StopServer(silent: true);
@@ -201,11 +282,76 @@ namespace OpenShortsLauncher
                 Size = new Size(w, h),
                 Location = loc,
                 Cursor = Cursors.Hand,
-                Font = new Font("Segoe UI", 9.3f, bold ? FontStyle.Bold : FontStyle.Regular)
+                Font = new Font("Segoe UI", 9.2f, bold ? FontStyle.Bold : FontStyle.Regular)
             };
             btn.FlatAppearance.BorderColor = Color.FromArgb(56, 58, 72);
             btn.FlatAppearance.BorderSize = 1;
             return btn;
+        }
+
+        private void LoadSavedSettings()
+        {
+            string savedKey = DefaultEmbeddedNvidiaKeys;
+            string savedModel = NvidiaModels[0];
+            string envPath = Path.Combine(_appDir, ".env");
+            if (File.Exists(envPath))
+            {
+                try
+                {
+                    foreach (var raw in File.ReadAllLines(envPath))
+                    {
+                        var line = raw.Trim();
+                        if (line.StartsWith("LLM_API_KEYS="))
+                        {
+                            var val = line.Substring("LLM_API_KEYS=".Length).Trim();
+                            if (!string.IsNullOrEmpty(val)) savedKey = val;
+                        }
+                        else if (line.StartsWith("LLM_API_KEY=") && string.IsNullOrEmpty(savedKey))
+                        {
+                            var val = line.Substring("LLM_API_KEY=".Length).Trim();
+                            if (!string.IsNullOrEmpty(val) && val != "antigravity-local") savedKey = val;
+                        }
+                        else if (line.StartsWith("LLM_MODEL="))
+                        {
+                            var val = line.Substring("LLM_MODEL=".Length).Trim();
+                            if (!string.IsNullOrEmpty(val)) savedModel = val;
+                        }
+                    }
+                }
+                catch { }
+            }
+            _txtApiKey.Text = savedKey;
+            int idx = Array.IndexOf(NvidiaModels, savedModel);
+            _cmbModel.SelectedIndex = idx >= 0 ? idx : 0;
+        }
+
+        private void SaveEnvWithNvidiaConfig()
+        {
+            Directory.CreateDirectory(_appDir);
+            string selectedModel = (_cmbModel.SelectedItem as string) ?? NvidiaModels[0];
+            var fallbacks = NvidiaModels.Where(m => m != selectedModel).ToArray();
+            string apiKeys = (_txtApiKey.Text ?? "").Trim();
+            if (string.IsNullOrEmpty(apiKeys)) apiKeys = DefaultEmbeddedNvidiaKeys;
+
+            var sb = new StringBuilder();
+            sb.AppendLine("# Configuracion generada por OpenShorts.exe (NVIDIA NIM multi-modelo)");
+            sb.AppendLine("BIND_ADDRESS=127.0.0.1");
+            sb.AppendLine("WHISPER_MODEL=base");
+            sb.AppendLine("WHISPER_DEVICE=cpu");
+            sb.AppendLine("WHISPER_COMPUTE=int8");
+            sb.AppendLine("FFMPEG_ENCODER=x264");
+            if (!string.IsNullOrEmpty(apiKeys))
+            {
+                string firstKey = apiKeys.Split(',')[0].Trim();
+                sb.AppendLine("LLM_PROVIDER=openai");
+                sb.AppendLine("LLM_BASE_URL=" + NvidiaBaseUrl);
+                sb.AppendLine("LLM_MODEL=" + selectedModel);
+                sb.AppendLine("LLM_FALLBACK_MODELS=" + string.Join(",", fallbacks));
+                sb.AppendLine("LLM_API_KEY=" + firstKey);
+                sb.AppendLine("LLM_API_KEYS=" + apiKeys);
+                sb.AppendLine("LLM_TIMEOUT=120");
+            }
+            File.WriteAllText(Path.Combine(_appDir, ".env"), sb.ToString(), new UTF8Encoding(false));
         }
 
         private bool IsInstalled()
@@ -235,6 +381,8 @@ namespace OpenShortsLauncher
             _btnStop.Enabled = running && !_busy;
             _btnOpenWeb.Enabled = running;
             _btnOpenClips.Enabled = Directory.Exists(_appDir);
+            _cmbModel.Enabled = !_busy && !running;
+            _txtApiKey.Enabled = !_busy && !running;
 
             if (_busy)
             {
@@ -266,7 +414,6 @@ namespace OpenShortsLauncher
                 BeginInvoke(new Action(() => SetProgress(pct)));
                 return;
             }
-            _progress.Style = ProgressBarStyle.Continuous;
             _progress.Value = Math.Max(0, Math.Min(100, pct));
         }
 
@@ -301,6 +448,7 @@ namespace OpenShortsLauncher
                     }
                 }
 
+                SaveEnvWithNvidiaConfig();
                 await StartServerAsync();
             }
             catch (Exception ex)
@@ -319,7 +467,6 @@ namespace OpenShortsLauncher
         {
             Directory.CreateDirectory(_appDir);
 
-            // 1. Download source repo if app.py not present
             if (!File.Exists(Path.Combine(_appDir, "app.py")))
             {
                 SetProgress(10);
@@ -342,13 +489,12 @@ namespace OpenShortsLauncher
                 }
             }
 
-            // 2. Ensure uv and ffmpeg exist
             SetProgress(25);
             AppendLog("[2/5] Verificando herramientas base (uv y FFmpeg)...");
             string uvExe = FindTool("uv.exe");
             if (uvExe == null)
             {
-                AppendLog("Instalando uv (gestor rapido de Python) via winget...");
+                AppendLog("Instalando uv via winget...");
                 await RunCommandAsync("winget", "install --id astral-sh.uv -e --accept-source-agreements --accept-package-agreements", _appDir, null);
                 uvExe = FindTool("uv.exe");
             }
@@ -362,63 +508,30 @@ namespace OpenShortsLauncher
             string ffmpegExe = FindTool("ffmpeg.exe");
             if (ffmpegExe == null)
             {
-                AppendLog("Instalando FFmpeg via winget (necesario para renderizar videos)...");
+                AppendLog("Instalando FFmpeg via winget...");
                 await RunCommandAsync("winget", "install --id Gyan.FFmpeg -e --accept-source-agreements --accept-package-agreements", _appDir, null);
                 ffmpegExe = FindTool("ffmpeg.exe");
             }
-            if (ffmpegExe != null)
-            {
-                AppendLog("FFmpeg listo: " + ffmpegExe);
-            }
-            else
-            {
-                AppendLog("AVISO: FFmpeg no fue detectado aun; si falla el render, reinicia tu PC o instala Gyan.FFmpeg.");
-            }
+            if (ffmpegExe != null) AppendLog("FFmpeg listo: " + ffmpegExe);
 
             var extraPath = BuildEnhancedPath(uvExe, ffmpegExe);
 
-            // 3. Create Python 3.11 venv via uv
             SetProgress(42);
             AppendLog("[3/5] Instalando Python 3.11 y creando entorno virtual (.venv)...");
-            if (await RunCommandAsync(uvExe, "python install 3.11", _appDir, extraPath) != 0)
-            {
-                AppendLog("ERROR instalando Python 3.11 con uv.");
-                return false;
-            }
-            if (await RunCommandAsync(uvExe, "venv --python 3.11 .venv", _appDir, extraPath) != 0)
-            {
-                AppendLog("ERROR creando entorno virtual .venv.");
-                return false;
-            }
+            if (await RunCommandAsync(uvExe, "python install 3.11", _appDir, extraPath) != 0) return false;
+            if (await RunCommandAsync(uvExe, "venv --python 3.11 .venv", _appDir, extraPath) != 0) return false;
 
-            // 4. Install CPU PyTorch + Windows requirements
             SetProgress(60);
             string pyExe = Path.Combine(_appDir, ".venv", "Scripts", "python.exe");
-            AppendLog("[4/5] Instalando PyTorch CPU y dependencias de IA (Whisper, MediaPipe, FastAPI)... Puede tardar 3-6 min.");
-            if (await RunCommandAsync(uvExe, "pip install --python \"" + pyExe + "\" --index-url https://download.pytorch.org/whl/cpu torch==2.11.0 torchvision==0.26.0", _appDir, extraPath) != 0)
-            {
-                AppendLog("ERROR instalando PyTorch CPU.");
-                return false;
-            }
-            SetProgress(78);
-            string reqFile = File.Exists(Path.Combine(_appDir, "requirements-windows.txt"))
-                ? "requirements-windows.txt"
-                : "requirements.txt";
-            if (await RunCommandAsync(uvExe, "pip install --python \"" + pyExe + "\" --extra-index-url https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match -r " + reqFile, _appDir, extraPath) != 0)
-            {
-                AppendLog("ERROR instalando dependencias de " + reqFile);
-                return false;
-            }
+            AppendLog("[4/5] Instalando PyTorch CPU y dependencias de IA (Whisper, MediaPipe, FastAPI)...");
+            if (await RunCommandAsync(uvExe, "pip install --python \"" + pyExe + "\" --index-url https://download.pytorch.org/whl/cpu torch==2.11.0 torchvision==0.26.0", _appDir, extraPath) != 0) return false;
 
-            // 5. Setup .env & pre-download yolov8n.pt
+            SetProgress(78);
+            string reqFile = File.Exists(Path.Combine(_appDir, "requirements-windows.txt")) ? "requirements-windows.txt" : "requirements.txt";
+            if (await RunCommandAsync(uvExe, "pip install --python \"" + pyExe + "\" --extra-index-url https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match -r " + reqFile, _appDir, extraPath) != 0) return false;
+
             SetProgress(92);
-            AppendLog("[5/5] Creando .env y descargando modelo ligero de seguimiento facial (yolov8n.pt)...");
-            string envPath = Path.Combine(_appDir, ".env");
-            string envSample = Path.Combine(_appDir, ".env.windows.example");
-            if (!File.Exists(envPath) && File.Exists(envSample))
-            {
-                File.Copy(envSample, envPath, false);
-            }
+            AppendLog("[5/5] Descargando modelo ligero de seguimiento facial (yolov8n.pt)...");
             await RunCommandAsync(pyExe, "-c \"from ultralytics import YOLO; YOLO('yolov8n.pt')\"", _appDir, extraPath);
 
             SetProgress(100);
@@ -440,12 +553,11 @@ namespace OpenShortsLauncher
             string ffmpegExe = FindTool("ffmpeg.exe");
             string extraPath = BuildEnhancedPath(uvExe, ffmpegExe);
 
-            string envPath = Path.Combine(_appDir, ".env");
-            string envSample = Path.Combine(_appDir, ".env.windows.example");
-            if (!File.Exists(envPath) && File.Exists(envSample))
-            {
-                File.Copy(envSample, envPath, false);
-            }
+            string activeModel = (_cmbModel.SelectedItem as string) ?? NvidiaModels[0];
+            bool hasKey = !string.IsNullOrWhiteSpace(_txtApiKey.Text) || !string.IsNullOrWhiteSpace(DefaultEmbeddedNvidiaKeys);
+            AppendLog(hasKey
+                ? "Usando NVIDIA NIM (" + activeModel + ") con 5 modelos de respaldo automatico."
+                : "Sin NVIDIA API Key configurada aun: puedes pegarla arriba o usar una Gemini Key en Settings.");
 
             AppendLog("Iniciando servidor OpenShorts en http://127.0.0.1:8000 ...");
             SetProgress(30);
@@ -495,7 +607,6 @@ namespace OpenShortsLauncher
             {
                 SetProgress(100);
                 AppendLog("OpenShorts listo! Abriendo " + AppUrl + " ...");
-                AppendLog("Recuerda: entra en Settings y pega tu Gemini API Key gratuita para generar clips.");
                 OpenUrl(AppUrl);
             }
             else
@@ -545,10 +656,7 @@ namespace OpenShortsLauncher
                     return resp.StatusCode == HttpStatusCode.OK;
                 }
             }
-            catch
-            {
-                return false;
-            }
+            catch { return false; }
         }
 
         private async Task DownloadFileAsync(string url, string dest)
@@ -575,10 +683,7 @@ namespace OpenShortsLauncher
                 StandardOutputEncoding = Encoding.UTF8,
                 StandardErrorEncoding = Encoding.UTF8
             };
-            if (!string.IsNullOrEmpty(customPath))
-            {
-                psi.EnvironmentVariables["PATH"] = customPath;
-            }
+            if (!string.IsNullOrEmpty(customPath)) psi.EnvironmentVariables["PATH"] = customPath;
             psi.EnvironmentVariables["PYTHONIOENCODING"] = "utf-8";
 
             var proc = new Process { StartInfo = psi, EnableRaisingEvents = true };
@@ -598,7 +703,6 @@ namespace OpenShortsLauncher
 
         private string FindTool(string exeName)
         {
-            // 1. Check current + registry PATH
             string combinedPath = BuildRegistryPath();
             foreach (string dir in combinedPath.Split(';'))
             {
@@ -611,7 +715,6 @@ namespace OpenShortsLauncher
                 catch { }
             }
 
-            // 2. Check WinGet Links & Packages recursively (finds newly installed winget tools immediately)
             string localApp = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
             string[] extraRoots = new[]
             {
@@ -670,8 +773,7 @@ namespace OpenShortsLauncher
             Directory.CreateDirectory(targetDir);
             foreach (string file in Directory.GetFiles(sourceDir))
             {
-                string dest = Path.Combine(targetDir, Path.GetFileName(file));
-                File.Copy(file, dest, true);
+                File.Copy(file, Path.Combine(targetDir, Path.GetFileName(file)), true);
             }
             foreach (string sub in Directory.GetDirectories(sourceDir))
             {

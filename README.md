@@ -8,12 +8,12 @@ Convierte cualquier enlace de **YouTube** (podcasts, entrevistas, streams o vide
 
 ## ⬇️ Descarga directa (Recomendado — 1 solo archivo)
 
-👉 **[Descargar `OpenShorts.exe` desde Releases (v1.0.0)](https://github.com/Wwb-Daniel/openshorts-windows-easy/releases/latest)**
+👉 **[Descargar `OpenShorts.exe` desde Releases (última versión)](https://github.com/Wwb-Daniel/openshorts-windows-easy/releases/latest)**
 
 ### Cómo usarlo en 3 pasos:
 1. Descarga **`OpenShorts.exe`** desde el enlace de arriba y haz doble clic. *(Si Windows SmartScreen pregunta, pulsa "Más información" → "Ejecutar de todas formas", es un ejecutable open source compilado desde [`launcher/OpenShortsLauncher.cs`](./launcher/OpenShortsLauncher.cs)).*
-2. Pulsa **`Instalar e Iniciar OpenShorts`**. La primera vez instala todo automáticamente en `%LOCALAPPDATA%\OpenShorts` (`uv`, `FFmpeg`, Python 3.11, PyTorch CPU, Whisper y MediaPipe) y abre tu navegador en `http://127.0.0.1:8000/#app`.
-3. Entra en **`Settings`** (menú izquierdo), pega tu **Google Gemini API Key gratuita** ([créala aquí en Google AI Studio](https://aistudio.google.com/app/apikey)), vuelve a **`Clip Generator` → `Video URL`**, pega cualquier enlace de YouTube y pulsa **`Generate Clips`**.
+2. Elige tu modelo favorito de **NVIDIA NIM** (incluye **6 modelos** con rotación/fallback automático: `nemotron-3.5-super-vl-120b-a12b`, `qwen/qwen4-35b-a3b`, `nemotron-3.5-lightning-30b-a3b`, `kimi-k3.1-pro`, `minimax-m3.1-flash` y `glm-5.3-flash`), pega tu clave gratuita `nvapi-...` ([créala gratis en NVIDIA Build](https://build.nvidia.com/settings/api-keys)) y pulsa **`Instalar e Iniciar OpenShorts`**.
+3. Se abrirá automáticamente `http://127.0.0.1:8000/#app`: entra en **`Clip Generator` → `Video URL`**, pega cualquier enlace de YouTube y pulsa **`Generate Clips`**. *(También funciona con Gemini API Key en `Settings` si prefieres).*
 
 > La primera vez que proceses un video descargará automáticamente el modelo `faster-whisper` (~145 MB). En CPU un video de 7 minutos tarda unos 5–8 minutos en renderizar todos sus clips.
 
