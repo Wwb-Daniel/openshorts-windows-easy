@@ -5683,16 +5683,24 @@ async def _run_main(job_id, cmd, env, tick=None):
     # per job start. The niceness comes from nice(1), which execs the job in
     # place (same pid, so kill() still reaches main.py).
     nice = _job_nice()
+    is_win = os.name == "nt"
     launch = (["nice", "-n", str(nice), *cmd]
-              if nice and shutil.which("nice") else list(cmd))
+              if (not is_win and nice and shutil.which("nice")) else list(cmd))
+    popen_kwargs = {
+        "stdout": subprocess.PIPE,
+        "stderr": subprocess.STDOUT,  # Merge stderr to stdout
+        "env": {**env, "PYTHONIOENCODING": "utf-8"},
+        "cwd": os.getcwd(),
+    }
+    if is_win:
+        if nice:
+            popen_kwargs["creationflags"] = getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0)
+    elif nice and launch[0] != "nice":
+        popen_kwargs["preexec_fn"] = _lower_priority
     process = await asyncio.to_thread(
         subprocess.Popen,
         launch,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT, # Merge stderr to stdout
-        env=env,
-        cwd=os.getcwd(),
-        preexec_fn=(_lower_priority if nice and launch[0] != "nice" else None),
+        **popen_kwargs,
     )
     # We need to capture logs in a thread because Popen isn't async
     t_log = threading.Thread(target=enqueue_output, args=(process.stdout, job_id))

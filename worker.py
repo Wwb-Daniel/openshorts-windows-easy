@@ -487,7 +487,7 @@ def run_job(job_id, claim):
         proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                 env=job_env(info.get("env"), link=link is not None),
                                 cwd=os.getcwd(),
-                                preexec_fn=(lambda: os.nice(NICE)) if NICE else None)
+                                preexec_fn=(lambda: os.nice(NICE)) if (NICE and os.name != "nt") else None)
         uploader = Uploader(job_id, claim, out_dir, skip=[source] if source else [])
         pending, lock = [], threading.Lock()
         fetched = threading.Event()      # main.py has the source on disk

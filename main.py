@@ -989,7 +989,7 @@ class RangedFetchGuard:
             if not self._done.wait(30.0):
                 for pid in _own_ffmpeg(self.directory):
                     try:
-                        os.kill(pid, signal.SIGKILL)
+                        os.kill(pid, getattr(signal, "SIGKILL", signal.SIGTERM))
                     except OSError:
                         pass
             return
