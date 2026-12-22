@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Make YouTube Shorts (Phone, Desktop, Long Videos)</title>
+<meta name="description" content="How to make YouTube Shorts as of October 2026: the YouTube app camera, uploading a vertical video up to 3 minutes, and cutting Shorts out of long videos.">
+<link rel="canonical" href="https://www.openshorts.app/how-to/make-youtube-shorts">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="icon" type="image/png" href="/logo-openshorts.png">
+<link rel="stylesheet" href="/fonts.css">
+
+<script>
+  window.op = window.op || function () { var n = []; return new Proxy(function () { arguments.length && n.push([].slice.call(arguments)); }, { get: function (t, r) { return "q" === r ? n : function () { n.push([r].concat([].slice.call(arguments))); }; }, has: function (t, r) { return "q" === r; } }); }();
+  window.__osAnalyticsInit = (function () {
+    var started = false;
+    return function () {
+      if (started) return false;
+      var apiUrl = "";
+      var clientId = "";
+      var unset = function (v) { return !v || v.charAt(0) === "%"; };
+      if (unset(apiUrl) || unset(clientId)) return false;
+      var ANALYTICS_HOSTS = /^(www\.)?openshorts\.app$/;
+      if (!ANALYTICS_HOSTS.test(location.hostname)) return false;
+      started = true;
+      window.op("init", {
+        apiUrl: apiUrl,
+        clientId: clientId,
+        trackScreenViews: true,
+        trackOutgoingLinks: true,
+        trackAttributes: true,
+      });
+      var s = document.createElement("script");
+      s.src = "/op1.js";
+      s.defer = true;
+      s.async = true;
+      document.head.appendChild(s);
+      return true;
+    };
+  })();
+  window.__osAnalyticsInit();
+</script>
+
+<script>
+  (function () {
+    try {
+      var K = "os_attrib";
+      if (localStorage.getItem(K)) return;
+      var q = new URLSearchParams(location.search);
+      var r = document.referrer || "";
+      if (r.indexOf(location.origin) === 0) r = "";
+      localStorage.setItem(K, JSON.stringify({
+        referrer: r,
+        landing_path: location.pathname + location.search,
+        utm_source: q.get("utm_source") || "",
+        utm_medium: q.get("utm_medium") || "",
+        utm_campaign: q.get("utm_campaign") || ""
+      }));
+    } catch (e) { /* private mode */ }
+  })();
+</script>
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.openshorts.app/how-to/make-youtube-shorts">
+<meta property="og:title" content="How to Make YouTube Shorts (Phone, Desktop, Long Videos)">
+<meta property="og:description" content="How to make YouTube Shorts as of October 2026: the YouTube app camera, uploading a vertical video up to 3 minutes, and cutting Shorts out of long videos.">
+<meta property="og:image" content="https://www.openshorts.app/og-image.png">
+<meta property="og:site_name" content="OpenShorts">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Make YouTube Shorts (Phone, Desktop, Long Videos)">
+<meta name="twitter:description" content="How to make YouTube Shorts as of October 2026: the YouTube app camera, uploading a vertical video up to 3 minutes, and cutting Shorts out of long videos.">
+<meta name="twitter:image" content="https://www.openshorts.app/og-image.png">
+<style>
+:root{
+  --paper:oklch(13% 0.014 265);--paper2:oklch(16.5% 0.015 265);--paper3:oklch(20% 0.016 265);
+  --ink:oklch(96% 0.006 262);--ink2:oklch(86% 0.01 262);--muted:oklch(64% 0.012 262);
+  --rule:oklch(96% 0.006 262 / .08);--rule2:oklch(96% 0.006 262 / .14);
+  --brass:oklch(76% 0.17 50);--ok:oklch(75% 0.11 150);
+  --display:"Instrument Serif",ui-serif,Georgia,serif;
+  --body:"Geist",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink2);font-family:var(--body);
+  font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--ink2);text-decoration:underline;text-underline-offset:3px;
+  text-decoration-color:var(--rule2)}
+a:hover{color:var(--ink);text-decoration-color:var(--brass)}
+.wrap{max-width:56rem;margin:0 auto;padding:0 1.5rem}
+main{padding:3rem 0 4rem}
+.crumbs{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem}
+.crumbs a{text-decoration:none;color:var(--muted)}
+.crumbs a:hover{color:var(--brass)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2.1rem,4.5vw,3.2rem);
+  line-height:1.08;letter-spacing:-.03em;color:var(--ink);margin:0 0 1rem}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,2.6vw,2rem);
+  line-height:1.15;letter-spacing:-.02em;color:var(--ink);margin:3rem 0 .85rem}
+h3{font-size:1.05rem;font-weight:600;color:var(--ink);margin:2rem 0 .5rem}
+p{margin:0 0 1.1rem}
+.byline{font-size:.8rem;color:var(--muted);border-bottom:1px solid var(--rule);
+  padding-bottom:1.5rem;margin-bottom:2rem}
+.byline .sep{opacity:.4;margin:0 .5rem}
+.shot{margin:1.6rem 0}
+.shot img{width:100%;height:auto;display:block;border:1px solid var(--rule2);border-radius:8px}
+.shot figcaption{font-size:.85rem;color:var(--muted);margin-top:.5rem}
+.video,.diagram{margin:1.6rem 0}
+.video iframe{width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px;display:block;background:var(--paper2)}
+.diagram svg{width:100%;max-width:460px;height:auto;display:block;margin:0 auto}
+.video figcaption,.diagram figcaption{font-size:.85rem;color:var(--muted);margin-top:.5rem}
+.tldr{background:var(--paper2);border:1px solid var(--rule2);border-left:3px solid var(--brass);
+  border-radius:10px;padding:1.4rem 1.5rem;margin:0 0 2.5rem}
+.tldr .label{font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--brass);display:block;margin-bottom:.6rem}
+.tldr p{margin:0 0 .7rem;color:var(--ink2)}
+.tldr p:last-child{margin-bottom:0}
+ul,ol{margin:0 0 1.1rem;padding-left:1.25rem}
+li{margin-bottom:.45rem}
+table{width:100%;border-collapse:collapse;margin:1.25rem 0 1.5rem;font-size:.9rem;
+  display:block;overflow-x:auto;white-space:nowrap}
+@media(min-width:52rem){table{display:table;white-space:normal}}
+.glance table{display:table;white-space:normal;table-layout:fixed;overflow-wrap:break-word}
+.glance th:first-child{width:26%}
+@media(max-width:40rem){.glance table{font-size:.8rem}.glance th,.glance td{padding:.55rem .45rem}}
+th,td{text-align:left;padding:.7rem .9rem;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:.7rem;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);font-weight:500}
+td.os{color:var(--ink)}
+.yes{color:var(--ok)}
+.note{border:1px solid var(--rule2);border-radius:10px;padding:1.1rem 1.25rem;
+  margin:1.5rem 0;background:var(--paper2)}
+.note .label{font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);display:block;margin-bottom:.5rem}
+.note p:last-child{margin-bottom:0}
+.checked{font-family:var(--mono);font-size:.7rem;color:var(--muted);
+  letter-spacing:.05em;margin-bottom:1.5rem}
+.faq dt{font-weight:600;color:var(--ink);margin-top:1.75rem}
+.faq dd{margin:.5rem 0 0}
+.sources{font-size:.85rem;color:var(--muted)}
+.sources li{margin-bottom:.35rem}
+.tm-note{font-size:.8rem;color:var(--muted);margin-top:1.2rem}
+.cluster{display:grid;gap:.75rem;grid-template-columns:1fr;margin:1.25rem 0}
+@media(min-width:40rem){.cluster{grid-template-columns:1fr 1fr}}
+.cluster a{display:block;border:1px solid var(--rule);border-radius:10px;padding:.9rem 1.1rem;
+  text-decoration:none;background:var(--paper2)}
+.cluster a:hover{border-color:var(--rule2)}
+.cluster strong{display:block;color:var(--ink);font-weight:500;margin-bottom:.15rem}
+.cluster span{font-size:.85rem;color:var(--muted)}
+.cta-box{border:1px solid var(--rule2);border-left:3px solid var(--brass);border-radius:10px;
+  background:var(--paper2);padding:1.25rem 1.4rem;margin:2rem 0;
+  display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center;justify-content:space-between}
+.cta-box .copy{flex:1 1 18rem}
+.cta-box .label{font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--brass);display:block;margin-bottom:.4rem}
+.cta-box strong{display:block;font-family:var(--display);font-weight:400;font-size:1.2rem;
+  line-height:1.25;color:var(--ink);margin-bottom:.35rem}
+.cta-box p{margin:0;font-size:.9rem;color:var(--muted)}
+.cta-box .btn{background:var(--brass);color:oklch(17% 0.03 50);padding:.65rem 1.2rem;
+  border-radius:8px;font-size:.9rem;font-weight:500;text-decoration:none;white-space:nowrap}
+.cta-act{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem}
+.cta-micro{font-size:.72rem;color:var(--muted);max-width:18rem;line-height:1.4}
+.best-alts ol{margin:0 0 .4rem}
+.plans .btn-primary{display:inline-block;text-decoration:none;white-space:nowrap}
+.cta-box .btn:hover{color:oklch(17% 0.03 50);filter:brightness(1.06)}
+.lede{font-size:1.05rem;color:var(--ink2);max-width:44rem;margin:0 0 1.5rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tool{background:var(--paper2);border:1px solid var(--rule2);border-radius:14px;padding:1.25rem;margin:0 0 2.5rem}
+.tool-row{display:flex;flex-wrap:wrap;gap:.6rem}
+.tool input[type=url],.tool input[type=text],.tool textarea,.tool select{background:var(--paper);color:var(--ink);
+  border:1px solid var(--rule2);border-radius:9px;padding:.75rem .9rem;font:inherit;font-size:1rem;min-width:0}
+.tool input[type=url]{flex:1 1 20rem}
+.tool textarea{width:100%;resize:vertical;line-height:1.5}
+.tool input:focus-visible,.tool textarea:focus-visible,.tool select:focus-visible,.tool button:focus-visible{
+  outline:2px solid var(--brass);outline-offset:2px}
+.btn-primary{background:var(--brass);color:oklch(17% 0.03 50);border:0;border-radius:9px;padding:.75rem 1.2rem;
+  font:inherit;font-weight:600;font-size:.95rem;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block}
+.btn-primary:disabled{opacity:.55;cursor:wait}
+.btn-ghost,.tool-actions button{background:transparent;color:var(--ink2);border:1px solid var(--rule2);border-radius:8px;
+  padding:.45rem .8rem;font:inherit;font-size:.85rem;cursor:pointer}
+.btn-ghost:hover,.tool-actions button:hover{border-color:var(--brass);color:var(--ink)}
+.tool-hint{font-size:.85rem;color:var(--muted);margin:.7rem 0 0}
+.tool-status{margin-top:1rem;font-size:.95rem}
+.tool-status[data-kind=error]{color:oklch(75% 0.15 25)}
+.tool-status[data-kind=busy]{color:var(--muted)}
+.tool-status[data-kind=warn]{border:1px solid var(--rule2);border-left:3px solid var(--brass);border-radius:10px;padding:1rem 1.1rem;background:var(--paper)}
+.tool-status[data-kind=warn] p{margin:0 0 .7rem}
+.tool-meta{margin:1.2rem 0 .6rem}
+.tool-meta strong{display:block;color:var(--ink);font-weight:500}
+.tool-meta span{font-size:.82rem;color:var(--muted)}
+.tool-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.8rem}
+.tool-actions label{font-size:.85rem;color:var(--muted);display:flex;gap:.35rem;align-items:center}
+.tool-actions select{padding:.45rem .6rem;font-size:.85rem;max-width:14rem}
+.transcript{max-height:26rem;overflow:auto;background:var(--paper);border:1px solid var(--rule);border-radius:10px;
+  padding:.9rem 1rem;font-size:.92rem;line-height:1.55}
+.transcript p{margin:0 0 .35rem}
+.transcript .ts{font-family:var(--mono);font-size:.75rem;color:var(--brass);text-decoration:none;margin-right:.35rem}
+.cta-inline{display:flex;flex-wrap:wrap;gap:.75rem 1rem;align-items:center;justify-content:space-between;
+  margin-top:1rem;padding-top:1rem;border-top:1px solid var(--rule)}
+.cta-inline p{margin:0;font-size:.9rem;color:var(--muted);flex:1 1 18rem}
+.modes{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .9rem;border:0;padding:0}
+.modes label{border:1px solid var(--rule2);border-radius:999px;padding:.4rem .95rem;font-size:.9rem;cursor:pointer;color:var(--ink2)}
+.modes input{position:absolute;opacity:0}
+.modes label:has(input:checked){background:var(--brass);color:oklch(17% 0.03 50);border-color:var(--brass)}
+.modes label:has(input:focus-visible){outline:2px solid var(--brass);outline-offset:2px}
+.field{display:block;margin:0 0 .8rem}
+.field span{display:block;font-size:.8rem;color:var(--muted);margin-bottom:.3rem}
+.field input{width:100%}
+.out{margin-top:1.2rem}
+.out-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:.85rem;color:var(--muted);margin-bottom:.6rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{background:var(--paper);border:1px solid var(--rule2);color:var(--ink2);border-radius:999px;padding:.3rem .75rem;font:inherit;font-size:.85rem;cursor:pointer}
+.chip:hover{border-color:var(--brass)}
+.title-list{padding:0;list-style:none;margin:0}
+.title-opt{width:100%;display:grid;grid-template-columns:1fr auto;gap:.1rem 1rem;text-align:left;background:var(--paper);
+  border:1px solid var(--rule);border-radius:9px;padding:.65rem .85rem;margin-bottom:.4rem;font:inherit;color:var(--ink);cursor:pointer}
+.title-opt:hover{border-color:var(--brass)}
+.title-opt .meta{grid-column:1;font-size:.75rem;color:var(--muted)}
+.title-opt .cp{grid-row:1/3;grid-column:2;align-self:center;font-size:.8rem;color:var(--muted)}
+.desc-out{min-height:16rem}
+.drop{display:block;border:1.5px dashed var(--rule2);border-radius:12px;padding:1.6rem 1rem;text-align:center;cursor:pointer;background:var(--paper)}
+.drop[data-over]{border-color:var(--brass)}
+.drop strong{display:block;color:var(--ink);font-weight:500}
+.drop small{color:var(--muted)}
+.opts{display:grid;gap:.9rem;grid-template-columns:1fr;margin:1rem 0}
+@media(min-width:40rem){.opts{grid-template-columns:1fr 1fr}}
+.opts fieldset{border:0;padding:0;margin:0}
+.opts legend{font-size:.8rem;color:var(--muted);margin-bottom:.35rem}
+.progress{height:6px;background:var(--paper);border-radius:99px;overflow:hidden;margin-top:1rem}
+.progress span{display:block;height:100%;width:0;background:var(--brass);transition:width .2s}
+.vc-result{display:grid;gap:1rem;grid-template-columns:1fr;align-items:start;margin-top:1.2rem}
+@media(min-width:40rem){.vc-result{grid-template-columns:14rem 1fr}}
+.vc-result video{width:100%;max-height:26rem;background:#000;border-radius:10px}
+.tools-grid{display:grid;gap:.9rem;grid-template-columns:1fr;margin:1.5rem 0 2.5rem}
+@media(min-width:44rem){.tools-grid{grid-template-columns:1fr 1fr 1fr}}
+.tools-grid a{display:block;border:1px solid var(--rule2);border-radius:12px;padding:1.1rem 1.2rem;text-decoration:none;background:var(--paper2)}
+.tools-grid a:hover{border-color:var(--brass)}
+.tools-grid strong{display:block;color:var(--ink);font-weight:500;margin-bottom:.3rem}
+.tools-grid span{font-size:.88rem;color:var(--muted)}
+[hidden]{display:none!important}
+footer.site{border-top:1px solid var(--rule);padding:2.5rem 0;font-size:.85rem;color:var(--muted)}
+footer.site a{color:var(--muted)}
+footer.site .cols{display:grid;gap:1.5rem 2rem;grid-template-columns:repeat(auto-fill,minmax(11.5rem,1fr));margin-bottom:1.75rem}
+footer.site .col-title{font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin:0 0 .6rem}
+footer.site ul{list-style:none;padding:0;margin:0}
+footer.site li{margin:0 0 .4rem}
+footer.site .more{margin:0 0 1rem;line-height:1.9}
+footer.site .more a{margin-right:.9rem;white-space:nowrap}
+
+.osn{position:sticky;top:0;z-index:50;background:oklch(13% 0.014 265);border-bottom:1px solid oklch(96% 0.006 262 / .08);
+  font-family:"Geist",ui-sans-serif,system-ui,-apple-system,sans-serif;font-size:.875rem;line-height:1.4}
+.osn *{box-sizing:border-box}
+.osn a{text-decoration:none}
+.osn-bar{max-width:72rem;margin:0 auto;padding:0 1.5rem;height:4rem;display:flex;align-items:center;gap:1.5rem;position:relative}
+.osn-brand{display:flex;align-items:center;gap:.6rem;font-family:"Instrument Serif",ui-serif,Georgia,serif;font-size:1.25rem;
+  letter-spacing:-.01em;color:oklch(96% 0.006 262);text-transform:lowercase;white-space:nowrap;flex-shrink:0}
+.osn-brand img{width:28px;height:28px;display:block}
+.osn-menu{flex:1;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;min-width:0}
+.osn-list{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:1.4rem}
+.osn-item{margin:0;position:relative}
+.osn-top,.osn-dd>summary,.osn-login{color:oklch(64% 0.012 262);text-transform:lowercase;white-space:nowrap;cursor:pointer;transition:color .15s}
+.osn-top:hover,.osn-dd>summary:hover,.osn-dd[open]>summary,.osn-login:hover{color:oklch(96% 0.006 262)}
+.osn-top:focus-visible,.osn-dd>summary:focus-visible,.osn-login:focus-visible,.osn-cta:focus-visible,.osn-brand:focus-visible,
+.osn-panel a:focus-visible{outline:2px solid oklch(76% 0.17 50);outline-offset:3px;border-radius:4px}
+.osn-dd>summary{list-style:none;display:flex;align-items:center;gap:.3rem;user-select:none}
+.osn-dd>summary::-webkit-details-marker{display:none}
+.osn-chev{transition:transform .15s;opacity:.8}
+.osn-dd[open] .osn-chev{transform:rotate(180deg)}
+.osn-gh{display:flex;align-items:center}
+.osn-gh-label{display:none}
+.osn-panel{list-style:none;margin:0;padding:.4rem;position:absolute;top:calc(100% + 1.1rem);left:-.9rem;min-width:16rem;
+  background:oklch(16.5% 0.015 265);border:1px solid oklch(96% 0.006 262 / .14);border-radius:10px;
+  box-shadow:0 18px 40px -12px rgb(0 0 0 / .6)}
+.osn-panel li{margin:0}
+.osn-panel a{display:block;padding:.5rem .7rem;border-radius:7px;color:oklch(86% 0.01 262);text-transform:lowercase;white-space:nowrap}
+.osn-panel a:hover{background:oklch(20% 0.016 265);color:oklch(96% 0.006 262)}
+.osn-panel small{display:block;font-size:.75rem;color:oklch(64% 0.012 262)}
+.osn-cta{background:oklch(76% 0.17 50);color:oklch(17% 0.03 50);padding:.5rem 1.1rem;border-radius:8px;font-weight:500;
+  white-space:nowrap;text-transform:lowercase;flex-shrink:0;transition:filter .15s}
+.osn-cta:hover{filter:brightness(1.08);color:oklch(17% 0.03 50)}
+.osn-toggle{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;margin:0}
+.osn-burger{display:none;color:oklch(86% 0.01 262);cursor:pointer;padding:.4rem;margin-right:-.4rem;border-radius:6px}
+.osn-toggle:focus-visible+.osn-burger{outline:2px solid oklch(76% 0.17 50);outline-offset:2px}
+@media (min-width:64rem) and (max-width:74.99rem){.osn-bar{gap:1rem}.osn-menu{gap:1rem}.osn-list{gap:1rem}}
+@media (max-width:63.99rem){
+  .osn-bar{padding:0 1rem;gap:.75rem}
+  .osn-brand{margin-right:auto;font-size:1.1rem}
+  .osn-cta{order:2;padding:.45rem .85rem}
+  .osn-burger{display:flex;order:3}
+  .osn-menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;
+    background:oklch(13% 0.014 265);border-bottom:1px solid oklch(96% 0.006 262 / .14);padding:.5rem 1rem 1rem;
+    max-height:calc(100dvh - 4rem);overflow-y:auto}
+  .osn-toggle:checked~.osn-menu{display:flex}
+  .osn-list{flex-direction:column;align-items:stretch;gap:0}
+  .osn-item{border-bottom:1px solid oklch(96% 0.006 262 / .08)}
+  .osn-top,.osn-dd>summary{display:flex;justify-content:space-between;padding:.85rem .25rem;font-size:1rem;color:oklch(86% 0.01 262)}
+  .osn-gh{justify-content:flex-start;gap:.5rem}
+  .osn-gh-label{display:inline}
+  .osn-panel{position:static;min-width:0;border:0;box-shadow:none;background:transparent;padding:0 0 .6rem}
+  .osn-panel a{white-space:normal;padding:.55rem .5rem}
+  .osn-login{display:block;text-align:center;margin-top:1rem;padding:.7rem;border:1px solid oklch(96% 0.006 262 / .14);border-radius:8px;
+    color:oklch(86% 0.01 262);font-size:1rem}
+}
+@media (prefers-reduced-motion:reduce){.osn-chev,.osn-cta,.osn-top{transition:none}}
+
+
+.facts{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));margin:0 0 2.25rem}
+.fact{background:var(--paper2);border:1px solid var(--rule2);border-radius:12px;padding:1rem 1.1rem}
+.fact .k{font-family:var(--mono);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block}
+.fact .v{font-family:var(--display);font-size:1.7rem;line-height:1.15;color:var(--ink);display:block;margin:.35rem 0 .2rem}
+.fact .s{font-size:.82rem;color:var(--muted);line-height:1.45;display:block}
+.summary{font-size:1.08rem;line-height:1.7;color:var(--ink2);margin:0 0 2rem;max-width:46rem}
+.summary p{margin:0 0 .8rem}
+.summary p:first-child{font-size:1.18rem;color:var(--ink)}
+.demo{margin:1.5rem 0 .6rem;border:1px solid var(--rule2);border-radius:14px;overflow:hidden;background:#0b0b0f}
+.demo video{width:100%;height:auto;display:block;aspect-ratio:16/9}
+.demo + .calc-note{margin-bottom:1.75rem}
+.calc{background:var(--paper2);border:1px solid var(--rule2);border-radius:14px;padding:1.25rem 1.25rem 1rem;margin:1.5rem 0 1rem}
+.calc-head{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.calc-head label{font-size:.9rem;color:var(--ink2);display:flex;flex-direction:column;gap:.4rem;flex:1 1 16rem}
+.calc-head output{font-family:var(--display);font-size:1.6rem;color:var(--ink)}
+.calc input[type=range]{width:100%;accent-color:var(--brass)}
+.calc .billing{display:flex;gap:.35rem}
+.calc .billing button{background:transparent;border:1px solid var(--rule2);color:var(--ink2);border-radius:999px;padding:.35rem .85rem;font:inherit;font-size:.85rem;cursor:pointer}
+.calc .billing button[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:oklch(17% 0.03 50)}
+.bars{list-style:none;padding:0;margin:0}
+.bars li{display:grid;grid-template-columns:8.5rem 1fr;gap:.25rem 1rem;align-items:center;padding:.6rem 0;border-top:1px solid var(--rule);margin:0}
+.bars .bt{font-weight:500;color:var(--ink);line-height:1.3}
+.bars .bt small{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
+@media(max-width:36rem){.bars li{grid-template-columns:1fr}.bars .bt small{display:inline;margin-left:.4rem}}
+.bars .track{position:relative;height:1.9rem;background:var(--paper);border-radius:6px;overflow:hidden}
+.bars .fill{position:absolute;inset:0 auto 0 0;background:oklch(64% 0.012 262 / .35);border-radius:6px;min-width:2px;transition:width .25s}
+.bars li.us .fill{background:var(--brass)}
+.bars .val{position:absolute;left:.6rem;top:50%;transform:translateY(-50%);font-size:.85rem;color:var(--ink);white-space:nowrap}
+.bars li.us .val{color:oklch(17% 0.03 50);font-weight:600}
+.bars li.us .val.ext{color:var(--brass)}
+.bars .val.ext{color:var(--ink)}
+.calc-note{font-size:.8rem;color:var(--muted);margin:.75rem 0 0}
+.flow{display:grid;gap:1rem;grid-template-columns:1fr;margin:1.5rem 0}
+@media(min-width:44rem){.flow{grid-template-columns:1fr 1fr}}
+.lane{background:var(--paper2);border:1px solid var(--rule2);border-radius:14px;padding:1.1rem 1.2rem}
+.lane.us{border-color:oklch(76% 0.17 50 / .55)}
+.lane h3{margin:0 0 .8rem;font-family:var(--display);font-weight:400;font-size:1.3rem}
+.lane ol{list-style:none;padding:0;margin:0;counter-reset:s}
+.lane li{position:relative;padding:.55rem 0 .55rem 2.3rem;margin:0;border-top:1px dashed var(--rule2);font-size:.92rem}
+.lane li:first-child{border-top:0}
+.lane li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:.5rem;width:1.6rem;height:1.6rem;border-radius:50%;
+  display:grid;place-items:center;font-family:var(--mono);font-size:.72rem;background:var(--paper3);color:var(--ink2)}
+.lane li.you::after{content:"you";font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;
+  margin-left:.5rem;padding:.1rem .45rem;border-radius:999px;background:oklch(76% 0.17 50 / .18);color:var(--brass)}
+.lane.us li::before{background:oklch(76% 0.17 50 / .2);color:var(--brass)}
+.verdict{display:grid;gap:1rem;grid-template-columns:1fr;margin:1.5rem 0}
+@media(min-width:44rem){.verdict{grid-template-columns:1fr 1fr}}
+.verdict div{border:1px solid var(--rule2);border-radius:14px;padding:1.1rem 1.2rem;background:var(--paper2)}
+.verdict .us{border-color:oklch(76% 0.17 50 / .55)}
+.verdict strong{display:block;font-family:var(--display);font-weight:400;font-size:1.3rem;color:var(--ink);margin-bottom:.6rem}
+.verdict ul{margin:0;padding-left:1.1rem}
+.verdict li{font-size:.92rem}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.openshorts.app/#organization","name":"OpenShorts","url":"https://www.openshorts.app","logo":{"@type":"ImageObject","url":"https://www.openshorts.app/logo-openshorts.png"},"sameAs":["https://github.com/mutonby/openshorts","https://pypi.org/project/openshorts/","https://glama.ai/mcp/servers/@mutonby/openshorts","https://creatorstoolbox.com/tools/openshorts"]},{"@type":"BreadcrumbList","@id":"https://www.openshorts.app/how-to/make-youtube-shorts#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.openshorts.app"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://www.openshorts.app/how-to"},{"@type":"ListItem","position":3,"name":"How to make YouTube Shorts"}]},{"@type":"Article","@id":"https://www.openshorts.app/how-to/make-youtube-shorts#article","headline":"How to make YouTube Shorts: with the camera, an upload or a long video","description":"How to make YouTube Shorts as of October 2026: the YouTube app camera, uploading a vertical video up to 3 minutes, and cutting Shorts out of long videos.","datePublished":"2026-10-29","dateModified":"2026-10-29","inLanguage":"en-US","mainEntityOfPage":"https://www.openshorts.app/how-to/make-youtube-shorts","author":{"@id":"https://www.openshorts.app/#organization"},"publisher":{"@id":"https://www.openshorts.app/#organization"},"image":"https://www.openshorts.app/og-image.png"},{"@type":"FAQPage","@id":"https://www.openshorts.app/how-to/make-youtube-shorts#faq","mainEntity":[{"@type":"Question","name":"How do you make a YouTube Short?","acceptedAnswer":{"@type":"Answer","text":"In the YouTube app, tap the plus button and choose Create a Short, record or pick a vertical video, add sound and text, tap Next, add a title and upload. Or upload any square or vertical video up to 3 minutes from YouTube Studio: it becomes a Short automatically."}},{"@type":"Question","name":"How do I make a YouTube Short from a long video?","acceptedAnswer":{"@type":"Answer","text":"For your own videos, the YouTube app can turn part of an upload into a Short (Remix, then Edit into a Short, where available). Or cut the segment yourself, reframe it to 9:16 and caption it, or let an AI clipper such as OpenShorts pick the moments and cut several Shorts at once."}},{"@type":"Question","name":"How long can a YouTube Short be?","acceptedAnswer":{"@type":"Answer","text":"Up to 3 minutes for videos uploaded from 15 October 2024. A Short longer than one minute with an active Content ID claim is blocked worldwide until the claim is resolved."}},{"@type":"Question","name":"Can I make YouTube Shorts on a computer?","acceptedAnswer":{"@type":"Answer","text":"Yes, by uploading. In YouTube Studio choose Create, then Upload videos, and pick a square or vertical video up to 3 minutes. The Shorts camera, the music library and the Shorts effects are in the mobile app only."}},{"@type":"Question","name":"Do I need #Shorts for a video to be a Short?","acceptedAnswer":{"@type":"Answer","text":"No. YouTube classifies a video as a Short from its shape and length: square or vertical and up to 3 minutes. The hashtag does not make a horizontal video a Short."}},{"@type":"Question","name":"What size should a YouTube Short be?","acceptedAnswer":{"@type":"Answer","text":"1080 x 1920 pixels, 9:16 vertical. Square 1080 x 1080 is also accepted. Keep text out of the bottom strip and away from the buttons on the right edge."}},{"@type":"Question","name":"Can I add music to a YouTube Short?","acceptedAnswer":{"@type":"Answer","text":"Yes, from the sound library in the YouTube app's Shorts editor. Music added outside YouTube can bring a Content ID claim, and a claimed Short over one minute is blocked, so use cleared or royalty-free music for longer Shorts."}},{"@type":"Question","name":"Can I link a Short to my long video?","acceptedAnswer":{"@type":"Answer","text":"Yes. In YouTube Studio or the app you can set a related video on a Short, which shows a link to that video from your channel under the Short. It is the simplest way to send Shorts viewers to the full episode."}},{"@type":"Question","name":"Is OpenShorts free for making Shorts?","acceptedAnswer":{"@type":"Answer","text":"On two terms. The hosted free plan clips your first video whole up to 30 minutes, then 20 minutes a month, with a watermark and no credit card; paid plans start at $12/month with no watermark. The self-hosted edition is free under MIT with no watermark."}}]},{"@type":"HowTo","@id":"https://www.openshorts.app/how-to/make-youtube-shorts#howto","name":"How to make a YouTube Short","description":"Make a YouTube Short with the YouTube app camera, by uploading a vertical video, or by cutting it from a long video.","totalTime":"PT15M","step":[{"@type":"HowToStep","name":"Start a Short","text":"In the YouTube app, tap the plus button and choose Create a Short. On a computer, open YouTube Studio and choose Create, then Upload videos."},{"@type":"HowToStep","name":"Record or pick a vertical video","text":"Film with the Shorts camera, or pick a square or vertical video up to 3 minutes, ideally 1080 x 1920. From a long video, cut the moment and reframe it to 9:16 first."},{"@type":"HowToStep","name":"Add sound, text and captions","text":"Add a track from the sound library or keep the original audio, and place text and captions above the bottom strip."},{"@type":"HowToStep","name":"Add a title","text":"Tap Next and write a short title. Choose the visibility and whether the Short is made for kids."},{"@type":"HowToStep","name":"Upload or schedule","text":"Tap Upload Short, or schedule it for a date and time."}]}]}</script>
+</head>
+<body>
+<header class="osn" data-osn>
+<div class="osn-bar">
+  <a class="osn-brand" href="/"><img src="/logo-openshorts.png" alt="OpenShorts logo" width="28" height="28"><span>openshorts</span></a>
+  <input type="checkbox" id="osn-toggle" class="osn-toggle" aria-label="Menu">
+  <label for="osn-toggle" class="osn-burger" title="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></label>
+  <nav class="osn-menu" aria-label="Main">
+    <ul class="osn-list"><li class="osn-item"><details class="osn-dd" data-osn-dd><summary>Platforms<svg class="osn-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="osn-panel"><li><a href="/platforms">All platforms</a></li><li><a href="/platforms/youtube">YouTube clip maker</a></li><li><a href="/platforms/youtube-shorts">YouTube Shorts maker</a></li><li><a href="/platforms/tiktok">TikTok clip maker</a></li><li><a href="/platforms/instagram-reels">AI reels maker<small>Instagram &amp; Facebook</small></a></li><li><a href="/platforms/twitch">Twitch clip maker</a></li><li><a href="/platforms/kick">Kick clip maker</a></li></ul></details></li><li class="osn-item"><details class="osn-dd" data-osn-dd><summary>Use cases<svg class="osn-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="osn-panel"><li><a href="/use-cases">All use cases</a></li><li><a href="/podcast-to-shorts">Podcast clip maker</a></li><li><a href="/use-cases/sermons">Sermon clip maker</a></li><li><a href="/gta-5-clips">GTA 5 clips<small>Gaming</small></a></li><li><a href="/gta-6-clips">GTA 6 clips<small>Console captures</small></a></li><li><a href="/wow-forever-clips">WoW Forever clips<small>Raids and streams</small></a></li><li><a href="/auto-reframe">Auto reframe 9:16</a></li><li><a href="/youtube-automation">YouTube automation<small>Autopilot</small></a></li><li><a href="/ai-ugc-video-generator">AI UGC video ads<small>AI actors</small></a></li><li><a href="/how-to">How-to guides<small>Clip, self-host, automate</small></a></li></ul></details></li><li class="osn-item"><details class="osn-dd" data-osn-dd><summary>Compare<svg class="osn-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="osn-panel"><li><a href="/alternatives">All alternatives</a></li><li><a href="/alternatives/opus-clip">Opus Clip alternative</a></li><li><a href="/alternatives/klap">Klap alternative</a></li><li><a href="/alternatives/vizard">Vizard alternative</a></li><li><a href="/alternatives/submagic">Submagic alternative</a></li><li><a href="/opus-clip-pricing">Opus Clip pricing</a></li><li><a href="/free-ai-clipping-tools-compared">Free AI clipping tools compared</a></li><li><a href="/free-ai-clip-generator">Free AI clip generator</a></li></ul></details></li><li class="osn-item"><details class="osn-dd" data-osn-dd><summary>Free tools<svg class="osn-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="osn-panel"><li><a href="/tools">All free tools</a></li><li><a href="/youtube-transcript-generator">YouTube transcript generator</a></li><li><a href="/tools/tiktok-transcript-generator">TikTok transcript generator</a></li><li><a href="/tools/ai-thumbnail-maker">AI thumbnail maker</a></li><li><a href="/youtube-tag-generator">Tag &amp; title generator</a></li><li><a href="/video-aspect-ratio-converter">Video to 9:16 converter</a></li><li><a href="/mcp">MCP &amp; API</a></li><li><a href="/automate-shorts-api">Automate Shorts API</a></li></ul></details></li><li class="osn-item"><a class="osn-top" href="/#pricing">Pricing</a></li><li class="osn-item"><a class="osn-top" href="/self-hosted-ai-clip-maker">Open source</a></li><li class="osn-item"><a class="osn-top osn-gh" href="https://github.com/mutonby/openshorts" rel="noopener" aria-label="OpenShorts on GitHub" title="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg><span class="osn-gh-label">GitHub</span></a></li></ul>
+    <a class="osn-login" href="/#app?login=1">Log in</a>
+  </nav>
+  <a class="osn-cta" href="/#app" title="First video free up to 30 min, no card. No watermark from $12/month, or self-host free (MIT).">Get free clips</a>
+</div>
+</header>
+<script>(function(){var h=document.querySelector('[data-osn]');if(!h)return;
+function dds(){return Array.prototype.slice.call(h.querySelectorAll('[data-osn-dd]'))}
+h.addEventListener('toggle',function(e){if(!e.target.open)return;dds().forEach(function(d){if(d!==e.target)d.open=false})},true);
+document.addEventListener('click',function(e){dds().forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false})});
+document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;dds().forEach(function(d){if(!d.open)return;d.open=false;var s=d.querySelector('summary');if(s&&d.contains(document.activeElement))s.focus()});var t=h.querySelector('.osn-toggle');if(t&&t.checked)t.checked=false});
+})()</script>
+<main><div class="wrap">
+<div class="crumbs"><a href="https://www.openshorts.app/">Home</a> <span aria-hidden="true">/</span> <a href="/how-to">Guides</a> <span aria-hidden="true">/</span> How to make YouTube Shorts</div>
+<h1>How to make YouTube Shorts: with the camera, an upload or a long video</h1>
+
+
+<div class="byline">
+  By the OpenShorts team<span class="sep">·</span>
+  Published <time datetime="2026-10-29">2026-10-29</time><span class="sep">·</span>
+  Updated <time datetime="2026-10-29">2026-10-29</time>
+</div>
+<div class="summary"><p>There are three ways to make a YouTube Short. <strong>1. Film it in the YouTube app:</strong> tap the plus button, choose <strong>Create a Short</strong>, record, add sound and text, tap <strong>Next</strong> and upload. <strong>2. Upload a vertical video:</strong> any square or vertical video <strong>up to 3 minutes</strong>, from the app or YouTube Studio, becomes a Short automatically. <strong>3. Cut it from a long video</strong> you already made.</p><p>The third is where most channels find their Shorts: one long video holds several moments that stand on their own. You can cut them by hand, use YouTube's own tool for your uploads, or let an AI clipper find and cut them for you.</p><p>Make it <strong>9:16, 1080 x 1920</strong>, put the point in the first seconds and caption it for viewers on mute. Steps as of October 2026.</p></div>
+
+<div class="facts"><div class="fact"><span class="k">Shape</span><span class="v">9:16</span><span class="s">Or square; never horizontal</span></div><div class="fact"><span class="k">Max length</span><span class="v">3 min</span><span class="s">Uploads from 15 Oct 2024</span></div><div class="fact"><span class="k">Size</span><span class="v">1080 x 1920</span><span class="s">Pixels</span></div><div class="fact"><span class="k">Hashtag</span><span class="v">Not needed</span><span class="s">Shape and length decide it</span></div></div>
+
+<div class="cta-box">
+  <div class="copy">
+    <span class="label">Next step</span>
+    <strong>Turn a long video into Shorts with AI</strong>
+    <p>Paste a YouTube link and get several 9:16 Shorts with captions, ready to post. Cloud free plan with a watermark, paid plans from $12/month, self-hosted $0 under MIT.</p>
+  </div>
+  <div class="cta-act">
+    <a class="btn" href="https://www.openshorts.app/#app" onclick="window.op&amp;&amp;window.op('track','SeoCtaClick',{page:'/how-to/make-youtube-shorts'})">Paste a link</a>
+    
+  </div>
+</div>
+
+<h2>What makes a video a Short</h2>
+<p>YouTube's help pages define a Short by two things: a <strong>square or
+vertical</strong> aspect ratio and a length of <strong>up to 3 minutes</strong>
+(the limit for videos uploaded from 15 October 2024; it was 60 seconds before).
+Any upload with both is a Short, whichever way you made it, and appears on the
+Shorts shelf and in the Shorts feed. A horizontal video is a regular video at
+any length, and a #Shorts hashtag does not change that. The full specs, with
+safe zones, are in <a href="/how-to/youtube-shorts-aspect-ratio">YouTube Shorts
+aspect ratio and size</a>.</p>
+
+<h2>Method 1: film a Short in the YouTube app</h2>
+<p>The Shorts camera in the YouTube app for iPhone and Android is the quickest
+route when you are filming something new. As of October 2026:</p>
+<ol>
+<li><strong>Tap the plus button</strong> at the bottom of the YouTube app and choose <strong>Create a Short</strong> (on some versions, <strong>Short</strong>).</li>
+<li><strong>Choose the length</strong> with the duration control at the top of the camera, if you want a Short longer than the default.</li>
+<li><strong>Add a sound first</strong> if the Short is set to music: tap <strong>Add sound</strong> and pick a track from the library, so you can film to the beat.</li>
+<li><strong>Record.</strong> Hold the record button, or tap to start and stop. You can film in several clips; the bar at the top shows how much time is left. Use the timer for hands-free takes, and the speed, filter and green-screen tools if you need them.</li>
+<li><strong>Tap the tick</strong> to finish, then edit: add text and time it to the right moments, a voice-over, filters, or trim the clips on the timeline.</li>
+<li><strong>Tap Next</strong>, write a title (it is what most viewers read, keep it short), choose the visibility and whether it is made for kids, and tap <strong>Upload Short</strong>. You can also schedule it instead of publishing straight away where your app offers it.</li>
+</ol>
+
+<h2>Method 2: upload a vertical video you already have</h2>
+<p>If you edit somewhere else (CapCut, Premiere, DaVinci Resolve, your phone's
+editor), export a 9:16 file at 1080 x 1920, no longer than 3 minutes, and upload
+it. There is no separate Shorts upload: shape and length are enough.</p>
+<h3>From your phone</h3>
+<ol>
+<li>Tap the plus button and choose <strong>Create a Short</strong>.</li>
+<li>Tap the gallery thumbnail in the bottom-left corner and pick the video.</li>
+<li>Trim it if needed, add sound or text, tap <strong>Next</strong>, add the title and upload.</li>
+</ol>
+<p>Choosing <strong>Upload a video</strong> instead of the Shorts camera works too:
+a vertical video up to 3 minutes is still published as a Short.</p>
+<h3>From a computer</h3>
+<ol>
+<li>Open YouTube Studio and choose <strong>Create</strong>, then <strong>Upload videos</strong>.</li>
+<li>Pick the vertical or square file, up to 3 minutes.</li>
+<li>Add the title and description, choose the audience, and on the Visibility step publish it or set a date and time to schedule it.</li>
+</ol>
+<p>The Shorts camera, the sound library and the Shorts effects are only in the
+mobile app; on a computer you upload a finished file.</p>
+<p>One rule for both routes: YouTube blocks a Short longer than one minute
+worldwide while it has an active Content ID claim, for example from a song you
+added in your editor. Keep claimed music out of longer Shorts, or use the sound
+library in the app.</p>
+
+<h2>Method 3: make Shorts from your long videos</h2>
+<p>A long video you already published is the best source of Shorts most channels
+have: a 40-minute podcast or tutorial often holds half a dozen moments that make
+sense to someone who has never seen the channel. There are three ways to get
+them out.</p>
+<h3>YouTube's own tool, for your uploads</h3>
+<p>In the YouTube app, open one of your own long videos, tap <strong>Remix</strong>
+and then <strong>Edit into a Short</strong> where it is available. Choose the
+segment, and it opens in the Shorts editor, where you can reframe it, add text
+and publish. It is free and stays inside YouTube, but you pick the moment
+yourself and make one Short at a time, and the tool's segment length and
+availability can differ from the full 3-minute Shorts limit.</p>
+<h3>By hand, in an editor</h3>
+<p>Download your own upload from YouTube Studio (Content, three-dot menu,
+Download) or use the original file, then for each Short: find the moment
+(the transcript makes this faster: search for a phrase and jump to its
+timestamp), cut it on sentence boundaries, crop the 16:9 frame to 9:16 so the
+speaker fills it, burn in captions, and export at 1080 x 1920. It gives you full
+control, and it takes most people well over ten minutes a Short. The detailed
+steps, including the ffmpeg commands, are in <a href="/how-to/clip-a-youtube-video">how
+to clip a YouTube video</a>.</p>
+<h3>With an AI clipper</h3>
+<p>An AI clipper does the slow part: it reads the whole video and returns the
+strongest moments already cut, reframed and captioned. With OpenShorts:</p>
+<ol>
+<li>Paste the YouTube link, or upload the file.</li>
+<li>The video is transcribed word by word, and Gemini scores every stretch of it for how well it would stand alone.</li>
+<li>The best moments are cut on sentence boundaries, 15 to 60 seconds by default or up to 3 minutes if you raise the maximum.</li>
+<li>Each is reframed to 9:16: the speaker tracked, two people stacked, or a screen kept readable beside the presenter. Captions are burned in from the transcript and a hook is drawn over the first seconds.</li>
+<li>Publish them to your channel, schedule a week of them, or download the files.</li>
+</ol>
+<p>Use it on your own videos, on channels you manage, or on footage you are
+licensed to clip; each job asks you to confirm that.</p>
+
+<h2>What makes a Short work</h2>
+<ul>
+<li><strong>The first second.</strong> Viewers decide in the feed whether to stay. Start on the point, not on a greeting or a logo.</li>
+<li><strong>One idea.</strong> A Short that needs the previous ten minutes of context loses a stranger. Pick moments that stand alone.</li>
+<li><strong>Captions.</strong> Many people watch with the sound off. Burn subtitles in, above the bottom strip where the title and channel name sit.</li>
+<li><strong>A clean ending.</strong> End on the payoff. A Short that loops smoothly back to its start often gets watched twice.</li>
+<li><strong>A link to the long video.</strong> Set the Short's related video to the full episode, so viewers who want more find it.</li>
+<li><strong>A steady rhythm.</strong> One Short a day from last week's long video does more than ten on one day and nothing after.</li>
+</ul>
+
+
+<h2>Next step: make a week of Shorts from one video</h2>
+<p>If you already publish long videos, your next Shorts are in them.
+Paste a link and OpenShorts returns several 9:16 Shorts with captions, a hook and
+a title written for the Shorts feed, and can post them to your channel one a day.
+The details are on <a href="/platforms/youtube-shorts">the YouTube Shorts
+maker</a>; for any YouTube source, see <a href="/platforms/youtube">the YouTube
+clip maker</a>; and for the one-link flow, <a href="/youtube-to-shorts-converter">the
+YouTube to Shorts converter</a>.</p>
+<p>OpenShorts Cloud has a free plan: your first video is clipped whole up to 30 minutes, then 20 minutes a month, with a watermark and no credit card. Paid plans start at $12/month with no watermark, and the self-hosted edition is $0 under the MIT licence (<a href="/pricing">all plans</a>).</p>
+<div class="cta-box">
+  <div class="copy">
+    <span class="label">Next step</span>
+    <strong>Paste a YouTube link, get Shorts</strong>
+    <p>The AI picks the moments, reframes them to 9:16 and captions them word by word.</p>
+  </div>
+  <a class="btn" href="https://www.openshorts.app/#app" onclick="window.op&amp;&amp;window.op('track','SeoCtaClick',{page:'/how-to/make-youtube-shorts',position:'end'})">Paste a link</a>
+</div>
+
+<h2>Common questions</h2><dl class="faq"><dt>How do you make a YouTube Short?</dt><dd>In the YouTube app, tap the plus button and choose Create a Short, record or pick a vertical video, add sound and text, tap Next, add a title and upload. Or upload any square or vertical video up to 3 minutes from YouTube Studio: it becomes a Short automatically.</dd><dt>How do I make a YouTube Short from a long video?</dt><dd>For your own videos, the YouTube app can turn part of an upload into a Short (Remix, then Edit into a Short, where available). Or cut the segment yourself, reframe it to 9:16 and caption it, or let an AI clipper such as OpenShorts pick the moments and cut several Shorts at once.</dd><dt>How long can a YouTube Short be?</dt><dd>Up to 3 minutes for videos uploaded from 15 October 2024. A Short longer than one minute with an active Content ID claim is blocked worldwide until the claim is resolved.</dd><dt>Can I make YouTube Shorts on a computer?</dt><dd>Yes, by uploading. In YouTube Studio choose Create, then Upload videos, and pick a square or vertical video up to 3 minutes. The Shorts camera, the music library and the Shorts effects are in the mobile app only.</dd><dt>Do I need #Shorts for a video to be a Short?</dt><dd>No. YouTube classifies a video as a Short from its shape and length: square or vertical and up to 3 minutes. The hashtag does not make a horizontal video a Short.</dd><dt>What size should a YouTube Short be?</dt><dd>1080 x 1920 pixels, 9:16 vertical. Square 1080 x 1080 is also accepted. Keep text out of the bottom strip and away from the buttons on the right edge.</dd><dt>Can I add music to a YouTube Short?</dt><dd>Yes, from the sound library in the YouTube app's Shorts editor. Music added outside YouTube can bring a Content ID claim, and a claimed Short over one minute is blocked, so use cleared or royalty-free music for longer Shorts.</dd><dt>Can I link a Short to my long video?</dt><dd>Yes. In YouTube Studio or the app you can set a related video on a Short, which shows a link to that video from your channel under the Short. It is the simplest way to send Shorts viewers to the full episode.</dd><dt>Is OpenShorts free for making Shorts?</dt><dd>On two terms. The hosted free plan clips your first video whole up to 30 minutes, then 20 minutes a month, with a watermark and no credit card; paid plans start at $12/month with no watermark. The self-hosted edition is free under MIT with no watermark.</dd></dl>
+
+<h2>Sources</h2><ul class="sources"><li><a href="https://support.google.com/youtube/answer/12779649" rel="noopener">YouTube Help: Upload YouTube Shorts</a> (up to 3 minutes, square or vertical).</li><li><a href="https://support.google.com/youtube/answer/15424877" rel="noopener">YouTube Help: Understand three-minute YouTube Shorts</a> (uploads from 15 October 2024; Shorts over one minute with an active Content ID claim are blocked).</li><li>YouTube app and YouTube Studio steps described as of October 2026; YouTube rolls out interface changes gradually, so labels can differ by account and region.</li><li>OpenShorts pipeline: <a href="/how-openshorts-works">how OpenShorts works</a> and the <a href="https://github.com/mutonby/openshorts" rel="noopener">source on GitHub</a>.</li></ul>
+
+<h2>Related pages</h2><div class="cluster"><a href="/platforms/youtube-shorts"><strong>YouTube Shorts maker: AI Shorts from your long videos</strong><span>Shorts from long videos: length, hooks, captions, posting, Autopilot.</span></a><a href="/youtube-to-shorts-converter"><strong>A YouTube to Shorts converter that starts from the link</strong><span>Paste a link, get 9:16 clips with subtitles.</span></a><a href="/how-to/youtube-shorts-aspect-ratio"><strong>YouTube Shorts aspect ratio, size and resolution</strong><span>9:16 at 1080 x 1920, square allowed, up to 3 minutes, safe zones.</span></a></div>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div>
+      <p class="col-title">Platforms</p>
+      <ul><li><a href="/platforms">All platforms</a></li><li><a href="/platforms/youtube">YouTube clip maker</a></li><li><a href="/platforms/youtube-shorts">YouTube Shorts maker</a></li><li><a href="/platforms/tiktok">TikTok clip maker</a></li><li><a href="/platforms/instagram-reels">AI reel generator</a></li><li><a href="/platforms/twitch">Twitch clip maker</a></li><li><a href="/platforms/kick">Kick clip maker</a></li><li><a href="/youtube-to-shorts-converter">YouTube to Shorts converter</a></li></ul>
+    </div>
+    <div>
+      <p class="col-title">Use cases</p>
+      <ul><li><a href="/use-cases">All use cases</a></li><li><a href="/podcast-to-shorts">Podcast to Shorts</a></li><li><a href="/use-cases/sermons">Sermon clip maker</a></li><li><a href="/gta-5-clips">GTA 5 clips</a></li><li><a href="/gta-6-clips">GTA 6 clips</a></li><li><a href="/wow-forever-clips">WoW Forever clips</a></li><li><a href="/auto-reframe">Auto reframe</a></li><li><a href="/youtube-automation">YouTube automation</a></li><li><a href="/ai-ugc-video-generator">AI UGC video generator</a></li></ul>
+    </div>
+    <div>
+      <p class="col-title">Compare</p>
+      <ul><li><a href="/alternatives">Alternatives compared</a></li><li><a href="/alternatives/opus-clip">Opus Clip alternative</a></li><li><a href="/alternatives/klap">Klap alternative</a></li><li><a href="/alternatives/vizard">Vizard alternative</a></li><li><a href="/alternatives/submagic">Submagic alternative</a></li><li><a href="/opus-clip-pricing">Opus Clip pricing</a></li><li><a href="/free-ai-clipping-tools-compared">Free AI clipping tools compared</a></li><li><a href="/free-ai-clip-generator">Free AI clip generator</a></li><li><a href="/alternativas">Alternativas (ES)</a></li></ul>
+    </div>
+    <div>
+      <p class="col-title">Free tools</p>
+      <ul><li><a href="/tools">All free tools</a></li><li><a href="/youtube-transcript-generator">YouTube transcript generator</a></li><li><a href="/tools/tiktok-transcript-generator">TikTok transcript generator</a></li><li><a href="/youtube-tag-generator">YouTube tag and title generator</a></li><li><a href="/video-aspect-ratio-converter">Video to 9:16 converter</a></li><li><a href="/tools/ai-thumbnail-maker">AI thumbnail maker</a></li></ul>
+    </div>
+    <div>
+      <p class="col-title">Guides</p>
+      <ul><li><a href="/how-to">All guides</a></li><li><a href="/how-to/clip-a-youtube-video">How to clip a YouTube video</a></li><li><a href="/how-to/make-youtube-shorts">How to make YouTube Shorts</a></li><li><a href="/how-to/youtube-shorts-aspect-ratio">YouTube Shorts aspect ratio</a></li><li><a href="/how-to/instagram-reel-dimensions">Instagram Reel dimensions</a></li><li><a href="/how-to/make-a-reel-on-facebook">How to make a Reel on Facebook</a></li><li><a href="/how-to/best-time-to-post-youtube-shorts">Best time to post YouTube Shorts</a></li><li><a href="/how-openshorts-works">How it works</a></li><li><a href="/self-hosted-ai-clip-maker">Self-hosted AI clip maker</a></li><li><a href="/mcp">MCP server and API</a></li><li><a href="/automate-shorts-api">Automate shorts with the API</a></li><li><a href="/n8n-youtube-shorts-automation">n8n YouTube Shorts automation</a></li></ul>
+    </div>
+  </div>
+  <p class="more"><span class="col-title">OpenShorts:</span> <a href="https://www.openshorts.app/">OpenShorts</a> <a href="/pricing">Pricing</a> <a href="/open-source-ai-video-generator">Open source AI video generator</a> <a href="/blog">Blog</a> <a href="https://github.com/mutonby/openshorts" rel="noopener">Source on GitHub</a></p>
+  <p class="more"><span class="col-title">More comparisons:</span> <a href="/opus-ai">Opus AI</a> <a href="/vizard-ai">Vizard AI</a> <a href="/alternatives/vidyo-ai">Vidyo.ai (Quso)</a> <a href="/alternatives/2short">2short AI</a> <a href="/alternatives/sendshort">SendShort</a> <a href="/alternatives/choppity">Choppity</a> <a href="/alternatives/getmunch">Munch</a> <a href="/opusclip-vs-vizard">OpusClip vs Vizard</a> <a href="/alternatives/arcads">Arcads alternative</a></p>
+  <p>OpenShorts self-hosted is free and open source under MIT. OpenShorts Cloud
+  is the hosted service: your first video free up to 30 minutes, then 20 free
+  minutes a month, paid plans from $12/month.
+  Last updated 2026-10-05.</p>
+</div></footer>
+
+</body>
+</html>

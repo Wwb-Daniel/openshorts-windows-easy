@@ -12531,3 +12531,9 @@ async def saasshorts_voices(
         ],
         "source": "defaults",
     }
+
+
+# Serve pre-built dashboard directly on port 8000 when present (zero Node.js required)
+_DASHBOARD_DIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dashboard", "dist")
+if os.path.isfile(os.path.join(_DASHBOARD_DIST, "index.html")):
+    app.mount("/", StaticFiles(directory=_DASHBOARD_DIST, html=True), name="dashboard_static")

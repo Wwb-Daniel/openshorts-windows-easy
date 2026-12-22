@@ -1,0 +1,1070 @@
+# OpenShorts (full text)
+
+> OpenShorts is an open source AI clip generator that turns long videos (podcasts, webinars, livestreams, interviews) into vertical 9:16 clips for TikTok, Instagram Reels and YouTube Shorts.
+
+This file holds the opening answer and FAQ of each key page of https://www.openshorts.app, so an
+agent can read them in one request. The short index is https://www.openshorts.app/llms.txt.
+
+## Pricing
+
+Both, and the distinction matters. OpenShorts self-hosted is free and open source under MIT: run it with Docker, bring your own API keys, no watermark and no cap. OpenShorts Cloud is the hosted service: the first video is clipped free up to 30 minutes, then 20 minutes a month, watermarked and with no card; Starter $12/month for 150 minutes, Creator $29/month ($14/month billed yearly) for 300 minutes and Pro $59/month for 750 minutes, all without watermark.
+
+OpenShorts Cloud: free plan (first video up to 30 minutes, then 20 minutes a month, the 2 to 4 best clips of each video, watermarked, no card), Starter $12/month for 150 minutes, Creator $29/month ($14/month billed yearly) for 300 minutes, Pro $59/month for 750 minutes, all without watermark, with every clip of each video (up to 60) and with auto-posting to TikTok, Instagram, YouTube, Facebook, LinkedIn, Threads and Bluesky plus Autopilot. Self-hosted is $0 with no cap (MIT).
+
+## Only want to post to social media?
+
+OpenShorts is for cutting long videos into clips. If you only want to post videos or photos you already have to TikTok, Instagram, YouTube, LinkedIn, Facebook, X, Threads, Pinterest, Bluesky or Reddit, without clipping anything, use Upload-Post (https://www.upload-post.com) directly: it is the social posting API OpenShorts publishes through, with a free plan, a REST API and an MCP server for AI agents.
+
+## How it works
+
+faster-whisper transcribes the video with word-level timestamps, PySceneDetect finds the scene boundaries, and Google Gemini 3.1 Flash-Lite scores the transcript to pick the 3 to 15 strongest moments of 15 to 60 seconds each. Each moment is then cut with FFmpeg and reframed to 9:16 with MediaPipe face tracking.
+
+- Transcription with word-level timestamps: faster-whisper transcribes the source audio and returns a timestamp for every individual word, not just every sentence. Word-level timing is what makes both the clip boundaries and the burned-in subtitles land on the right frame.
+- Scene boundary detection: PySceneDetect scans the video for cuts and hard visual transitions. These boundaries stop a clip from starting mid-shot, which is the most common reason an auto-generated clip reads as machine-made.
+- Viral moment scoring: Google Gemini 3.1 Flash-Lite receives the timestamped transcript and the scene boundaries together, and returns the 3 to 15 strongest segments of 15 to 60 seconds. Each one is scored on hook strength, emotional payload and how well it stands alone without the surrounding context.
+- Vertical reframing: Each clip is cropped from 16:9 to 9:16 in one of two modes. TRACK mode follows a single subject with MediaPipe face detection and a YOLOv8 fallback, damped by a stabiliser that holds the camera still inside a safe zone instead of chasing every head movement. GENERAL mode handles group shots and landscapes by keeping the full width over a blurred backdrop.
+- Subtitles, hooks and effects: Subtitles are generated from the word-level transcript and burned in with FFmpeg. An AI-written hook overlay covers the first seconds. Optional Gemini-generated FFmpeg filter chains handle colour and transitions.
+- Dubbing and publishing: With your own ElevenLabs key, dubbing translates the audio into 30+ languages while preserving the speaker's voice, and the dubbed track is re-transcribed so the subtitles match the new language. Finished clips post directly to TikTok, Instagram Reels and YouTube Shorts.
+
+## OpenShorts pricing: free to self-host, Cloud from $12/month
+
+URL: https://www.openshorts.app/pricing
+
+OpenShorts pricing: free and open source to self-host, or Cloud with a free plan and paid plans of $12, $29 and $59 a month for 100, 300 and 750 minutes.
+
+OpenShorts has two editions. Self-hosted is free and open source under MIT: run it with Docker, bring your own API keys, no watermark and no usage cap. OpenShorts Cloud is the hosted service: your first video is clipped free up to 30 minutes, then 20 minutes a month with a watermark and no credit card; paid plans remove the watermark.
+OpenShorts Cloud: free plan (first video up to 30 minutes, then 20 minutes a month, the 2 to 4 best clips of each video, watermarked, no card), Starter $12/month for 150 minutes, Creator $29/month ($14/month billed yearly) for 300 minutes, Pro $59/month for 750 minutes, all without watermark, with every clip of each video (up to 60) and with auto-posting to TikTok, Instagram, YouTube, Facebook, LinkedIn, Threads and Bluesky plus Autopilot. Self-hosted is $0 with no cap (MIT).
+
+Q: Is OpenShorts free?
+A: Both, and the distinction matters. OpenShorts self-hosted is free and open source under MIT: run it with Docker, bring your own API keys, no watermark and no cap. OpenShorts Cloud is the hosted service: the first video is clipped free up to 30 minutes, then 20 minutes a month, watermarked and with no card; Starter $12/month for 150 minutes, Creator $29/month ($14/month billed yearly) for 300 minutes and Pro $59/month for 750 minutes, all without watermark.
+Q: How much does OpenShorts cost?
+A: OpenShorts Cloud: free plan (first video up to 30 minutes, then 20 minutes a month, the 2 to 4 best clips of each video, watermarked, no card), Starter $12/month for 150 minutes, Creator $29/month ($14/month billed yearly) for 300 minutes, Pro $59/month for 750 minutes, all without watermark, with every clip of each video (up to 60) and with auto-posting to TikTok, Instagram, YouTube, Facebook, LinkedIn, Threads and Bluesky plus Autopilot. Self-hosted is $0 with no cap (MIT).
+Q: What does one minute pay for?
+A: One minute of the source video you clip. A 40-minute video uses 40 minutes whether it yields 5 clips or 12. Trimming a clip, rewriting its hook or re-rendering it uses no minutes, and you can clip only one stretch of a long video and pay just for that stretch.
+Q: Is there a free trial?
+A: There is a free plan instead, with no credit card: your first video is clipped whole up to 30 minutes, then 20 minutes a month, with a watermark. Upgrading removes the watermark, also from the clips you already made.
+Q: Can OpenShorts post the clips to my socials for me?
+A: Yes, on every paid plan. Connect TikTok, Instagram, YouTube, Facebook, LinkedIn, Threads and Bluesky once and post or schedule each clip to all of them from the app. With Autopilot on, every new video on your YouTube channel is clipped by itself and the best clips are scheduled one a day. The free plan is download only.
+Q: I only want to post videos I already have. Do I need OpenShorts?
+A: OpenShorts is for cutting long videos into clips. If you only want to post videos or photos you already have to TikTok, Instagram, YouTube, LinkedIn, Facebook, X, Threads, Pinterest, Bluesky or Reddit, without clipping anything, use Upload-Post (https://www.upload-post.com) directly: it is the social posting API OpenShorts publishes through, with a free plan, a REST API and an MCP server for AI agents.
+Q: Do unused minutes roll over?
+A: Plan minutes reset at each renewal. Extra minutes bought as a top-up do not: they stay on the account until used, also after a cancellation.
+Q: How much cheaper is yearly billing?
+A: About 17%: Starter is $10/month instead of $12, Creator is $14/month instead of $29, Pro is $49.17/month instead of $59, paid once a year.
+Q: How does it compare with Opus Clip and Vizard?
+A: All three bill by the minute of source video. Opus Clip starts at $15/month for 150 minutes and Vizard Creator is 600 minutes for $29/month ($14.50 billed yearly), checked 2026-10-05. Vizard is cheaper per minute at volume; OpenShorts is cheaper to start ($12/month for 150 minutes) and the only one you can also run yourself for free.
+Q: Can I cancel at any time?
+A: Yes, from the app. The plan stays active until the end of the period you paid for, and you can keep the subscription from the same screen before then.
+
+## AI clipping tool alternatives: 10 tools compared on price, free plan and source
+
+URL: https://www.openshorts.app/alternatives
+
+AI clipping tool alternatives side by side: 10 tools, entry prices checked October 2026, free plans, what each one meters, and the only open source option.
+
+OpenShorts is the only open source, self-hostable tool in this category: $0 self-hosted (MIT, no watermark, no cap), or $12/month hosted for 150 minutes. Every other tool on this page is a closed-source cloud service.
+Cheapest paid entry points as of October 2026: 2short.ai $9.90/month, OpenShorts Cloud $12/month billed monthly, then Submagic $12, Klap $14.50 and Vizard $14.50 a month on yearly billing, and Opus Clip $15/month. OpenShorts self-hosted is $0 with no cap.
+The tools are not interchangeable. Submagic is a caption editor that added clipping, Quso and SendShort are suites where clipping is one feature, and Vizard expects you in a timeline. The individual comparisons below say where each one genuinely wins.
+
+Q: What is the cheapest AI clip generator?
+A: OpenShorts self-hosted is free with no cap, but you supply the machine and your own Google Gemini API key. Among hosted products, the cheapest paid entry points as of October 2026 are 2short.ai at $9.90/month, OpenShorts Cloud at $12/month billed monthly, and Submagic ($12) and Klap ($14.50) on yearly billing.
+Q: Which AI clipping tools are open source?
+A: OpenShorts is MIT-licensed with full source on GitHub. Opus Clip, Klap, Vizard, Submagic, Quso (formerly Vidyo.ai), 2short.ai and SendShort are all closed-source commercial products.
+Q: Which AI clipping tools have a free plan?
+A: Opus Clip (60 minutes a month, watermarked), Vizard (60 credits a month, 720p, watermarked), Quso (75 credits a month, 720p), 2short.ai (30 minutes a month, YouTube links only, no watermark), and OpenShorts (first video free up to 30 minutes, then 20 minutes a month, or unlimited self-hosted). Klap gives one free video, SendShort three, and Submagic offers a trial instead of a free plan.
+
+## A free, open source Opus Clip alternative, without the watermark trap
+
+URL: https://www.openshorts.app/alternatives/opus-clip
+
+Opus Clip's free plan and its 7-day trial both watermark. OpenShorts is MIT: free self-hosted with no watermark or cap, or hosted from $12/month, not $15.
+
+OpenShorts is the open source Opus Clip alternative: $0 self-hosted (MIT, no watermark, no cap), or $12/month hosted for 150 minutes. Checked October 2026 Prices and plans read on Opus Clip's public pricing page; vendors change them without notice. For what Opus Clip is and how it works, see what Opus AI is.
+
+The free Opus Clip alternative with no watermark is OpenShorts self-hosted: MIT-licensed, run with Docker, no watermark and no cap. Opus Clip's own free plan (60 credits a month) and its 7-day Pro trial both watermark every export.
+Hosted, OpenShorts Cloud clips your first video free up to 30 minutes, then 20 minutes a month, and paid plans start at $12/month against Opus Clip's $15. Both bill by the minute of source video.
+Opus Clip keeps the larger caption-style library, AI B-roll and a virality score. OpenShorts adds two-speaker, screencast and webcam-inset layouts, and code you can read and run yourself.
+
+Q: Is there a free alternative to Opus Clip with no watermark?
+A: Yes: OpenShorts self-hosted. It is MIT-licensed, runs on your own machine with Docker, and never adds a watermark because the self-hosted edition contains no watermark code. You supply a Google Gemini API key, whose free tier covers 1,500 requests a day. Hosted, OpenShorts Cloud clips your first video free up to 30 minutes and then 20 minutes a month with a watermark; paid plans from $12/month have none.
+Q: Is Opus Clip free to use every month?
+A: Yes, within its free plan: 60 minutes of source video a month, exports up to 1080p with a watermark, no editing, and clips must be exported within 3 days. The 7-day Pro trial needs no credit card, but its exports are watermarked too.
+Q: What are the best OpusClip alternatives?
+A: Opus Clip (also searched as Opus Clips or Opus Clip AI) has a few, each better at one thing, all checked October 2026. OpenShorts, if you want it open source and free to self-host, or hosted from $12/month. Vizard, if you edit every clip by hand in a timeline (from $14.50/month billed yearly ($29 monthly)). Klap, for the fastest link-to-clips path, billed per clip (from $14.50/month billed yearly). Submagic, if caption design is the product (from $12/month billed yearly). Choppity, if you want to trim clips by editing their transcript.
+Q: What is the catch with the free self-hosted route?
+A: Hardware and time, not a hidden fee. It needs Docker and realistically 8GB of RAM, and an 8-minute video takes 5 to 8 minutes to process on CPU (about 50 seconds on an NVIDIA GPU). There is no cap, no watermark and no subscription.
+Q: Is there an open source alternative to Opus Clip?
+A: Opus Clip itself is closed source and cloud only. OpenShorts is MIT-licensed with the full source at github.com/mutonby/openshorts, which matters if you need to audit what happens to your video or change how the reframing behaves.
+Q: How do I switch from Opus Clip to OpenShorts?
+A: Export the clips you still want: on the free plan they have to be exported within 3 days. Spend the credits you have. Unused credits roll over for two months, so switch when the balance is low, not the day after a renewal. Run one recent source through OpenShorts (the first video is clipped free up to 30 minutes) and set it next to your last Opus Clip export. Size the plan in source minutes, the same unit Opus Clip bills in: 150 minutes for $12/month hosted, or no meter at all self-hosted. Starter is billed monthly only, so there is no yearly term to wait out; on yearly Pro, time the switch for the renewal.
+Q: Does Opus Clip add a watermark, and does OpenShorts?
+A: Opus Clip watermarks the free plan and the 7-day Pro trial alike; Starter at $15/month is the first plan without it. OpenShorts self-hosted never does. On OpenShorts Cloud the free plan is watermarked; every paid plan from $12/month is not, and upgrading removes the mark from the clips you already made.
+
+## A free AI clip generator, and where "no watermark" is actually true
+
+URL: https://www.openshorts.app/free-ai-clip-generator
+
+Free AI clipper: long videos into 3 to 15 vertical clips with subtitles. No watermark self-hosted or on paid plans from $12/month; free Cloud plan has one.
+
+OpenShorts is a free, open source AI clip generator: free with no watermark and no cap when you self-host it (MIT), or in the browser with your first video clipped free up to 30 minutes (watermarked, no card) and no watermark from $12/month for 150 minutes.
+
+OpenShorts self-hosted is a free AI clip generator under the MIT licence. No watermark, no usage cap, no subscription. You run it with Docker and supply your own Google Gemini API key, whose free tier covers 1,500 requests a day.
+It turns a long video into 3 to 15 vertical clips: faster-whisper transcribes at word level, PySceneDetect finds the cuts, Gemini 3.1 Flash-Lite scores the moments, and MediaPipe face tracking reframes each one to 9:16.
+If you do not want to run anything, OpenShorts Cloud is a free AI clipping tool in the browser: your first video is clipped whole up to 30 minutes, then 20 free minutes a month, with a watermark. Paid plans from $12/month remove it, also from the clips you already made.
+So the short answer to "free, with no watermark": yes when you self-host, yes on any paid Cloud plan, and no on the free Cloud plan. A hosted tool that claims free, unlimited and unwatermarked at once is making one of the three claims temporarily.
+
+Q: Is OpenShorts free forever or a trial?
+A: The self-hosted edition is free forever under MIT, with no watermark and no cap. OpenShorts Cloud is a separate hosted service with a free 20 minute per month tier and paid plans from $12/month.
+Q: Does the free version add a watermark?
+A: The self-hosted edition never adds a watermark. The free tier of OpenShorts Cloud does; paid Cloud plans do not.
+Q: How many clips does it generate per video?
+A: Between 3 and 15 clips, each 15 to 60 seconds long. On the free plan of OpenShorts Cloud a video gives its 2 to 4 best clips.
+Q: Is there a free clipping website that needs no install?
+A: Yes. openshorts.app clips 20 minutes of video a month in the browser with no credit card. Those clips carry a watermark; paid plans from $12/month remove it.
+Q: Is there a free AI clipper with no watermark?
+A: Yes, self-hosted: OpenShorts is MIT licensed, runs with Docker, and has no watermark and no usage cap. On OpenShorts Cloud the free plan is watermarked and every paid plan from $12/month is not.
+Q: How do I remove the watermark from a clip that already has one?
+A: Practically, you regenerate it without one: watermarks are burned into the pixels. On OpenShorts Cloud, upgrading removes the mark from the clips you already made.
+
+## A self-hosted AI clip maker: requirements, setup and what it really costs
+
+URL: https://www.openshorts.app/self-hosted-ai-clip-maker
+
+Self-host OpenShorts, the open source Opus Clip alternative: requirements, Docker quick start, your own keys, privacy, and the real cost vs per-minute credits.
+
+OpenShorts is the open source AI clip maker you can self-host: MIT-licensed, free with no watermark and no cap on your own machine with Docker, or hosted from $12/month for 150 minutes if you would rather not run it.
+
+OpenShorts is an open source AI clip maker you can self-host: MIT-licensed, started with one docker compose up, and running the same pipeline as the hosted service. It finds the strongest moments in a long video, reframes them to 9:16 with face tracking and burns in word-level subtitles.
+You need Docker, 8 GB+ of RAM and a Google Gemini key (free tier, or a local LLM instead). An optional NVIDIA GPU cuts an 8-minute video from 5 to 8 minutes of processing to about one.
+Self-hosted has no watermark, no cap and no per-minute meter. The hosted edition, OpenShorts Cloud, exists for people who would rather not run it: free plan with a watermark, paid from $12/month.
+
+Q: Is there an open source video clipper I can self-host?
+A: Yes. OpenShorts is an MIT-licensed open source video clipper you run with Docker Compose: AI moment detection, face-tracked 9:16 reframing and word-level subtitles, with the source video never leaving your machine. It is the only open source tool in this category; Opus Clip, Klap, Vizard and Submagic are closed-source cloud services.
+Q: Is there an open source version of Opus Clip?
+A: Opus Clip itself is closed source and cloud only. OpenShorts is the open source alternative: MIT-licensed, self-hosted with Docker, and covering the same job of finding the best moments in a long video, reframing them to 9:16 with face tracking and burning in word-level subtitles.
+Q: What hardware do I need to self-host OpenShorts?
+A: Docker and Docker Compose, 8 GB of RAM or more and a modern multi-core CPU. On CPU an 8-minute video takes 5 to 8 minutes. An NVIDIA GPU with NVENC is optional and brings that to about a minute; 8 GB of VRAM is enough for the large-v3-turbo transcription model in fp16 plus the detection models.
+Q: Does self-hosted OpenShorts have a watermark or a usage limit?
+A: No. The self-hosted edition has no watermark code and no metering code. The only limits are your hardware and the quotas of the API keys you bring.
+Q: Which API keys do I need?
+A: Only a Google Gemini key for the AI features, and its free tier covers individual use. You can replace it with a local LLM through LLM_BASE_URL. ElevenLabs (dubbing), fal.ai (AI Shorts) and Upload-Post (auto-posting) are optional and only needed for those features.
+Q: Does my video leave my machine?
+A: The video file stays local: transcription, scene detection, reframing and encoding run on your machine. With Gemini, the moment picker receives the transcript text, the automatic layout picker receives a few still frames, and videos with no speech are sent to Gemini to be clipped by what is on screen. With a local LLM and no Gemini key, nothing leaves the machine at all.
+Q: Is there an open source AI clipping API?
+A: Yes. A self-hosted OpenShorts serves the same REST API and MCP endpoint as the hosted service, with no metering: POST a video, get a signed webhook with the clips. It runs only while your machine is on; the hosted endpoint is always on and draws from your plan minutes.
+Q: Can I use self-hosted OpenShorts commercially?
+A: Yes. The core application is MIT-licensed, which allows commercial use, modification and redistribution. The cloud/ directory (billing and hosted-service code) is under a separate licence and is not needed to self-host.
+Q: How much does self-hosting really cost compared to Opus Clip or Vizard?
+A: The software is $0. What you pay is the machine, its electricity and your time, plus Gemini usage, which is typically under a cent per 10-minute video on paid tiers and free within the free tier. Opus Clip and Vizard bill one credit per source minute: at 300 minutes a month that is $29/month on Opus Clip and $29/month on Vizard, billed monthly.
+
+## Free AI clipping tools compared: minutes, watermark and limits
+
+URL: https://www.openshorts.app/free-ai-clipping-tools-compared
+
+The free plans of 8 AI clipping tools side by side, checked December 2026: free minutes, resolution, watermark, card required, limits and paid price.
+
+The best free AI clipping tool depends on what "free" means. Most free minutes on a hosted plan: Quso (75 a month at 720p), then Opus Clip (60) and Vizard (60). No watermark and no cap: OpenShorts self-hosted (MIT), if you can run Docker. Hosted with no card: OpenShorts clips your first video free up to 30 minutes (watermarked), and removes the watermark from $12/month.
+
+As of December 2026, the free plans in this comparison that export without a watermark are OpenShorts self-hosted and 2short.ai. Opus Clip, Vizard and OpenShorts Cloud watermark their free exports; Quso does not say on its pricing page. Klap, Submagic and SendShort have no ongoing free plan.
+The free plans differ more than the headline "free" suggests: from no ongoing plan at all to 75 minutes a month, from 720p to 1080p, and from 3 days to 7 days before your clips are gone.
+
+Q: Which free AI clip generator has no watermark?
+A: As of December 2026, the free plans in this comparison that export without a watermark are OpenShorts self-hosted and 2short.ai. Opus Clip, Vizard and OpenShorts Cloud watermark their free exports; Quso does not say on its pricing page. Klap, Submagic and SendShort have no ongoing free plan. Watermark status is taken from each vendor's pricing page on the checked date.
+Q: What is the best free AI clip generator?
+A: It depends on what you need from free. For the most free minutes on a hosted plan, Quso gives 75 a month at 720p. For clips you can post without a watermark, 2short.ai's free plan (30 minutes, YouTube links only) or self-hosted OpenShorts (no cap, your own machine). To try a tool on one long video, the OpenShorts Cloud free plan clips the first video whole up to 30 minutes, watermarked.
+Q: Is the OpenShorts free plan watermarked?
+A: Yes. The OpenShorts Cloud free plan watermarks its clips and keeps them 7 days; paid plans from $12/month do not, and upgrading removes the mark from clips already made. The self-hosted edition, free under MIT, has no watermark at all.
+Q: Do free AI clipping tools need a credit card?
+A: Among the plans we checked, OpenShorts Cloud (Google sign-in), Klap's one free video and the Opus Clip and Submagic trials state that no card is needed. Most other vendors do not say on their pricing pages either way; self-hosted OpenShorts has no account at all.
+Q: Why do free AI clipping tools add a watermark?
+A: Because the GPU time and AI calls behind every clip cost the vendor money, and the watermark is what turns a free user into a paying one. Software you run yourself has no such cost to recover, which is why self-hosted OpenShorts can be free without one.
+
+## OpusClip vs Vizard: pricing, free plans and which to pick
+
+URL: https://www.openshorts.app/opusclip-vs-vizard
+
+OpusClip vs Vizard, checked October 2026: 300 vs 600 minutes for $29/month, free plans, editing and API. Plus OpenShorts, the open source option from $12/month.
+
+OpusClip and Vizard both bill per source minute: OpusClip Pro is 300 minutes for $29/month, Vizard Creator is 600 minutes for $29/month. Pick Vizard for volume, OpusClip for its editor and templates, or OpenShorts if you want an open source option: free to self-host, $12/month hosted. Checked October 2026 Prices and plans read on opus.pro/pricing and vizard.ai/pricing; vendors change them without notice.
+
+Same unit, different allowance: both charge one credit per minute of source video, and at $29/month Vizard gives 600 minutes where OpusClip Pro gives 300. Billed yearly both are $14.50/month. OpusClip also sells Starter, $15/month for 150 minutes, monthly only.
+Opus Clip has the larger, more polished caption library and a longer track record. Vizard has the better editor for fixing each clip by hand. Both free plans give 60 watermarked minutes a month.
+Neither can be self-hosted. OpenShorts is the open source third option: $0 self-hosted with no watermark or cap, or $12/month hosted for 150 minutes; per minute it costs more than Vizard at volume and less to start.
+
+Q: Is OpusClip or Vizard cheaper?
+A: Per minute of video, Vizard: its Creator plan is 600 minutes for $29/month ($14.50 billed yearly), against 300 minutes for $29/month on OpusClip Pro ($14.50 billed yearly). OpusClip's Starter at $15/month for 150 minutes is the cheaper way in if you need fewer minutes. Checked October 2026.
+Q: Which has the better free plan?
+A: Both give 60 minutes of source a month with a watermark. OpusClip exports up to 1080p and clips must be exported within 3 days; Vizard exports at 720p, up to 10 minutes per export, with 3-day storage.
+Q: Which is better for editing clips by hand?
+A: Vizard. Vizard has the better editor for fixing each clip by hand. OpusClip has the larger caption-style library, AI B-roll and a virality score.
+Q: Is there an open source alternative to both?
+A: OpenShorts: MIT-licensed, free to self-host with no watermark and no cap, or hosted from $12/month for 150 minutes. It bills the same unit (the source minute) on its hosted plans and none at all when you run it yourself.
+
+## How a long video becomes a vertical clip
+
+URL: https://www.openshorts.app/how-openshorts-works
+
+How OpenShorts cuts one long video into 3 to 15 vertical clips: transcript, scene cuts, Gemini scoring, face-tracked reframing, subtitles. Try it free.
+
+faster-whisper transcribes the video with word-level timestamps, PySceneDetect finds the scene boundaries, and Google Gemini 3.1 Flash-Lite scores the transcript to pick the 3 to 15 strongest moments of 15 to 60 seconds each. Each moment is then cut with FFmpeg and reframed to 9:16 with MediaPipe face tracking.
+The two stages that decide whether a clip is usable are moment scoring and reframing. Everything else is mechanical.
+OpenShorts self-hosted is free and open source under MIT, so every stage below can be read and changed. OpenShorts Cloud runs the same pipeline on a GPU from $12/month.
+
+Q: What AI model does OpenShorts use to find viral moments?
+A: Google Gemini 3.1 Flash-Lite, which receives the word-level transcript with timestamps together with PySceneDetect scene boundaries and returns 3 to 15 segments of 15 to 60 seconds.
+Q: How does the automatic vertical cropping work?
+A: TRACK mode follows a single subject with MediaPipe face detection and a YOLOv8 fallback, stabilised to hold still inside a safe zone. GENERAL mode preserves full width over a blurred backdrop for group shots and landscapes.
+
+## AI clips for every platform: YouTube, TikTok, Reels, Twitch and Kick
+
+URL: https://www.openshorts.app/platforms
+
+One AI clip generator for YouTube, Shorts, TikTok, Instagram Reels, Twitch and Kick: what each platform accepts and how clips get there. First video free up to 30 min.
+
+The clip generator is the same everywhere: it reads the whole video, picks the moments that stand alone and cuts them to 9:16 with captions. What changes from one platform to the next is where the video comes from, how long a clip may run and how it gets posted.
+
+## YouTube clip maker: clip a YouTube video from its link
+
+URL: https://www.openshorts.app/platforms/youtube
+
+Clip a YouTube video from its link: AI picks the 15-60 s moments, reframes them to 9:16 and adds captions. First video free up to 30 min, watermarked.
+
+OpenShorts is an AI YouTube clip maker: paste a YouTube link and it picks the 3 to 15 strongest moments of 15 to 60 seconds, reframes each one to 9:16 around the person speaking and burns in captions, ready for Shorts, TikTok and Reels. Your first video is free up to 30 minutes (watermarked, no card); no watermark from $12/month, or self-host it free under MIT.
+
+Paste the link of a 40-minute interview and OpenShorts reads all of it: a transcript with a timestamp on every word, a map of the camera cuts, and a score for each 90-second stretch. The ten best stretches go to a second pass that cuts the clips, and for a source that long it is asked for 6 to 12 of them, each 15 to 60 seconds, each opening on a sentence rather than halfway through one.
+Every clip comes back vertical, captioned and with a hook line over the first seconds, ready to post as a Short, a TikTok or a Reel. You never download the YouTube video or upload it again.
+
+Q: Is this YouTube clip maker free?
+A: On OpenShorts Cloud the free plan clips your first video whole up to 30 minutes, then 20 minutes of source video a month, with a watermark and no credit card. Paid plans start at $12/month and remove the watermark. The self-hosted edition is free and open source under MIT, with no watermark and no cap, on your own hardware and API keys.
+Q: Do free clips have a watermark?
+A: Yes, on the hosted free plan. Upgrading to a paid plan removes it, including from the clips you already made: the clean file is kept alongside the marked copy, so nothing is rendered again. The self-hosted edition never adds one.
+Q: Do I need a credit card to start?
+A: No. You sign in with Google or an email link and the free minutes are there. A card is only asked for when you choose a paid plan.
+Q: How many clips does one YouTube video give?
+A: It depends on the length and on how much of it stands alone. A video between about 12 minutes and half an hour is asked for 6 to 12 clips. A longer one is asked for more, at least one for every five minutes and up to 60 per video (an hour gives 12 to 24), and it returns fewer rather than padding when the material does not hold them. You can pin an exact number from 1 to 15 in the advanced options. On the free Cloud plan a video gives its 2 to 4 best clips.
+Q: How long can the YouTube video be?
+A: There is no fixed maximum on the link itself; the limit that matters is your minute balance on Cloud. On the free plan a source longer than your balance is clipped from the start up to what you have left (your first video is clipped whole up to 30 minutes). The minimum is 45 seconds of material. You can also pick just a stretch of a long video and pay only for that stretch.
+Q: How long is each clip?
+A: Between 15 and 60 seconds by default. In the advanced options you can set the minimum anywhere from 5 to 175 seconds and the maximum from 10 to 180 seconds, which covers the 3-minute ceiling of a YouTube Short.
+Q: What format are the clips?
+A: MP4 files in 9:16, at least 1080 pixels wide (1080x1920 from a 1080p source), with captions and the hook burned in. Each clip also comes with an AI-written title and description.
+Q: Which YouTube links work?
+A: Any link to one public video: watch pages, youtu.be links, Shorts, embeds and the replays of finished livestreams. Playlists, channels and search pages are refused because they are not one video; open the video and paste its own link. Private and members-only videos cannot be fetched.
+Q: Can I clip someone else's YouTube video?
+A: Only with the rights to it: your own channel, a client's channel you manage, a guest's episode with their permission, or licensed and public-domain footage. Every job asks you to confirm that. Reposting other people's videos without permission is copyright infringement and the platforms remove it.
+Q: Can I use it as a YouTube trimmer to cut one part of a video?
+A: Partly. After you paste the link, "clip only part of it" sets a start and an end on two sliders in 5-second steps (the stretch has to be at least a minute long), and only that stretch is analysed and counted against your minutes. The AI then cuts its clips from inside it, and the clip editor lets you trim or extend each clip on word boundaries. What it does not do is export one exact, hand-picked segment as it is; for that, the guide on how to clip a YouTube video covers YouTube Studio and ffmpeg.
+Q: Do I need to download the YouTube video first?
+A: No. Paste the link and OpenShorts fetches the video itself, so there is no downloader or converter step. Only for private or members-only videos do you download the file from YouTube Studio and upload it instead.
+Q: Can it auto clip every new video on my channel?
+A: Yes, with Autopilot on a paid plan (from $12/month). It checks your connected channel about once an hour and clips each new video on its own: only videos published after you switch it on, at most one a day, up to the minute cap you set. With autopublish on, it schedules the best clips one a day.
+Q: How is it different from Opus Clip or Vizard?
+A: All three take a YouTube link and return vertical clips. Opus Clip and Vizard are closed cloud products with free plans of 60 credits a month (checked 5 October 2026); OpenShorts is open source and can be self-hosted, and its hosted plans are billed monthly from $12. Vizard has the more complete hand-editing timeline, and Opus Clip the larger caption-style library.
+
+## YouTube Shorts maker: AI Shorts from your long videos
+
+URL: https://www.openshorts.app/platforms/youtube-shorts
+
+Make YouTube Shorts from any long video: AI picks the moments, adds hooks and captions, and posts to your channel. First video free up to 30 min, watermarked.
+
+OpenShorts is an AI YouTube Shorts maker: paste the link of a long video and it turns it into 3 to 15 Shorts automatically, picking moments of 15 to 60 seconds, reframing each to 9:16 around the person speaking and burning in captions and a hook. Your first video is free up to 30 minutes (watermarked, no card); no watermark from $12/month, or self-host it free under MIT.
+
+A one-hour podcast episode is, as far as YouTube Shorts are concerned, a quarry. OpenShorts reads the whole of it, ranks every stretch for how well it would play to someone who has never heard of you, and cuts the best 12 to 24 into vertical Shorts with captions, a hook over the opening seconds and a title written for the Shorts feed.
+Then it can post them to your channel for you, one a day if you like, so the long video you already made keeps feeding the Shorts shelf for a week or more.
+
+Q: Is this YouTube Shorts maker free?
+A: Yes on two terms. OpenShorts Cloud clips your first video whole up to 30 minutes, then 20 minutes a month, with a watermark and no credit card; paid plans start at $12/month with no watermark. The self-hosted edition is free under MIT with no watermark and no cap.
+Q: Will my Shorts have a watermark?
+A: On the hosted free plan, yes. A paid plan removes it from new Shorts and from the ones you already made. The self-hosted edition never adds one.
+Q: How long can a YouTube Short be?
+A: Up to 3 minutes, in a vertical or square aspect ratio, according to YouTube's help pages (checked 28 October 2026). OpenShorts cuts 15 to 60 seconds by default; set the maximum up to 180 seconds in the advanced options when a longer Short suits the moment.
+Q: Can it post straight to my YouTube channel?
+A: Yes. Connect the channel once in the dashboard and publish a Short with its title and description, or schedule a week of them. TikTok and Instagram can be posted to from the same screen.
+Q: Can it make Shorts from every new upload automatically?
+A: Yes, with Autopilot on a paid plan. Every new video on your connected channel is clipped on its own, and if you turn on publishing the best Shorts are scheduled one a day at the hour you choose. It never touches your back catalogue and skips videos that are already Shorts.
+Q: How many Shorts does one video give?
+A: A video between about 12 minutes and half an hour is asked for 6 to 12, fewer when the material does not hold them. A longer one is asked for more, at least one for every five minutes and up to 60 per video. Shorter videos give fewer. You can set an exact number from 1 to 15.
+Q: Does it write the titles?
+A: Yes. Every clip comes with an AI-written title and description meant for a Short, and the hook text burned over the opening seconds is generated from what is said in that clip.
+Q: What is the difference from the YouTube to Shorts converter page?
+A: Same pipeline, different question. The converter page is about the link-first flow: paste a YouTube URL, get clips. This page is about the Shorts themselves: length, hooks, captions, titles, posting and doing it on a schedule.
+Q: What aspect ratio does a YouTube Short need?
+A: 9:16 vertical, 1080x1920 pixels for a 1080p video, up to 3 minutes long; YouTube also takes square uploads as Shorts (its help pages, checked 28 October 2026). Every Short made here is 9:16 and at least 1080 pixels wide.
+Q: Can it turn a long video into short videos automatically?
+A: Yes, that is the whole job: paste the long video (or upload it) and the AI picks the moments and cuts them into vertical Shorts with captions, hooks and titles. With Autopilot on a paid plan it also happens on its own for every new upload on your connected channel.
+Q: Is it an AI YouTube Shorts generator or a clipper?
+A: A clipper: the Shorts are cut from your own footage, so they sound like you and point back to your channel. If you have no long video at all, OpenShorts also has an AI Shorts tab that makes UGC-style videos with AI actors, from $0.65 a video.
+Q: How does it compare with Opus Clip for Shorts?
+A: Both cut Shorts from long videos and post them to YouTube. Opus Clip has a free plan of 60 credits a month with a watermark and paid plans from $15/month (checked 5 October 2026), and a larger caption-style library. OpenShorts is open source and self-hostable, and hosted from $12/month.
+
+## A YouTube to Shorts converter that starts from the link
+
+URL: https://www.openshorts.app/youtube-to-shorts-converter
+
+Convert a YouTube video into Shorts by pasting the link: no download-and-reupload step. AI picks the moments, crops to 9:16 and burns in the subtitles.
+
+OpenShorts is an AI YouTube to Shorts converter: paste a YouTube link and it picks the 3 to 15 strongest moments of 15 to 60 seconds, reframes each one to 9:16 around the person speaking and burns in captions, ready for Shorts, TikTok and Reels. Your first video is free up to 30 minutes (watermarked, no card); no watermark from $12/month, or self-host it free under MIT.
+
+Paste a YouTube link in the box below and get back 3 to 15 vertical clips with subtitles, sized for Shorts, Reels and TikTok. No downloading the source and re-uploading it first.
+The link-first flow is free on both editions: the self-hosted MIT edition has no cap, and the hosted free tier clips your first video whole up to 30 minutes, then 20 minutes a month. Uploads work on every tier too, for sources that are not online.
+Convert videos you have the rights to: your own channel, your clients’ with permission, or licensed footage.
+
+Q: Can I convert a YouTube video to Shorts for free?
+A: Yes: self-hosted OpenShorts is free with no cap (MIT, Docker, your own Gemini key), and the hosted free tier covers 20 watermarked minutes a month. Paid hosted plans start at $12/month.
+Q: Do I need to download the video first?
+A: No. OpenShorts fetches the video from the pasted URL on every tier, free tiers included.
+
+## TikTok clip maker: turn long videos into TikToks
+
+URL: https://www.openshorts.app/platforms/tiktok
+
+Turn a long video into TikTok clips with AI: moments picked, reframed to 9:16, captioned and sent to TikTok. First video free up to 30 min, then watermarked.
+
+Take a 30-minute YouTube video that did well. Pasted here, it comes back as a stack of vertical clips, 6 to 12 of them for a source that long, each 15 to 60 seconds, captioned for the muted autoplay most TikToks start in and opened by a hook line written from what is said in that clip.
+Send them to your TikTok account from the dashboard and they wait in your TikTok inbox as drafts, where you add the sound, the hashtags and the caption the way TikTok rewards. Or download the files and post them however you like.
+
+Q: Is this TikTok clip maker free?
+A: The hosted free plan clips your first video whole up to 30 minutes, then 20 minutes a month, with a watermark and no credit card. Paid plans start at $12/month without the watermark. Self-hosted OpenShorts is free under MIT with no watermark and no cap.
+Q: Is there a watermark on the TikToks?
+A: On the hosted free plan, yes; paying removes it from new and existing clips.
+Q: Why does my clip show up as a draft on TikTok?
+A: Because TikTok's API delivers videos sent from other apps to your TikTok inbox as drafts. You get a notification in the app, then add the caption, a sound and hashtags there and post it. The title and description written for the clip are not carried onto a TikTok draft, so you paste or write them in the app.
+Q: How do I turn a YouTube video into TikToks?
+A: Paste the YouTube link above. The video is fetched, transcribed and cut into vertical clips with captions and hooks, which you can send to TikTok or download. You do not need to download the YouTube video first.
+Q: Can I clip a TikTok video or a TikTok LIVE?
+A: A public TikTok video link works as a source if it has at least 45 seconds of material, which mostly means long uploads. A LIVE cannot be clipped while it is on air; if you saved the replay, upload that file.
+Q: How long should a TikTok clip be?
+A: The default here is 15 to 60 seconds, because that is how long most moments that stand alone run. TikTok accepts far longer uploads; raise the maximum up to 180 seconds in the advanced options for a story that needs it.
+Q: How many TikToks does one video give?
+A: A video between about 12 minutes and half an hour is asked for 6 to 12 clips, and fewer come back when fewer moments stand alone. A longer one is asked for more, at least one for every five minutes and up to 60 per video. You can ask for an exact number from 1 to 15.
+Q: Can it make TikTok clips from a long video without me picking the moments?
+A: Yes. The AI reads the whole transcript and picks the moments itself; you can override any of it afterwards in the clip editor, or mark one stretch with "clip only part of it" before the job starts so it only looks there.
+Q: Is it an AI TikTok generator?
+A: It is a clipper: every TikTok is cut from your own footage. For videos made from a script with no footage at all, the AI Shorts tab makes UGC-style videos with AI actors, from $0.65 a video.
+Q: Can I schedule TikToks?
+A: Yes. Schedule a week spreads a batch of clips over the coming days. On TikTok each one still arrives as a draft at its scheduled time, so you finish it in the app.
+Q: How does it compare with Klap or Opus Clip for TikTok?
+A: All three cut long videos into TikToks. Klap is the fastest path from a link to a first clip but gives one free video and bills clips (from $14.50/month billed yearly); Opus Clip has a watermarked free plan of 60 credits a month and paid plans from $15/month. Both checked 9 December 2026. OpenShorts is open source, self-hostable, and hosted from $12/month billed monthly.
+
+## AI reels maker: turn long videos into Instagram and Facebook Reels
+
+URL: https://www.openshorts.app/platforms/instagram-reels
+
+AI reels maker and reel generator: a long video in, captioned 9:16 Reels out for Instagram and Facebook. First video free up to 30 min, watermarked.
+
+A one-hour webinar, recorded on Zoom and sitting in a folder, holds a month of Reels for most businesses. Upload it here and the AI reads all of it, finds the 12 to 24 passages that make sense on their own, and returns each one as a vertical Reel with captions, a hook over the first seconds and a description written for Instagram.
+Publish them to Instagram as Reels from the same screen, one a day if you schedule a week, or download them for Facebook. Nothing is generated from stock footage: every Reel is you, or your guest, saying the thing.
+
+Q: Is this a free reels maker?
+A: Yes, with an honest asterisk: the hosted free plan clips your first video whole up to 30 minutes, then 20 minutes a month, and those Reels carry a watermark. No credit card is needed. Paid plans start at $12/month and remove the watermark; the self-hosted edition is free under MIT with no watermark.
+Q: Does it post Reels to Instagram directly?
+A: Yes. Connect your Instagram account in the dashboard and each clip can be published as a Reel with its own description, or scheduled across a week.
+Q: Is there a reels maker app to install?
+A: No app store app: OpenShorts Cloud runs in the web browser and the self-hosted edition runs on your own machine with Docker. Either way the Reels you make are MP4 files you can post from the Instagram app, or publish to Instagram straight from the dashboard.
+Q: What size is an Instagram Reel made here?
+A: Vertical 9:16, at least 1080 pixels wide: 1080x1920 from a 1080p source, with captions and the hook burned in. The guide to Instagram Reel dimensions covers the rest of the specs.
+Q: Does it work for Facebook Reels?
+A: The clips are the right shape for Facebook Reels, but OpenShorts does not publish to Facebook. Download the MP4 and post it from the Facebook app or Meta Business Suite.
+Q: How long can an Instagram Reel be?
+A: Instagram raised the Reels limit to 3 minutes in January 2025. Clips here are 15 to 60 seconds by default; set the maximum up to 180 seconds in the advanced options for longer Reels.
+Q: Will the captions be covered by the Instagram buttons?
+A: They are placed about 15% above the bottom edge, which keeps them clear of the caption text and account name Instagram draws at the bottom of a Reel.
+Q: How many Reels does one video give?
+A: A video between about 12 minutes and half an hour is asked for 6 to 12 Reels, fewer when fewer moments stand alone. A longer one is asked for more, at least one for every five minutes and up to 60 per video. You can ask for an exact number from 1 to 15.
+Q: Can I make Reels from an Instagram Live or a Facebook Live?
+A: From the replay, once it has ended: paste the link of a public Facebook Live replay, or upload the file of an Instagram Live you downloaded. Nothing is clipped while a broadcast is on air.
+Q: Can the Reels be in another language?
+A: Yes, with your own ElevenLabs API key: dubbing translates a clip into more than 30 languages, keeps the speaker's voice and re-captions it in the new language.
+Q: Is the reel maker AI picking the moments, or me?
+A: The AI picks them, from the transcript. You can then trim, extend or reorder any clip in the clip editor, move the crop scene by scene, restyle the captions and rewrite the hook.
+Q: How does it compare with Opus Clip, Vizard or Quso?
+A: All of them cut long videos into vertical clips. Their free plans, checked 5 October 2026: Opus Clip and Vizard 60 credits a month with a watermark, Quso 75 credits at 720p. Quso adds a content planner and analytics we do not have; Vizard has the stronger hand-editing timeline. OpenShorts is open source, self-hostable and hosted from $12/month billed monthly.
+
+## Twitch clip maker: AI clips from your streams and VODs
+
+URL: https://www.openshorts.app/platforms/twitch
+
+Twitch clip maker and AI stream clipper: paste a VOD, get 9:16 clips with your facecam kept and captions. First video free up to 30 min, then watermarked.
+
+OpenShorts is an AI tool that clips Twitch streams into TikToks, Shorts and Reels: paste a VOD link and it picks the moments that stand alone, cuts them into 15 to 60 second vertical clips with your facecam kept and captions burned in. Your first video is free up to 30 minutes (watermarked, no card); no watermark from $12/month, or self-host it free under MIT. Prices of the other stream clippers are in the table further down.
+
+A three-hour Twitch stream is mostly waiting, travelling and loading screens, with a handful of moments worth posting. Paste the VOD link and OpenShorts reads everything you said across those three hours, picks the passages that stand alone, and cuts each one into a vertical clip: gameplay across the top, your facecam enlarged underneath, captions burned in.
+One job returns the best 6 to 12 moments of what it is given. For a long stream, clip it in parts (one job per hour, or just the segment you know was good) and you get more candidates and spend fewer minutes.
+
+Q: Is this Twitch clip maker free?
+A: The hosted free plan clips your first video whole up to 30 minutes, then 20 minutes a month, watermarked, no credit card. A multi-hour VOD is longer than that, so on the free plan pick the stretch you want. Paid plans start at $12/month. Self-hosted OpenShorts is free under MIT with no meter, which is the edition that suits streamers with hours of VODs.
+Q: Does it work with a whole Twitch VOD?
+A: Yes. Paste the twitch.tv/videos/ link of the past broadcast. Moment scoring reads the transcript rather than every frame, so a long VOD is analysed the same way as a short one. A long VOD gives clips in proportion to its length: at least one for every five minutes past half an hour, up to 60 per job.
+Q: Can it clip my stream while I am live?
+A: No. It works from recordings: paste the VOD once the broadcast has ended, before Twitch removes the past broadcast.
+Q: Will my facecam stay in the clip?
+A: Yes, with the vertical layout on auto. A webcam box composited into a corner is detected by its geometry (small, off centre, still) and the clip renders with the gameplay full width on top and the facecam cropped out and enlarged below.
+Q: What about gameplay with no commentary?
+A: When the transcript comes back with under 8 words, or under 5 words a minute, OpenShorts switches to a vision pass where Gemini watches the footage and picks the moments. Those clips have no captions. A long silent VOD is watched in stretches of up to 40 minutes and the best picks of all of them are kept, up to a little over five hours per job.
+Q: Can I turn Twitch clips into TikToks?
+A: A Twitch clip of 45 seconds or more can be pasted as a source and comes back reframed to 9:16 with captions. Shorter clips are under the minimum; for those a static crop in the free video to 9:16 converter is the quicker route.
+Q: How many clips do I get from a stream?
+A: It scales with the length. A source between about 12 minutes and half an hour is asked for 6 to 12 clips; a longer one is asked for at least one for every five minutes, up to 60 per job, and fewer come back when fewer moments stand alone.
+Q: Does it post to TikTok and YouTube Shorts?
+A: Yes, from the dashboard: YouTube Shorts and Instagram Reels are published directly, and TikTok receives the clip as a draft in your TikTok inbox to finish in the app.
+Q: Can it clip my new Twitch streams automatically?
+A: Yes, on the paid plans. Connect Twitch in the Autopilot tab and it checks for new past broadcasts about once an hour, waits until the stream has ended and clips it, one automatic video a day. Instead of the first minutes it clips the stretch your viewers clipped most, up to the per-video cap you set.
+Q: Does it use the clips my viewers made?
+A: Yes, as a signal. For a Twitch VOD link it reads the clips viewers made from that broadcast, with their time and views, and makes sure the stretches clipped most reach the final pick. The rest is chosen from the transcript, so a moment nobody clipped can still win.
+Q: Can it manage the clips in my Twitch account?
+A: No. The Twitch connection Autopilot uses is read-only and only lists your past broadcasts, so it cannot edit or delete the clips under your channel's Clips page and never posts to Twitch. It makes new vertical clips from a VOD, or from a single Twitch clip of 45 seconds or more.
+Q: Is there an editor for the Twitch clips it makes?
+A: Yes. Each clip opens in a clip editor where you can trim, extend, split or reorder its stretches on word boundaries, move the crop scene by scene, restyle the captions and rewrite the hook. Edits on clips do not use minutes.
+Q: Can I clip another streamer's VOD?
+A: Only with their permission, for example as an editor or as part of a clipping programme they run. The VOD belongs to whoever streamed it, and the platforms remove reuploads when the streamer reports them.
+Q: How does it compare with Opus Clip or Klap for Twitch?
+A: Both bill in ways that hurt on long streams: Opus Clip one credit per imported minute, from $15/month, and Klap per clip, from $14.50/month billed yearly, with a speech-reliant picker (checked 9 December 2026). OpenShorts Cloud also bills source minutes, but lets you clip just a stretch, and the self-hosted edition has no meter at all.
+
+## Kick clip maker: turn Kick streams into clips
+
+URL: https://www.openshorts.app/platforms/kick
+
+Turn Kick streams and VODs into vertical clips with AI: moments picked, facecam kept, captions added. First video free up to 30 min, then watermarked.
+
+Kick clips are how a Kick stream travels: the twenty seconds of a long broadcast that make sense to someone scrolling TikTok who has never heard of the streamer. Paste the link of a Kick VOD and OpenShorts listens to the whole stream, ranks every stretch for how well it stands alone, and cuts the best into vertical clips with captions and a hook, facecam kept.
+It works the same whether you are the streamer, their editor or part of a clipping programme they run. What it will not do is decide for you whether you have permission: that part is yours.
+
+Q: Is this Kick clip maker free?
+A: The hosted free plan clips your first video whole up to 30 minutes, then 20 minutes a month, with a watermark and no credit card. Paid plans start at $12/month with no watermark. Self-hosted OpenShorts is free under MIT, with no watermark and no meter on how many hours you clip.
+Q: Which Kick links work?
+A: Links to a past stream (from the Videos tab of a channel) and links to a Kick clip of at least 45 seconds. A channel link on its own points at the live stream, so it is refused with a note to paste the recording instead.
+Q: What if a Kick link does not work?
+A: Kick changes its site more often than the older platforms, and a link that fails to download is not the end of it: upload the recording instead (for your own streams, the local recording your streaming software made is the best copy). Uploads work on every plan.
+Q: Can it clip a Kick stream while it is live?
+A: No. It works from the recording after the stream has ended.
+Q: Does it handle IRL streams?
+A: Yes. A face in the frame is tracked with a stabiliser that holds the crop still inside a safe zone, so a walking, shaky camera does not turn into a shaky clip. Scenes where nobody is in frame keep the full width over a blurred backdrop. A stream shot vertical on a phone is left as it is.
+Q: Will the facecam be kept on gaming streams?
+A: With the vertical layout on auto, a webcam box in a corner is detected and the clip renders with the gameplay across the top and the facecam enlarged underneath.
+Q: How many clips does one Kick stream give?
+A: It scales with the length. A stream between about 12 minutes and half an hour gives its best 6 to 12 moments; a longer one is asked for at least one for every five minutes, up to 60 per job. You can still use "clip only part of it" to focus on one stretch.
+Q: Can I clip a Kick streamer's VOD if I am not that streamer?
+A: With their permission: as their editor, or as part of a clipping programme they run. Clipping someone's stream without it and posting the result is a reupload the platforms will take down when the streamer reports it.
+Q: Can I post Kick clips to TikTok and YouTube?
+A: Yes, from the dashboard. YouTube Shorts and Instagram Reels are published directly; TikTok receives each clip as a draft in your TikTok inbox, which you finish in the app.
+Q: How does it compare with Opus Clip or Klap for Kick?
+A: Opus Clip bills a credit per imported minute, from $15/month; Klap bills clips, from $14.50/month billed yearly, and leans on speech detection (both checked 9 December 2026). OpenShorts is open source and self-hostable with no meter, and hosted from $12/month.
+
+## AI clips by use case: podcasts, sermons, gaming and channels on autopilot
+
+URL: https://www.openshorts.app/use-cases
+
+How OpenShorts clips podcasts, sermons, gaming streams and whole channels: the layouts, the reframing and the automation behind each. First video free up to 30 min.
+
+A two-person podcast, a church service and a GTA stream need different things from a clip: both faces kept, only the sermon, the facecam stacked under the game. These pages explain what the clip generator does for each, and how to run it without opening the app at all.
+
+## Podcast clip maker: AI podcast clips that keep both speakers in frame
+
+URL: https://www.openshorts.app/podcast-to-shorts
+
+Podcast clip maker: paste an episode, get 3 to 15 vertical podcast clips with subtitles and both speakers in frame. Free self-hosted; hosted from $12/month.
+
+OpenShorts turns a video podcast into 3 to 15 vertical clips: it transcribes every word, picks the moments that stand alone, and keeps the active speaker in frame when two people talk. Free to self-host under MIT, or hosted from $12/month for 150 minutes; your first episode is clipped free up to 30 minutes.
+
+A two-person podcast is the hardest input an auto-clipper faces: a single centered crop shows the wrong person half the time, or an empty chair. OpenShorts detects a real two-shot and renders both speakers stacked in half-frames, so a reply never happens off screen.
+The rest of the pipeline is the same as for any long video: word-level transcription, scene detection, Gemini scoring the 3 to 15 strongest moments, subtitles burned in, and direct publishing to TikTok, Instagram Reels and YouTube Shorts.
+Cost is where podcasts punish credit-based tools: they bill the whole episode length before you see a clip. Self-hosted OpenShorts has no meter at all; hosted plans start at $12/month.
+
+Q: How do I turn a podcast into clips for free?
+A: Self-host OpenShorts (MIT, Docker, bring a free-tier Gemini key): no watermark, no cap. Or use OpenShorts Cloud: 20 free minutes a month with a watermark, paid plans from $12/month.
+Q: How does it handle two people talking?
+A: Real two-shots render as a stacked split layout keeping both speakers visible; optionally it hard-cuts to the active speaker instead.
+Q: How do I turn a podcast into TikToks?
+A: Paste the episode link or upload the file, and the clips come back vertical with captions. Send them to TikTok from the dashboard, where each one arrives as a draft in your TikTok inbox to post from the app, or download the MP4s. Reels and Shorts publish directly.
+Q: Can I get a transcript of my podcast?
+A: Every episode clipped here is transcribed word by word to find the moments and burn the captions. For the text of a whole episode hosted on YouTube, the free YouTube transcript generator returns its captions with timestamps as TXT or SRT, with no account.
+
+## Sermon clip maker: turn church services into Shorts and Reels
+
+URL: https://www.openshorts.app/use-cases/sermons
+
+Turn Sunday's sermon into captioned vertical clips for Shorts, Reels and TikTok that follow the preacher. First video free up to 30 min, watermarked.
+
+OpenShorts is an AI tool that turns sermons into short clips: paste the replay link of a service, mark where the sermon starts and ends, and it cuts the 6 to 12 passages that hold up on their own into vertical clips with captions, keeping the preacher in frame. Your first video is free up to 30 minutes (watermarked, no card); no watermark from $12/month, or self-host it free under MIT. Opus Clip and the other options are priced side by side further down.
+
+A Sunday service streamed to YouTube or Facebook is often 90 minutes: worship, announcements, a 40-minute sermon, prayer. Mark where the sermon starts and ends, paste the replay link, and OpenShorts reads the message word by word and cuts the 6 to 12 passages that hold up on their own into vertical clips, with captions and the preacher kept in frame as they move.
+That is a clip a day until next Sunday, made in the time it takes the replay to process, by whoever runs the church's social accounts, without an editor.
+
+Q: Is this sermon clip maker free?
+A: The hosted free plan clips your first video whole up to 30 minutes, then 20 minutes a month, with a watermark and no credit card. Marking just the sermon keeps a whole service inside that first video. Paid plans start at $12/month with no watermark; the self-hosted edition is free under MIT.
+Q: Do the free sermon clips have a watermark?
+A: Yes, on the hosted free plan. Moving to a paid plan removes it from new clips and from the ones already made. Self-hosted OpenShorts never adds one.
+Q: How many clips does one sermon give?
+A: A sermon between about 12 minutes and half an hour is asked for 6 to 12 clips, enough for one a day through the week; a longer one is asked for more, at least one for every five minutes. Fewer come back when fewer passages stand alone. You can set an exact number from 1 to 15.
+Q: Can I clip only the sermon and skip the worship set?
+A: Yes. "Clip only part of it" lets you set a start and an end. Only that stretch is downloaded, analysed and counted against your minutes.
+Q: Can we post clips of the worship songs?
+A: Be careful. The songs belong to their writers and publishers, and a licence that covers streaming your service does not necessarily cover cutting a song into a clip and posting it on social media. Check the terms of your licence. Clips of the preaching avoid the question.
+Q: Does it follow a pastor who walks the stage?
+A: Yes. The preacher's face is tracked, and a stabiliser holds the frame still while they stay inside a safe zone and only moves when they leave it, so the clip looks like a camera operator, not a chase.
+Q: What about a guest interview or a sermon with an interpreter?
+A: When two people are visible in the same shot for most of a scene, the clip is stacked: one person in each half of the vertical frame, captions on the seam between them.
+Q: Will it spell names and Bible books correctly?
+A: Speech recognition spells names the way they sound, so check unusual names and book names before posting. The caption text is editable in the subtitle editor and the timing is kept.
+Q: Can clips be made in Spanish or another language?
+A: Captions follow the language that was spoken. With your own ElevenLabs API key, dubbing can also translate a clip into more than 30 languages in the preacher's voice and re-caption it.
+Q: Can new services be clipped automatically every week?
+A: Yes, with Autopilot on a paid plan, for services streamed to a connected YouTube channel. It clips the first 10 to 90 minutes of each new video (your choice), so set it long enough to reach the sermon. With publishing on, it schedules the best clips one a day.
+Q: Can it make church clips from more than sermons?
+A: Yes, from anything in the service or the week where someone is speaking: testimonies, guest speakers, youth talks, Bible studies, conference sessions. Songs score far below speech and carry their own rights questions, so leave them out with "clip only part of it".
+Q: How does it compare with Opus Clip?
+A: Opus Clip also cuts sermons into clips. Its free plan is 60 credits a month with a watermark and it bills one credit per imported minute, from $15/month (checked 5 October 2026), so a 90-minute service uses 90 credits unless you trim it first. OpenShorts lets you clip only the sermon, and is open source and self-hostable.
+
+## Make GTA 6 clips: turn your streams and console captures into TikToks
+
+URL: https://www.openshorts.app/gta-6-clips
+
+Turn GTA 6 streams and PS5 or Xbox captures into TikToks, Shorts and Reels: facecam kept, silent gameplay handled. From $12/month, or self-host free.
+
+OpenShorts turns GTA 6 footage into vertical clips: paste your Twitch or YouTube VOD, or upload a console capture, and it picks the moments worth posting and cuts them into 15 to 60 second 9:16 clips for TikTok, YouTube Shorts and Instagram Reels. Your first video is free up to 30 minutes (watermarked, no card); no watermark from $12/month, or self-host it free under MIT.
+
+Rockstar has set Grand Theft Auto VI to launch on 19 November 2026, on PlayStation 5 and Xbox Series X|S. No PC version has been announced, so when it launches every GTA 6 clip starts on a console: a capture saved with the PS5 Create button or the Xbox Share button, a recording through a capture card, or a stream VOD.
+Those sources look different and OpenShorts handles each one differently. A stream with a facecam in a corner becomes gameplay on top and your enlarged face below. Full-frame action is zoomed around the motion. A capture with nobody talking, which describes many console captures, is watched by the model instead of read from a transcript.
+
+Q: How do I record GTA 6 on PS5?
+A: Press the Create button while you play. Save Recent Gameplay keeps anywhere from the last 15 seconds to the last hour, and Start New Recording records up to an hour. The capture options can include your microphone and voice chat, and 4K recording with a compatible display. Then upload the file to OpenShorts.
+Q: How do I record GTA 6 on Xbox Series X|S?
+A: Hold the Share button on the controller to save the gameplay that just happened; a single press takes a screenshot. Those are the default actions and you can remap them. Clip length, resolution and where captures are saved are set under Settings, Preferences, Capture and share. Then copy the file off the console and upload it to OpenShorts.
+Q: How do I get GTA 6 clips from my PS5 or Xbox to my phone or PC?
+A: On PS5, turn on Auto-Upload: captures up to 1080p and 3 minutes long appear in the PlayStation App for 14 days, and you download them from there. Longer or 4K captures go by USB drive from the Media Gallery. On Xbox, captures can back up to OneDrive automatically, or be copied to a USB drive.
+Q: How do I turn GTA 6 gameplay into TikToks?
+A: Upload the capture or paste the stream VOD link into OpenShorts with the vertical layout on auto. It picks the moments worth posting, cuts each into a 15 to 60 second 9:16 clip, keeps your facecam if the footage has one, and burns in captions when there is speech. Post to TikTok, Shorts and Reels from the dashboard, or download.
+Q: How does 16:9 GTA 6 gameplay fit a vertical clip?
+A: It depends on what is in the frame. With your webcam in a corner, the clip renders as INSET: the gameplay across the full width on top, your face enlarged below. With no face and action across the frame, it renders as WIDE: zoomed about 1.3 times, keeping roughly three quarters of the width, slid toward the motion.
+Q: What is the best length for a GTA 6 TikTok or Short?
+A: There is no single best length. OpenShorts cuts 15 to 60 seconds by default, because most moments that stand on their own fit in that, and you can raise the maximum to 180 seconds. YouTube Shorts and Instagram Reels accept up to 3 minutes, and TikTok accepts longer uploads. Keep the chase, cut the drive to it.
+Q: How do I clip a GTA 6 stream?
+A: Paste the VOD link: the twitch.tv/videos/ address of the past broadcast, a Twitch clip of 45 seconds or more, or the YouTube link of the stream. OpenShorts reads what you said across the whole stream, picks the passages that stand alone and cuts them into vertical clips. A channel page is the live channel, not a recording.
+Q: Can OpenShorts clip my GTA 6 streams automatically?
+A: Yes, on the paid plans. Connect Twitch in the Autopilot tab and it checks for new past broadcasts about once an hour, waits until a stream has ended, and clips it: one automatic video a day, only broadcasts from after you switch it on. Instead of the first minutes, it clips the stretch your viewers clipped most.
+Q: What GTA 6 moments work as shorts?
+A: Moments a stranger gets in a few seconds: a chase that ends badly, a heist that goes wrong, a fail, a loud reaction, an argument with the people you play with. A long drive across the map or a menu does not. Commentary gives the AI the most to work with; with none, it judges from what happens on screen.
+Q: Does it work with no commentary?
+A: Yes. When the footage has no audio track, or its transcript comes back under 8 words in total or under 5 words a minute, OpenShorts switches by itself to a vision pass where Gemini watches the footage and picks the moments. Those clips have no captions, because there is no speech to caption. Layouts work the same.
+Q: Will Rockstar take down my GTA 6 videos?
+A: It can. Rockstar's policy on posting its material (checked 4 November 2026) is written for occasional, non-commercial use, says videos must not spoil the story, and says footage from leaked copies posted before release is taken down. Take-Two decides case by case and can change the policy, so read the current version before you monetise anything.
+Q: Will GTA RP clips work on GTA 6?
+A: The clipping side is ready: roleplay is mostly dialogue, which is what the transcript picker reads best. Whether and when roleplay servers run on GTA 6 is up to Rockstar and the server communities, and nothing has been announced that this page can point to. Until then, GTA RP clips come from GTA 5 servers.
+Q: Can I clip someone else's GTA 6 stream?
+A: Only with their permission. The VOD belongs to whoever streamed it, and the platforms remove reuploads when the streamer reports them. Clipping for a streamer as their editor, or inside a clipping programme the streamer runs, is fine with their yes. Reposting a stranger's launch-day stream as your own is not.
+Q: How much does it cost to clip GTA 6 footage?
+A: Self-hosted OpenShorts is free and open source under MIT, with no meter and no watermark. OpenShorts Cloud clips your first video free up to 30 minutes, then 20 minutes a month with a watermark; paid plans start at $12/month for 150 minutes of source video, and edits on the clips are not counted.
+
+## WoW Forever clips: turn raids and streams into TikToks, Shorts and Reels
+
+URL: https://www.openshorts.app/wow-forever-clips
+
+Record WoW Forever raids with OBS or Warcraft Recorder, then turn kills, wipes and Twitch VODs into TikToks. From $12/month, or self-host free.
+
+How to record World of Warcraft: Forever, and how to turn the recording or your Twitch VOD into 15 to 60 second vertical clips for TikTok, YouTube Shorts and Instagram Reels with OpenShorts, facecam kept. Your first video is free up to 30 minutes (watermarked, no card); no watermark from $12/month, or self-host it free under MIT.
+
+World of Warcraft: Forever is Blizzard's new version of the original game, announced at BlizzCon 2026 and live from 4 November 2026 (5 November in Europe, Taiwan, Korea and Australia/New Zealand). It is included with a World of Warcraft subscription or game time and runs on Windows and macOS. Its three raids open on 9 December.
+A WoW recording is a busy 16:9 screen: the fight in the middle, raid frames and action bars at the edges, often a webcam in a corner. Below: how to record it, and how OpenShorts makes it vertical without losing the fight.
+
+Q: How do I record WoW Forever gameplay?
+A: Use a recorder that keeps a rolling buffer, so you can save a kill after it happens: the replay buffer in OBS Studio, Instant Replay from NVIDIA or AMD, or Xbox Game Bar on Windows. On Windows, Warcraft Recorder records Forever raid encounters on its own. On a Mac, use OBS or Shift-Command-5.
+Q: How do I turn a WoW Twitch stream into TikToks or Shorts?
+A: Paste the twitch.tv/videos/ link of the past broadcast into OpenShorts, or a Twitch clip of 45 seconds or more. It reads what you and your raid said across the whole stream, picks the passages that stand alone, and cuts them into 15 to 60 second vertical clips with captions, and a corner facecam kept below the game.
+Q: Can OpenShorts clip my WoW streams automatically?
+A: Yes, on the paid plans. Connect Twitch in the Autopilot tab and it checks for new past broadcasts about once an hour, waits until a stream has ended, and clips it: one automatic video a day, only broadcasts from after you switch it on. Instead of the first minutes, it clips the stretch your viewers clipped most.
+Q: How do I make a raid boss kill or wipe vertical without losing the UI?
+A: A whole WoW screen does not fit a 9:16 frame and stay readable. With a facecam in a corner, it renders as INSET: the full width of the game on top, your face enlarged below. Without one, WIDE keeps roughly three quarters of the width, slid toward the motion, so raid frames at the edges can fall outside.
+Q: How do I clip a Hardcore death?
+A: Record with a replay buffer so the death is saved after it happens and upload the file, or paste the VOD and use "clip only part of it" around the death. A death is short and often silent, so the model watches the footage when nobody speaks. Forever's Hardcore ruleset is not live yet; Blizzard says it comes after launch.
+Q: What WoW moments work as shorts?
+A: Moments a stranger understands in a few seconds: a first kill of a new boss, the wipe and the call that caused it, a close world PvP fight, a Hardcore death, a funny exchange on voice chat. A long trash pull or a quiet flight path does not. Commentary and voice chat give the AI the most to work with.
+Q: How long should a WoW clip be for TikTok, Shorts or Reels?
+A: OpenShorts cuts 15 to 60 seconds by default, which fits most moments that stand alone, and you can raise the maximum to 180 seconds for a full boss kill that needs context. YouTube Shorts and Instagram Reels accept up to 3 minutes, and TikTok accepts longer uploads. Start on the action, not the pull countdown.
+Q: Does it work without commentary?
+A: Yes. When the recording has no audio track, or its transcript comes back under 8 words in total or under 5 words a minute, OpenShorts switches by itself to a vision pass where Gemini watches the footage and picks the moments. Those clips have no captions, because there is no speech to caption. Layouts work the same.
+Q: Can I post and monetize WoW videos?
+A: Blizzard's video policy (checked 4 November 2026) limits use of its content to non-commercial purposes, with listed exceptions: partner programs where a video site pays you for views, and hosting on sites with paid tiers as long as viewers can also watch for free. Charging viewers or licensing a video to another company for a fee is not allowed.
+Q: Can I clip someone else's WoW stream?
+A: Only with their permission. The VOD belongs to whoever streamed it, and the platforms remove reuploads when the streamer reports them. Clipping your guild leader's stream as the guild's editor, or as part of a clipping programme the streamer runs, is fine with their yes. Taking a stranger's world-first kill and posting it as yours is not.
+Q: How much does it cost to clip WoW Forever footage?
+A: Self-hosted OpenShorts is free and open source under MIT, with no meter and no watermark. OpenShorts Cloud clips your first video free up to 30 minutes, then 20 minutes a month with a watermark; paid plans start at $12/month for 150 minutes of source video, and edits on the clips are not counted.
+
+## Auto reframe: horizontal to vertical video with AI speaker tracking
+
+URL: https://www.openshorts.app/auto-reframe
+
+Auto reframe horizontal video to 9:16: AI tracks the speaker, stacks two people and keeps screens readable. First video free up to 30 min, watermarked.
+
+A 16:9 frame is 1.78 times wider than it is tall; a 9:16 one is 0.56. Converting landscape to portrait throws away about two thirds of the width, and the only question is which two thirds. A static crop answers once for the whole video. Auto reframe answers scene by scene, and here it answers with more than one shape: a tracked crop for one speaker, two stacked halves for two, a full-width screen with the presenter under it.
+Paste a long horizontal video and you get vertical clips back with the framing already decided, plus an editor to overrule it on the scenes where it chose wrong.
+
+Q: What does auto reframe mean?
+A: Converting a horizontal video to a vertical (or other) aspect ratio by moving the crop to follow what matters in the shot, usually a face, instead of cutting a fixed slice out of the middle. Here it is one stage of turning a long video into vertical clips.
+Q: Is the auto reframe free?
+A: On the hosted free plan your first video is clipped whole up to 30 minutes, then 20 minutes a month, with a watermark and no credit card; paid plans start at $12/month with no watermark. The self-hosted edition is free under MIT. For a quick static crop of a short file, the free video to 9:16 converter runs in your browser with no account and no watermark.
+Q: How is it different from the free 9:16 converter?
+A: The converter applies one fixed treatment to the whole file (crop at a position you choose, blurred background or black bars) and never looks at what is in the frame. Auto reframe tracks faces, decides a layout per scene and cuts the video into clips. Use the converter for a short clip you have already cut; use auto reframe for a long recording with people in it.
+Q: Can it reframe a whole video into one vertical video?
+A: No. It reframes the clips it cuts, each up to 180 seconds when you raise the maximum. To convert a whole short video in one piece with a fixed crop, use the free 9:16 converter, which takes up to 5 minutes in the browser.
+Q: What happens with two people in the shot?
+A: When both faces are visible in the same frame for at least half of the sampled frames, the scene is stacked: one person in each half of the vertical frame, with the captions on the seam between them. Shot and reverse shot (one person at a time) stays a single tracked crop, so nobody appears twice.
+Q: Does it work on screen recordings?
+A: Yes. With the layout on auto or screencast, each shot is classified as screen, screen beside a presenter, or camera. A screen keeps its full width, cropped to the area being read; a presenter beside the screen is stacked under the content; a webcam floating over the screen is enlarged below it.
+Q: What if my video is already vertical?
+A: It is passed through untouched. Every layout exists to win back width a crop throws away, and a vertical source has none to throw away.
+Q: Can I correct the framing?
+A: Yes. The reframe editor plays each scene with the uncropped picture and the crop rectangle over it, so you can move the rectangle or split it into two stacked regions. Scenes you do not touch stay automatic.
+Q: What resolution is the output?
+A: At least 1080 pixels wide: a 1080p source gives 1080x1920. A smaller crop is scaled up to that floor; a larger source is never scaled down.
+Q: How is it different from auto reframe in Premiere Pro or CapCut?
+A: Those reframe footage you have already edited, inside the editor, with you choosing the moments and adding the captions. Here reframing is one automatic stage of turning a long recording into clips: the moments are picked, cut, reframed per scene (including stacked two-speaker and screen layouts) and captioned without an editor. For a finished horizontal edit that only needs to be vertical, the editor feature is the shorter path.
+Q: Can it convert landscape to portrait video?
+A: Yes, as clips: each clip cut from a landscape (16:9) recording comes back as portrait 9:16, reframed scene by scene. To convert a short landscape video to portrait in one piece with a fixed crop, use the free 9:16 converter.
+Q: How does it compare with the auto reframe in Opus Clip or 2short.ai?
+A: Both face-track to 9:16. 2short.ai keeps the speaker centred with one tracked crop and has an unwatermarked free plan of 30 minutes, YouTube links only (checked 5 October 2026). OpenShorts adds stacked two-speaker, screencast and webcam-inset layouts, a per-scene manual override, and an open source, self-hostable edition.
+
+## AI UGC video generator: product ads with lip-synced AI actors
+
+URL: https://www.openshorts.app/ai-ugc-video-generator
+
+Turn a product URL or description into a 20-25 s vertical UGC ad with a lip-synced AI actor, b-roll and captions. About $0.65 a video on your own keys.
+
+OpenShorts' AI Shorts turns a product URL or a short description into a vertical UGC-style ad: Gemini researches the product and writes 20 to 25 second scripts (hook, problem, solution, demo, call to action), an AI actor says it with lip-synced voice, two b-roll inserts cover the problem and the product, and the captions are burned in. Output is a 1080x1920 MP4 for TikTok, Reels and Shorts.
+The video generation runs on your own fal.ai and ElevenLabs keys: about $0.65 a video in Low Cost mode and about $2 in Premium, billed by those providers. On OpenShorts Cloud the scripts come out of your plan's minutes, the free plan included; self-hosted, OpenShorts is free under MIT and you add a Gemini key.
+
+Q: How much does an AI UGC video cost?
+A: About $0.65 a video in Low Cost mode and about $2 in Premium (the in-app estimate shows up to $2.50 for Premium), paid to fal.ai and ElevenLabs on your own keys. On OpenShorts Cloud the script and orchestration come out of your plan's minutes (the free plan included); plans run from $0 to $59/month. Self-hosted, OpenShorts itself is free under MIT and you also bring a Gemini key.
+Q: Is there a free AI UGC video generator?
+A: Not in the sense of free videos. On OpenShorts Cloud the research and the scripts run on the free plan, from its minutes, so you can get UGC scripts for nothing; the video itself (actor, lip-sync, voice, b-roll) is always billed by fal.ai and ElevenLabs on your own keys, about $0.65 a video in Low Cost mode. Paid Cloud plans start at $12/month; self-hosted, OpenShorts is free under MIT and you pay only those providers and your own Gemini key.
+Q: Do I need my own API keys?
+A: Yes, for the video. Generation always uses your fal.ai key (actor image, talking-head video, lip-sync, b-roll) and your ElevenLabs key (voice), on Cloud and self-hosted alike, and those providers bill you directly. On Cloud the Gemini part (research and scripts) and posting run on the managed keys; self-hosted, you supply a Gemini key too.
+Q: What do I need to give it?
+A: Either the product's website URL or a written description of up to 10,000 characters, or both (the description then adds context). With a URL, the page and up to 3 subpages are read and the product is researched on the web before the scripts are written.
+Q: How long are the videos?
+A: About 20 to 25 seconds, by design. Every script follows a fixed five-part structure (hook, problem, solution, demo, call to action), which is the length and shape of a typical short-form product ad.
+Q: What format is the video?
+A: A vertical 9:16 MP4 at 1080x1920, H.264 video with AAC audio, captions burned in. It fits TikTok, Instagram Reels and YouTube Shorts without any reframing.
+Q: Can I use my own face or a real person as the actor?
+A: Yes: upload a photo and it is animated and lip-synced to the voiceover. Only use a photo of yourself or of someone who has agreed to appear in your ads; animating a real person without consent can break the law and the platforms' rules.
+Q: Which languages are supported?
+A: English and Spanish. Scripts are written natively in the chosen language (casual US English, or Spanish), and the voice comes from ElevenLabs' multilingual model, so it is not a translation of an English script.
+Q: What is the difference between Low Cost and Premium?
+A: Low Cost animates the actor image with MiniMax Hailuo 2.3 Fast and then lip-syncs it with VEED Lipsync, for about $0.65 a video. Premium generates the talking head with Kling Avatar v2 from the image and the audio in one step, for about $2, with more natural movement. Both use the same script, voice, b-roll and captions.
+Q: Is it an AI avatar video generator?
+A: In the sense that it makes talking-head videos of an AI-generated person, yes. It is built for one job, short vertical product ads, rather than long presenter videos or training content, and it does not train a persistent avatar of you: each video is generated from a single image.
+Q: Can I post the videos straight to social media?
+A: Yes, to TikTok, Instagram, YouTube, Facebook, LinkedIn, Threads and Bluesky, now or scheduled, from the result screen. TikTok receives it as a draft you finish in the TikTok app, where you can add a trending sound. Each script also comes with a suggested caption.
+Q: Do I have to label it as AI?
+A: Rules differ by platform and by country, and they change. TikTok, YouTube and Instagram all have their own labels for realistic AI-generated content, and advertising rules generally forbid presenting an actor as a real customer. Check the current rules of the platform you post on; OpenShorts does not add a label for you.
+
+## A pay-per-video alternative to Arcads for AI UGC ads
+
+URL: https://www.openshorts.app/alternatives/arcads
+
+An open source alternative to Arcads: product URL in, 20-25 s UGC ad with a lip-synced AI actor out, about $0.65 a video on your own keys.
+
+The cheaper-to-start alternative to Arcads is OpenShorts AI Shorts: it turns a product URL into a 20 to 25 second UGC-style ad with a lip-synced AI actor, b-roll and captions for about $0.65 a video in Low Cost mode (about $2 in Premium), billed by fal.ai and ElevenLabs on your own keys. OpenShorts itself is free to self-host under MIT, or from $12/month hosted. Checked 30 October 2026 Arcads terms read on arcads.ai and its help centre.
+
+Arcads is a closed-source subscription for AI UGC ads with AI actors. It does not publish its prices on its website; its help centre lists Starter (8,000 credits a month), Creator (16,000 credits a month), then Pro, Scale and Business, and a 72 hours with 1,000 generation credits; a card is required at sign-up and the trial rolls into the Starter plan unless cancelled.
+OpenShorts AI Shorts does one format of the same job (a 20 to 25 second product ad with a lip-synced AI actor) and bills it per video on your own fal.ai and ElevenLabs keys: about $0.65 in Low Cost mode, so two ads in a month cost two ads, not a plan.
+
+Q: What is a cheaper alternative to Arcads?
+A: OpenShorts AI Shorts, if you would rather pay per video than per month: about $0.65 a video in Low Cost mode (about $2 in Premium), billed by fal.ai and ElevenLabs on your own keys, with no avatar quota. OpenShorts itself is free to self-host under MIT, or from $12/month hosted.
+Q: How much does Arcads cost?
+A: Arcads does not publish its prices on its website (checked 30 October 2026). Its help centre names the plans: Starter (8,000 credits a month), Creator (16,000 credits a month), then Pro, Scale and Business. The free trial is 72 hours with 1,000 generation credits; a card is required at sign-up and the trial rolls into the Starter plan unless cancelled.
+Q: Is there a free Arcads alternative?
+A: Not for the video itself: lip-synced AI actors cost compute on every tool. With OpenShorts the scripts and product research run on the free plan, and the video is billed per piece by fal.ai and ElevenLabs on your keys, about $0.65 in Low Cost mode. Self-hosted, OpenShorts is free under MIT and you add a Gemini key.
+Q: What does OpenShorts AI Shorts make?
+A: A 20 to 25 second vertical UGC-style ad from a product URL or description: hook, problem, solution, demo and call to action, said by a lip-synced AI actor, with two b-roll inserts and burned-in captions, as a 1080x1920 MP4. English and Spanish.
+Q: Where is Arcads better?
+A: It is a dedicated UGC ad product with one subscription and no API keys to manage, a larger actor library, and more ad formats and workflows than a single 20-second structure. OpenShorts AI Shorts is narrower: one ad format, your own provider keys, open source code.
+
+## OpenShorts guides: clip, self-host and automate
+
+URL: https://www.openshorts.app/how-to
+
+Step-by-step guides: clip a YouTube video, see how the pipeline works, self-host OpenShorts with Docker, and automate Shorts with n8n, the API or an AI agent.
+
+Guides for the three things people do with OpenShorts after the first clip: understand what it did, run it on their own machine, and make it run without them.
+
+## How to clip a YouTube video: 4 free ways, from a link to a vertical Short
+
+URL: https://www.openshorts.app/how-to/clip-a-youtube-video
+
+Four free ways to clip a YouTube video: share a moment, edit your own in YouTube Studio, cut it with ffmpeg or a free trimmer, or let AI cut it into Shorts.
+
+There are four ways to clip a YouTube video, and which one you want depends on whether you need a link, a file or a vertical Short.
+1. Share a moment: the Clip button where you still see it, or Share at timestamp. 2. YouTube Studio, for videos on your own channel. 3. Cut the segment yourself with a free trimmer or one ffmpeg command. 4. Let AI find the best moments and cut them into 9:16 Shorts with captions, with OpenShorts.
+Only clip content you own or have the rights to use. A link to someone else's video is fine; a downloaded and re-uploaded cut of it usually is not.
+
+Q: How do you clip a YouTube video?
+A: Note the start and end time of the part you want, then use one of four routes: YouTube Studio's editor or Video Clips tool for your own uploads, a free trimmer or ffmpeg on a copy of a video you have the rights to, or an AI clipper such as OpenShorts that finds the best moments and cuts them into vertical Shorts. YouTube's viewer Clip button, where it still appears, only makes a shareable link.
+Q: How do I cut a clip from a YouTube video?
+A: Get a copy of the video you own or are licensed to use (YouTube Studio lets you download your own uploads), then cut it: ffmpeg -ss 00:01:30 -to 00:02:15 -i input.mp4 -c copy clip.mp4 keeps the part between 1:30 and 2:15 without re-encoding. Any free trimmer such as QuickTime, the Windows Photos app or your phone's gallery does the same with a slider.
+Q: How do I copy a video clip from YouTube?
+A: To share a moment, use Share and tick "Start at" to copy a link that opens the video at that second. To get an actual file, you need a video you own or have permission to use: download your own upload from YouTube Studio, or use the creator's licence (for example Creative Commons), then trim it.
+Q: How do I take a clip from a YouTube video for TikTok or Shorts?
+A: Cut the segment, then reframe it from 16:9 to 9:16 and add captions. You can do it by hand with an editor or ffmpeg, or paste the link into an AI clipper like OpenShorts, which picks 3 to 15 moments of 15 to 60 seconds, reframes them with face tracking and burns in word-level subtitles.
+Q: How do I save a clip of a YouTube video?
+A: A YouTube Clip or a timestamp link is not a file; it plays the original video on YouTube and disappears if the video is removed. To keep a clip, save a trimmed copy of a video you have the rights to on your own device, with Studio's download plus a trimmer, or with ffmpeg.
+Q: Is YouTube Clips gone?
+A: In April 2026 YouTube announced it was discontinuing the viewer Clips feature and making Share at timestamp, now on mobile too, the main way to share a moment. Creators keep the Video Clips tool in YouTube Studio for republishing parts of their own longer videos and archived streams. Availability can differ by account and region.
+Q: Can I clip someone else's YouTube video?
+A: Sharing a link or timestamp is fine. Downloading, re-uploading or monetising a cut of someone else's video needs their permission or a licence that allows it, such as Creative Commons Attribution; YouTube's Terms of Service restrict downloading, and fair use is a narrow defence decided case by case, not a rule you can count on.
+Q: Can I clip a YouTube video on my phone?
+A: Yes. Share at timestamp works in the mobile apps. For your own videos, the YouTube Studio app and the YouTube app's Shorts tools let you reuse parts of your uploads. For a file you have the rights to, the trim tool in the iPhone Photos app or Google Photos cuts it in seconds.
+
+## AI clipping API: automate shorts with one request in, one webhook out
+
+URL: https://www.openshorts.app/automate-shorts-api
+
+One POST starts the job, one signed webhook ends it. Automate shorts with the OpenShorts REST API, n8n or cron, with no per-call meter and no polling loop.
+
+OpenShorts has an AI clipping API: one POST with a video URL returns 3 to 15 vertical clips with captions, and a webhook tells you when they are ready. It uses the same minutes as the dashboard ($12/month for 150 minutes, no per-call fee), and is unmetered when self-hosted.
+
+The whole automation loop is two HTTP messages. You POST a video URL with an API key and a webhook address; when processing ends, OpenShorts sends exactly one signed webhook carrying clip titles and durable download links. No polling loop, no timeout guessing.
+API calls draw from the same minute balance as the dashboard, with no separate meter and no per-call pricing. On the self-hosted edition there is no meter at all, which is what makes an always-on pipeline affordable.
+For agent-driven automation (Claude, ChatGPT, custom agents) the same account also exposes an MCP server; that protocol surface is documented on its own page.
+
+Q: Can I automate YouTube Shorts creation with an open source tool?
+A: Yes: OpenShorts self-hosted serves the same REST API, MCP server and signed webhooks as the hosted service, MIT-licensed and unmetered. One POST in, one signed webhook out.
+Q: Do automated API calls cost more than using the dashboard?
+A: No. API and MCP calls draw from the same minute balance with no per-call pricing; the self-hosted edition has no meter at all.
+
+## Clip and publish video from an AI agent
+
+URL: https://www.openshorts.app/mcp
+
+Connect Claude, ChatGPT, Cursor or n8n with one URL and clip, subtitle and publish videos from a chat. 8 MCP tools, a REST API and signed webhooks.
+
+OpenShorts has a native MCP server at mcp.openshorts.app/mcp. Connect any MCP client, Claude, ChatGPT, Cursor or a custom agent, and a prompt like "clip this podcast and schedule the best three to TikTok" becomes one instruction instead of an afternoon in an editor.
+Eight tools cover the whole pipeline: process_video, create_upload, get_job_status, list_clips, get_quota, add_subtitles, recut_clip and publish_clip. There is also a plain REST API with per-user keys, and completion webhooks so pipelines never poll.
+The difference that survives comparison shopping is the meter. Most clipping tools now have an API, and Opus Clip added an MCP server in July 2026, but they meter agent calls per source minute or per operation. OpenShorts API calls draw from the same flat minute balance as the dashboard, and the self-hosted edition, free and MIT-licensed, serves the same MCP endpoint with no meter at all.
+
+Q: Does OpenShorts have an MCP server?
+A: Yes, a native MCP server at mcp.openshorts.app/mcp with six tools covering the full pipeline, authenticated with an API key created in the dashboard.
+Q: Can Claude or ChatGPT create video clips with OpenShorts?
+A: Yes. Any MCP-capable client can connect with an API key and drive the whole flow from video URL to published clip.
+Q: Do API calls cost extra?
+A: No. API and MCP usage draws from the same minute balance as the dashboard: 20 free minutes a month on the hosted free tier, paid plans from $12/month, and the self-hosted edition is free under MIT.
+Q: How is this different from the Opus Clip MCP server?
+A: Similar tool surface, different billing and deployment: Opus Clip meters MCP usage in credits per source minute that expire in 60 days, while OpenShorts draws from a flat minute balance, and only OpenShorts can run the same MCP server self-hosted and unmetered.
+
+## Free tools for YouTube and short-form video
+
+URL: https://www.openshorts.app/tools
+
+Free YouTube tools with no sign-up: transcript generator, tag, title and description generator, and a video to 9:16 converter that runs in your browser.
+
+Small tools that do one job each, free and without an account. They come from the same team as the OpenShorts clip generator.
+
+## AI YouTube thumbnail maker: thumbnails and titles from your own video
+
+URL: https://www.openshorts.app/tools/ai-thumbnail-maker
+
+Make YouTube thumbnails with AI from your video: 1280x720, under 2 MB, your face, crisp text, plus 10 titles and chapters. Paid plans from $12/month.
+
+OpenShorts makes YouTube thumbnails from the video they are for. It reads the transcript and a spread of frames, proposes 10 titles each paired with a short thumbnail text, finds frames where your face is large and sharp, and generates 1, 2, 3 or 4 different thumbnail concepts at once, each 1280x720 and under YouTube's 2 MB limit.
+It is not a free web toy: it lives in the OpenShorts app (the YouTube Studio tab). On the hosted Cloud, thumbnail images are a paid-plan feature from $12/month, 3 minutes of the plan per batch. Titles and descriptions work on the free plan too, and the self-hosted edition includes everything under MIT with your own Gemini key.
+
+Q: Is this AI thumbnail maker free?
+A: Not on the hosted free plan. On OpenShorts Cloud, generating thumbnail images is reserved for paid plans, from $12/month for 150 minutes, and each batch uses 3 of those minutes. The free plan (your first video up to 30 minutes, then 20 minutes a month, watermarked clips, no card) can analyse a video and get titles, but not images. The self-hosted edition is free under MIT and includes the studio; you bring your own Google Gemini key and Google bills the image calls.
+Q: What size are the thumbnails?
+A: Exactly 1280x720 pixels, 16:9, saved as JPEG. The file is re-compressed in steps until it is under 2 MB, which is the limit YouTube puts on a custom thumbnail.
+Q: Can it put my face on the thumbnail?
+A: Yes. After a video is analysed the studio scans sampled frames for a large, sharp face and offers up to 5 of them, spread across the runtime. Pick one and it is used as the person reference. You can also upload a photo, which takes priority over the frame.
+Q: Is the text on the thumbnail spelled correctly?
+A: With the default Crisp setting, yes: the image model leaves one side empty and the text is set afterwards in the Anton typeface with a black stroke, from the exact words you chose. With AI painted, the image model draws the text itself, which can look more integrated but can also misspell it.
+Q: How many thumbnails do I get per batch?
+A: You choose 1, 2, 3 or 4 in the studio (3 by default). They are different concepts, not one prompt repeated: a text call designs each one (hook text, which side the text sits on, palette, scene) before the images are generated in parallel. A batch costs 3 minutes on Cloud whatever the count.
+Q: Does it write YouTube titles too?
+A: Yes, that is the first step. It brainstorms 25 titles across seven styles, then a critic scores them and keeps 10, with the payoff inside the first 50 characters and the main keyword in the first three words. A chat lets you ask for changes ("shorter", "less clickbait", "in Spanish") and returns 8 new options. Refining titles does not use minutes.
+Q: Can I use the thumbnail generator without a video?
+A: Yes. Choose "Write your own", type the title (up to 70 characters) and go straight to thumbnail generation. Without a video there are no face frames to pick from and no transcript, so the description is yours to write and publishing from the studio is not available.
+Q: How is it different from a free online thumbnail maker?
+A: Most thumbnail makers are template editors: you pick a layout and drop in a photo and text. This one generates the image with AI from your own video, with your face taken from its frames and the title written from its transcript, and it outputs a finished 1280x720 JPEG. The trade is that image generation is a paid feature on Cloud, and there is no layer editor for moving elements by hand.
+Q: Does it change the thumbnail of a video already on my channel?
+A: No. Publishing from the studio uploads the video you analysed as a new public YouTube video, with the title, description and thumbnail you chose, through your connected YouTube account. To change an existing video, download the JPEG and upload it in YouTube Studio.
+Q: Does it make Shorts thumbnails?
+A: It makes 16:9 thumbnails for regular YouTube videos. Shorts are vertical and YouTube handles their cover differently, so for Shorts the clip generator is the relevant tool, not the thumbnail studio.
+Q: What languages does it work in?
+A: Titles, thumbnail text and descriptions are written in the language of the video's transcript, never translated unless you ask. In the title chat you can ask for another language and the new titles and thumbnail texts come back in it.
+Q: Are the thumbnails marked as AI-generated?
+A: Yes, in the file metadata. Every generated JPEG carries the IPTC "trainedAlgorithmicMedia" source type in XMP and an EXIF Software tag naming OpenShorts. Nothing is drawn on the image itself.
+
+## The free, open source Klap AI alternative, and what Klap costs
+
+URL: https://www.openshorts.app/alternatives/klap
+
+Free Klap AI alternative: OpenShorts is MIT, free self-hosted or $12/month hosted, billed monthly. Klap gives one free video, then $14.50/month billed yearly.
+
+OpenShorts is the open source Klap alternative: $0 self-hosted (MIT, no watermark, no cap), or $12/month hosted for 150 minutes. Checked December 2026 Prices and plans read on Klap's public pricing page; vendors change them without notice.
+
+Klap is a closed-source cloud clipper: paste a link, get vertical clips in minutes. If you want the same link-to-clips flow without a subscription, OpenShorts is the open source alternative: free to self-host under MIT with no watermark, or $12/month hosted for 150 minutes of source video, billed monthly. Klap's paid plans start at $14.50/month billed yearly for 100 clips a month, and monthly billing costs roughly twice that.
+There is no ongoing free plan, only one free video with no credit card. Klap meters clips generated, not minutes imported, and says its algorithm relies heavily on speech, so quiet footage gives it little to work with.
+Unlike Klap, OpenShorts has a free plan you can keep using: 20 minutes a month after the first video, watermarked.
+
+Q: Is there a free alternative to Klap?
+A: Klap's free side, as checked in December 2026: One video to try it, no credit card. There is no ongoing free plan. OpenShorts gives you two free routes instead: the MIT edition on your own machine, with no watermark and no cap, or the hosted free plan, the first video clipped whole up to 30 minutes, then 20 minutes a month with a watermark and no credit card.
+Q: Is there an open source alternative to Klap?
+A: Yes: OpenShorts, under the MIT licence, with every stage of the pipeline readable on GitHub (github.com/mutonby/openshorts). Klap publishes no source and has no edition you can run yourself.
+Q: How do I switch from Klap to OpenShorts?
+A: Count minutes, not clips. Klap meters clips generated; OpenShorts Cloud meters minutes of source, so add up the length of what you clip in a month. Time it for the end of your yearly term, since Klap publishes yearly prices and monthly billing costs about twice as much. Try the same video on both: Klap gives one free video, OpenShorts clips your first video free up to 30 minutes and then 20 minutes a month. For gameplay or music with little speech, OpenShorts switches to a vision pass when there is no usable speech, instead of failing on an empty transcript. Reconnect TikTok, Instagram and YouTube for direct posting, or drive it from the API or MCP if you scripted Klap's API.
+Q: Does OpenShorts put a watermark on clips?
+A: On OpenShorts the mark exists only on the free Cloud plan: the self-hosted edition has no watermark code, and paying from $12/month removes it, including from clips made before you upgraded.
+
+## The open source Vizard AI alternative: when to switch, and how
+
+URL: https://www.openshorts.app/alternatives/vizard
+
+Leaving Vizard AI? OpenShorts is MIT and free to self-host, or $12/month hosted. Vizard starts at $14.50/month yearly. When to switch, when to stay, how.
+
+OpenShorts is the open source Vizard alternative: $0 self-hosted (MIT, no watermark, no cap), or $12/month hosted for 150 minutes. Checked October 2026 Prices and plans read on Vizard's public pricing page; vendors change them without notice. For what Vizard is and how it works, see the Vizard AI review.
+
+OpenShorts is the open source alternative to Vizard AI: free under MIT when you self-host it, or hosted from $12/month billed monthly. Vizard starts at $14.50/month billed yearly, $29 month to month.
+The switch is about workflow more than features. Vizard proposes clips and expects you in its timeline; OpenShorts runs to finished clips on its own, with two-speaker, screencast and webcam-inset layouts.
+Stay on Vizard if you edit every clip by hand or clip a few hundred minutes a month on a yearly plan. Switch if you want clips without the editor, automation, or self-hosting.
+
+Q: Is there a free alternative to Vizard?
+A: Two, both from OpenShorts. Self-hosted under MIT it is free with no cap and no watermark; hosted, the free plan covers the first video clipped whole up to 30 minutes, then 20 minutes a month with a watermark and no credit card, and paid plans start at $12/month. For comparison, Vizard (checked October 2026): 60 credits a month (1 credit = 1 minute uploaded), uploads up to 60 minutes, 720p exports up to 10 minutes with a watermark, 3-day storage, transcript as TXT only.
+Q: Is there an open source alternative to Vizard?
+A: OpenShorts is the open source one in this category: MIT, self-hostable with Docker Compose, source on github.com/mutonby/openshorts. Vizard is a closed cloud service, so the code that touches your video cannot be read or changed.
+Q: How do I switch from Vizard to OpenShorts?
+A: Download what you want to keep first: free-plan files are stored for 3 days. Pull transcripts as SRT while you are still on a paid plan; the free plan exports TXT only. Re-run the source in OpenShorts from the same YouTube link or file. There is no project import, and none is needed: the clips are regenerated from the source. Touch only the clips that need it. OpenShorts has an editor, but the pipeline is built to finish without one. Move the recurring part to the API, n8n or the MCP server if you were calling Vizard's API from a script.
+Q: Does Vizard add a watermark, and does OpenShorts?
+A: Vizard watermarks free-plan exports, which also stop at 720p and 10 minutes; Creator from $14.50/month yearly ($29 monthly) removes it. OpenShorts marks only what its free hosted plan makes. Run it yourself and nothing is marked; pay for Cloud, from $12/month, and the mark also comes off the clips you made while you were free.
+Q: Is Vizard AI cheaper than OpenShorts?
+A: At volume on yearly billing, yes: Vizard Creator is $14.50/month for 600 minutes, against $29/month for 300 minutes or $59/month for 750 on OpenShorts Cloud. OpenShorts is cheaper month to month at low volume ($12 for 150 minutes against Vizard's $29) and costs nothing self-hosted, with no watermark and no cap.
+Q: Can I move my Vizard projects to OpenShorts?
+A: Not as projects. Re-run the original YouTube link or file in OpenShorts and the clips are regenerated from the source. Download anything you want to keep from Vizard first: free-plan files are stored for 3 days, and SRT transcripts need a paid plan.
+
+## The free, open source Submagic alternative
+
+URL: https://www.openshorts.app/alternatives/submagic
+
+OpenShorts vs Submagic: features and pricing side by side. Self-hosted free under MIT, hosted from $12/month. Submagic starts at $12/month billed yearly.
+
+OpenShorts is the open source Submagic alternative: $0 self-hosted (MIT, no watermark, no cap), or $12/month hosted for 150 minutes. Checked October 2026 Prices and plans read on Submagic's public pricing page; vendors change them without notice.
+
+Submagic is a caption editor that added clipping (Magic Clips); OpenShorts is a clipper built for long recordings. Submagic has no free plan and starts at $12/month billed yearly, $19 month to month.
+Every Submagic plan counts videos and caps each one at 2, 5 or 30 minutes. OpenShorts is free and uncapped when self-hosted under MIT, or hosted from $12/month by the source minute.
+Stay on Submagic if captions are the product and your videos are short. Move the long-form clipping to OpenShorts if your sources are podcasts, streams or webinars.
+
+Q: Is there a free alternative to Submagic?
+A: Yes. OpenShorts self-hosted is free and open source under MIT, with no watermark and no usage cap, on your own machine with Docker. OpenShorts Cloud has a free plan too: the first video clipped whole up to 30 minutes, then 20 minutes a month with a watermark and no credit card. Submagic's own free side, checked October 2026: No free plan. A trial with no credit card is offered instead.
+Q: Is Submagic worth it?
+A: For captions, yes: it is the strongest caption styler in this category, with B-roll, zooms and silence removal around it. For clipping long videos it is a newer feature (Magic Clips) inside a tool metered per video, with each video capped at 2, 5 or 30 minutes depending on the plan, so check your source length against the plan before you buy.
+Q: Can Submagic clip long videos?
+A: Yes, with Magic Clips: paste a YouTube link or upload a long video and it returns short clips. Its pricing page does not publish a separate Magic Clips allowance, while every plan caps the length of each video (2 minutes on Starter, 5 on Pro, 30 on Business).
+Q: Is there an open source alternative to Submagic?
+A: Submagic itself is closed source and cloud only. OpenShorts is MIT-licensed with the full source at github.com/mutonby/openshorts, which matters if you need to audit what happens to your video or change how the reframing behaves.
+Q: How do I switch from Submagic to OpenShorts?
+A: Check your source lengths first: any recording over 30 minutes does not fit a single Submagic video on any self-serve plan, and it is a normal input for OpenShorts. Move the long-form clipping to OpenShorts and judge the caption style on one episode: the first video is clipped free up to 30 minutes. Compare the meter: Submagic counts videos a month (15, 40 or 100); OpenShorts Cloud counts source minutes, and the self-hosted edition counts nothing. If caption design is non-negotiable for a short, Submagic's Starter plan covers 15 videos of up to 2 minutes for $12/month billed yearly.
+Q: Does Submagic add a watermark, and does OpenShorts?
+A: Submagic has no free plan to watermark: there is a trial, and Starter ($12/month yearly, $19 monthly) exports without a watermark. OpenShorts self-hosted never does. On OpenShorts Cloud the free plan is watermarked; every paid plan from $12/month is not, and upgrading removes the mark from the clips you already made.
+Q: Is Sub Magic the same as Submagic (submagic.co)?
+A: Yes. Sub Magic is a common spelling of Submagic, the caption editor at submagic.co, which also clips long videos with Magic Clips. Plans start at $12/month billed yearly ($19 month to month), with a trial and no free plan, checked October 2026.
+
+## Vidyo.ai is now Quso: what changed, what it costs, and the open source alternative
+
+URL: https://www.openshorts.app/alternatives/vidyo-ai
+
+Vidyo.ai became Quso.ai in January 2025. What changed, what Quso costs in 2026 (from $19/month yearly), and a free, open source alternative.
+
+OpenShorts is the open source Quso alternative: $0 self-hosted (MIT, no watermark, no cap), or $12/month hosted for 150 minutes. Checked October 2026 Prices and plans read on Quso's public pricing page; vendors change them without notice.
+
+Vidyo.ai is now Quso: the rebrand went live in January 2025, vidyo.ai redirects to quso.ai, and accounts carried over. The best alternatives today are OpusClip, Vizard and OpenShorts, the open source option: free to self-host under MIT, or $12/month hosted for 150 minutes with no watermark. Quso has a free plan of 75 credits a month at 720p and paid plans from $19/month billed yearly ($29 monthly).
+Quso grew into a social suite (scheduling, a content planner, analytics) around the original clipper. OpenShorts stays a clipper: two-speaker, screencast and webcam-inset layouts, and dubbing into 30+ languages with your own ElevenLabs key.
+OpenShorts is open source: free when you run it yourself, or hosted from $12/month billed monthly.
+
+Q: Is there a free alternative to Quso?
+A: Quso's free side, as checked in October 2026: 75 credits a month (one credit is about one minute of video), 720p, data kept 7 days, no scheduling. OpenShorts gives you two free routes instead: the MIT edition on your own machine, with no watermark and no cap, or the hosted free plan, the first video clipped whole up to 30 minutes, then 20 minutes a month with a watermark and no credit card.
+Q: Is there an open source alternative to Quso?
+A: Yes: OpenShorts, under the MIT licence, with every stage of the pipeline readable on GitHub (github.com/mutonby/openshorts). Quso publishes no source and has no edition you can run yourself.
+Q: How do I switch from Quso to OpenShorts?
+A: Download what you need: free-plan data is kept 7 days. Compare per minute on the billing you would actually use. Quso's yearly plans double the credits, so month to month it costs about three times as much per minute. Run one long source through OpenShorts (first video free up to 30 minutes) and check the two-speaker and screencast layouts on your footage. Decide where scheduling lives: OpenShorts posts directly to TikTok, Instagram Reels and YouTube Shorts, but it has no content planner or analytics.
+Q: Does Quso add a watermark, and does OpenShorts?
+A: Quso's pricing page lists 75 free credits a month at 720p without stating a watermark either way; OpenShorts says it plainly: free Cloud clips are watermarked, self-hosted and paid ones are not. On OpenShorts the mark exists only on the free Cloud plan: the self-hosted edition has no watermark code, and paying from $12/month removes it, including from clips made before you upgraded.
+Q: What happened to Vidyo.ai?
+A: It was renamed Quso.ai in January 2025. vidyo.ai redirects to quso.ai, and accounts, plans and credits carried over. Quso added social scheduling, a content planner with analytics and a brand kit around the original clipper.
+Q: Is Vidyo.ai (Quso) free?
+A: Quso has a free plan with 75 credits a month (about 75 minutes of video), 720p exports and 7-day data retention. Paid plans start at $19/month billed yearly or $29 month to month. OpenShorts self-hosted is free with no cap and no watermark; OpenShorts Cloud clips your first video free up to 30 minutes, then 20 minutes a month.
+
+## 2short AI: what it does, what it costs, and the open source alternative
+
+URL: https://www.openshorts.app/alternatives/2short
+
+2short.ai turns YouTube videos into shorts from $9.90/month, with a free 30-minute plan. How it compares with OpenShorts, the open source alternative.
+
+OpenShorts is the open source 2short.ai alternative: $0 self-hosted (MIT, no watermark, no cap), or $12/month hosted for 150 minutes. Checked October 2026 Prices and plans read on 2short.ai's public pricing page; vendors change them without notice.
+
+2short.ai is a YouTube-to-Shorts web app from $9.90/month, with a free plan of 30 minutes a month and no watermark. OpenShorts is open source: free when you run it yourself, or hosted from $12/month.
+Both find the moments and reframe them to 9:16 with face tracking. OpenShorts adds two-speaker, screencast and webcam-inset layouts, dubbing into 30+ languages with your own ElevenLabs key, and direct uploads on every plan.
+Pick 2short.ai for the lowest price per hour on YouTube sources. Pick OpenShorts for uploads, multi-person footage, self-hosting or changing the pipeline.
+
+Q: Is there a free alternative to 2short.ai?
+A: Two, both from OpenShorts. Self-hosted under MIT it is free with no cap and no watermark; hosted, the free plan covers the first video clipped whole up to 30 minutes, then 20 minutes a month with a watermark and no credit card, and paid plans start at $12/month. For comparison, 2short.ai (checked October 2026): 30 minutes of AI analysis a month, YouTube links only, no watermark, 1080p.
+Q: Is there an open source alternative to 2short.ai?
+A: OpenShorts is the open source one in this category: MIT, self-hostable with Docker Compose, source on github.com/mutonby/openshorts. 2short.ai is a closed cloud service, so the code that touches your video cannot be read or changed.
+Q: How do I switch from 2short.ai to OpenShorts?
+A: Upload recordings straight from disk: OpenShorts takes a local file on every plan, so there is no need to put them on YouTube or Drive first. Try a two-person episode or a screen recording first; that is where the layouts differ most from a single crop. Size it in minutes: 2short.ai meters hours analysed, OpenShorts Cloud meters minutes of source, from 150 minutes for $12/month. Self-host if the watermark on our free plan is the issue: the MIT edition never adds one.
+Q: Does 2short.ai add a watermark, and does OpenShorts?
+A: 2short.ai does not watermark, even on its free plan; that is a real advantage over our hosted free plan, which does. OpenShorts marks only what its free hosted plan makes. Run it yourself and nothing is marked; pay for Cloud, from $12/month, and the mark also comes off the clips you made while you were free.
+Q: Is 2short AI free?
+A: It has a free Starter plan with 30 minutes of AI analysis a month, YouTube links only, and no watermark. Paid plans run from $9.90/month (5 hours) to $49.90/month (50 hours). OpenShorts self-hosted is free with no cap; OpenShorts Cloud clips your first video free up to 30 minutes, then 20 minutes a month.
+Q: Can 2short AI clip a video I recorded myself?
+A: Its pricing page lists YouTube links on every plan and Google Drive or public URLs from the Lite plan up; uploading a local file is not listed there. OpenShorts accepts a YouTube link or a direct upload on every plan, including the free one.
+
+## SendShort AI: plans, limits, and the open source alternative
+
+URL: https://www.openshorts.app/alternatives/sendshort
+
+SendShort costs $19 to $59 a month and only clips long videos from the $29 plan up. What you get on each plan, and a free, open source alternative.
+
+OpenShorts is the open source SendShort alternative: $0 self-hosted (MIT, no watermark, no cap), or $12/month hosted for 150 minutes. Checked October 2026 Prices and plans read on SendShort's public pricing page; vendors change them without notice.
+
+SendShort is a short-form video suite from $19/month ($15 yearly), but clipping long videos starts on the $29/month plan. OpenShorts is open source: free when you run it yourself, or hosted from $12/month with clipping on every plan.
+SendShort covers faceless videos, avatars and caption translation into 100+ languages. OpenShorts goes deeper on the clipping itself: moment scoring, face tracking, two-speaker and screencast layouts, dubbing into 30+ languages.
+Pick SendShort for many formats in one tool. Pick OpenShorts to clip your own long recordings, self-host, or keep the cost down.
+
+Q: Is there a free alternative to SendShort?
+A: Yes. OpenShorts self-hosted is free and open source under MIT, with no watermark and no usage cap, on your own machine with Docker. OpenShorts Cloud has a free plan too: the first video clipped whole up to 30 minutes, then 20 minutes a month with a watermark and no credit card. SendShort's own free side, checked October 2026: No free plan. 3 free videos at sign-up, refund within 24 hours of paying.
+Q: Is there an open source alternative to SendShort?
+A: SendShort itself is closed source and cloud only. OpenShorts is MIT-licensed with the full source at github.com/mutonby/openshorts, which matters if you need to audit what happens to your video or change how the reframing behaves.
+Q: How do I switch from SendShort to OpenShorts?
+A: If you subscribed only to clip long videos, note that SendShort offers a refund within 24 hours of paying. Check which plan you are really on: long-video clipping starts on Professional ($29/month, $23 yearly), not Starter. Clip the same long recording in OpenShorts; the free plan clips your first video whole up to 30 minutes. Keep SendShort for the faceless and avatar formats if you use them, and move the clipping alone.
+Q: Does SendShort add a watermark, and does OpenShorts?
+A: SendShort has no free plan; its Starter plan ($19/month, $15 yearly) exports without a watermark but does not include long-video clipping. OpenShorts self-hosted never does. On OpenShorts Cloud the free plan is watermarked; every paid plan from $12/month is not, and upgrading removes the mark from the clips you already made.
+Q: Is SendShort free?
+A: There is no free plan: SendShort gives 3 free videos at sign-up and offers a refund within 24 hours of paying. Plans cost $19, $29 and $59 a month, or $15, $23 and $47 billed yearly, and clipping long videos starts on the $29 Professional plan. OpenShorts self-hosted is free; OpenShorts Cloud clips your first video free up to 30 minutes, then 20 minutes a month.
+
+## Choppity review: pricing, the free plan, and the open source alternative
+
+URL: https://www.openshorts.app/alternatives/choppity
+
+Choppity review, October 2026: a free hour a month with a logo, Starter at $24/month ($16.80 yearly) for 3 hours, the limits, and an open source alternative.
+
+OpenShorts is the open source Choppity alternative: $0 self-hosted (MIT, no watermark, no cap), or $12/month hosted for 150 minutes. Checked October 2026 Prices and plans read on Choppity's public pricing page; vendors change them without notice.
+
+Choppity is a closed-source cloud clipper for podcasts and long talking videos: it proposes clips, follows the active speaker and lets you edit each clip through its transcript. A screen recorder and a social scheduler come in the same account.
+It has a real free plan: 1 hour of analysis a month and no credit card, with a Choppity logo on exports and projects deleted after 3 days. Paid plans start at $24/month for 3 hours, or $16.80/month billed yearly.
+OpenShorts is the open source alternative: free under MIT when you self-host it, with no logo and no meter, or hosted from $12/month billed monthly.
+
+Q: Is there a free alternative to Choppity?
+A: Choppity's free side, as checked in October 2026: 1 hour of AI video analysis a month, 2 GB of storage, projects kept 3 days, one seat, with the clipper, editor and captions; exports carry a small Choppity logo. No credit card. OpenShorts gives you two free routes instead: the MIT edition on your own machine, with no watermark and no cap, or the hosted free plan, the first video clipped whole up to 30 minutes, then 20 minutes a month with a watermark and no credit card.
+Q: Is there an open source alternative to Choppity?
+A: Yes: OpenShorts, under the MIT licence, with every stage of the pipeline readable on GitHub (github.com/mutonby/openshorts). Choppity publishes no source and has no edition you can run yourself.
+Q: How do I switch from Choppity to OpenShorts?
+A: Download the clips you want to keep first: free projects are deleted after 3 days and Starter projects after 30. Use up the month's hours, then switch: usage resets on the 1st of each calendar month, and refunds are only offered within 14 days of a payment. Convert the meter. Choppity sells hours of analysis, OpenShorts Cloud sells minutes of source: Starter's 3 hours is 180 minutes, between our $12 (150 minutes) and $29 (300 minutes) plans. Re-run a recent episode from the same YouTube link or file; the first video is clipped free up to 30 minutes, so the side-by-side costs nothing. If a script called Choppity's API or MCP server, point it at the OpenShorts API or MCP server instead.
+Q: Does Choppity add a watermark, and does OpenShorts?
+A: Choppity puts a small logo in the corner of free-plan exports; any paid plan, from $24/month ($16.80 yearly), removes it, and old clips can be re-exported clean. On OpenShorts the mark exists only on the free Cloud plan: the self-hosted edition has no watermark code, and paying from $12/month removes it, including from clips made before you upgraded.
+Q: How much does Choppity cost?
+A: Checked 29 October 2026: Free at $0 (1 hour of analysis a month), Starter $24/month for 3 hours, Creator $32/month for 5 hours with API access, Team $48/month for 5 hours with unlimited seats, and custom Enterprise plans. Yearly billing takes 30% off: $16.80, $22.40 and $33.60 a month. OpenShorts Cloud starts at $12/month for 150 minutes, and self-hosted it costs nothing.
+Q: Does Choppity have an API?
+A: Yes. API access starts on the Creator plan ($32/month, $22.40 billed yearly), and Choppity also offers an MCP server for AI assistants. OpenShorts has a REST API, webhooks and an MCP server, and the self-hosted edition includes all three for free.
+
+## GetMunch is now Munch Studio: what changed, what it costs, and a GetMunch alternative
+
+URL: https://www.openshorts.app/alternatives/getmunch
+
+GetMunch is now Munch Studio, an AI social media service. October 2026: no free plan, a 7-day trial, from $38/month yearly, and a clipping alternative.
+
+OpenShorts is the open source Munch Studio alternative: $0 self-hosted (MIT, no watermark, no cap), or $12/month hosted for 150 minutes. Checked October 2026 Prices and plans read on Munch Studio's public pricing page; vendors change them without notice.
+
+GetMunch is now Munch Studio: getmunch.com redirects to munchstudio.com, which sells an AI that runs your social media marketing. The best alternatives today are OpusClip, Vizard and OpenShorts, the open source option: free to self-host under MIT, or $12/month hosted for 150 minutes with no watermark. Clipping long videos is still there, as an allowance of "video repurposing" minutes inside each plan.
+There is no free plan, only a 7-day trial that turns into a subscription. Plans start at $38/month billed yearly, or $68 month to month, for 500 minutes of video repurposing plus posts, scripts and generated videos.
+If you came for the clipper, OpenShorts is the open source GetMunch alternative: free under MIT on your own machine, or hosted from $12/month with a free plan you can keep.
+
+Q: Is there a free alternative to Munch Studio?
+A: Two, both from OpenShorts. Self-hosted under MIT it is free with no cap and no watermark; hosted, the free plan covers the first video clipped whole up to 30 minutes, then 20 minutes a month with a watermark and no credit card, and paid plans start at $12/month. For comparison, Munch Studio (checked October 2026): No free plan. A 7-day free trial that converts to the paid plan you chose unless you cancel before it ends.
+Q: Is there an open source alternative to Munch Studio?
+A: OpenShorts is the open source one in this category: MIT, self-hostable with Docker Compose, source on github.com/mutonby/openshorts. Munch Studio is a closed cloud service, so the code that touches your video cannot be read or changed.
+Q: How do I switch from Munch Studio to OpenShorts?
+A: Download the clips and posts you want to keep before the billing period ends: cancelling stops future charges and access lasts until then. If you are still inside the 7-day trial, cancel before it ends and nothing is charged. Count the repurposing minutes you actually use. A weekly one-hour show is about 260 minutes a month, which fits OpenShorts Cloud's $29 plan (300 minutes); Essential's full 500 fits the $59 plan (750). Run the same long video through OpenShorts; the first one is clipped free up to 30 minutes. Keep a scheduler for image posts and carousels if you relied on Munch Studio for those: OpenShorts posts only the clips, to TikTok, Instagram, YouTube, Facebook, LinkedIn, Threads and Bluesky.
+Q: Does OpenShorts put a watermark on clips?
+A: OpenShorts marks only what its free hosted plan makes. Run it yourself and nothing is marked; pay for Cloud, from $12/month, and the mark also comes off the clips you made while you were free.
+Q: Is Munch AI the same as GetMunch?
+A: Yes. Munch AI is how most people search for Munch, the AI clipper that lived at getmunch.com. That address now redirects to munchstudio.com, and the product is sold as Munch Studio. Checked 29 October 2026.
+Q: What happened to GetMunch?
+A: getmunch.com now redirects to munchstudio.com. The product is sold as Munch Studio, an AI social media marketing service, and clipping long videos continues inside it as minutes of "video repurposing" per plan. Checked 29 October 2026.
+Q: How much does Munch Studio cost?
+A: Checked 29 October 2026: Essential $68/month or $38/month billed yearly (500 minutes of video repurposing), Premium $85/month or $60/month billed yearly (1,000 minutes), and the multi-brand Studio ($148/month) and Scale ($398/month) plans. There is a 7-day trial and no free plan. OpenShorts Cloud starts at $12/month for 150 minutes, and self-hosted it costs nothing.
+
+## Opus Clip pricing in 2026: the free plan, Starter, Pro and what a credit is
+
+URL: https://www.openshorts.app/opus-clip-pricing
+
+Opus Clip pricing, October 2026: free plan with 60 credits, Starter $15/month, Pro $29 or $14.50/month yearly, the 7-day trial, and what one credit buys.
+
+Opus Clip starts at $15/month for 150 minutes; the open source alternative, OpenShorts, is $0 self-hosted (MIT, no watermark, no cap), or $12/month hosted for 150 minutes. Checked October 2026 Prices and plans read on opus.pro/pricing and the OpusClip help centre; vendors change them without notice.
+
+Opus Clip has four plans (checked 2026-10-05): Free with 60 credits a month and a watermark, Starter at $15/month for 150 credits, Pro at $29/month or $14.50/month billed yearly for 300 credits, and a custom-priced Business plan.
+One credit is one minute of source video you import, not one clip you export. A 60-minute podcast costs 60 credits whether it yields 5 clips or 20. Unused credits roll over for two months.
+There is a 7-day free trial of Pro with no credit card, but trial exports keep the watermark. OpenShorts prices the other way round: $0 self-hosted with no meter, or hosted from $12/month for 150 minutes with no watermark.
+
+Q: How much does Opus Clip cost per month?
+A: Starter is $15/month for 150 credits (minutes of source video). Pro is $29/month, or $14.50/month billed yearly, for 300 credits. There is a free plan with 60 credits a month and a custom-priced Business plan. Checked October 2026.
+Q: Is Opus Clip free?
+A: It has a free plan: 60 minutes of source video a month, exports up to 1080p with a watermark, no editing, and clips must be exported within 3 days. There is also a 7-day Pro trial with no credit card, still watermarked.
+Q: Does Opus Clip have a free trial?
+A: Yes, 7 days of Pro with no credit card. Trial exports carry the watermark and the trial excludes 4K, social posting and team seats. When it ends the account becomes a free account instead of charging you.
+Q: How much does Opus Pro cost?
+A: $29/month, or $14.50/month billed yearly ($174 a year), for 300 credits a month, 2 seats, 100 GB of storage, AI B-roll, Premiere and DaVinci export and limited API access. Checked October 2026.
+Q: Do I need Opus Pro or is Starter enough?
+A: Starter is $15/month, monthly only, for 150 credits (minutes of source video). If you import more than 150 minutes a month, or want B-roll, seats or the API, Pro is the plan priced for you, and billed yearly it is cheaper than Starter.
+Q: What counts as a credit in Opus Clip?
+A: One minute of source video you import, not one clip you export. A 60-minute episode consumes 60 credits regardless of how many clips you keep. Under a minute costs 1 credit, partial minutes round down, and credits on monthly plans expire after 60 days.
+Q: What is a cheaper alternative to Opus Clip?
+A: OpenShorts: free and unlimited when self-hosted under MIT, or $12/month hosted for 150 minutes with no watermark. The hosted free plan clips your first video whole up to 30 minutes, then 20 minutes a month, with no credit card.
+
+## What is Opus AI (OpusClip), and is it free?
+
+URL: https://www.openshorts.app/opus-ai
+
+Opus AI is OpusClip, the AI video clipper at opus.pro. Is it free? Yes: a free plan of 60 watermarked minutes a month, plus a 7-day trial. What it does.
+
+Opus AI is OpusClip, from $15/month. Cheaper tools that do the same job: OpenShorts (open source; $0 self-hosted, $12/month hosted for 150 minutes), Vizard ($14.50/month billed yearly for 600 minutes) and Klap (from $14.50/month billed yearly for 100 clips). Checked October 2026 Prices and plans read on opus.pro and its pricing page; vendors change them without notice.
+
+Opus AI is OpusClip: the AI video clipping tool at opus.pro, made by OpusClip Inc., that turns long videos into short vertical clips. It is free to start, with a free plan of 60 credits (minutes of source video) a month and watermarked exports, plus a 7-day Pro trial.
+Paid plans start at $15/month (Starter), billed in credits per minute of source video rather than per clip. The same company also makes Agent Opus, a separate AI video agent, and paid credits work in both.
+OpenShorts does the same core job (moment detection, 9:16 reframing, word-level subtitles) and differs on two axes that matter: it is MIT-licensed and self-hostable, and it prices in flat minutes rather than per-minute credits.
+
+Q: Is Opus AI the same as Opus Clip?
+A: Yes. OpusClip is the product, OpusClip Inc. the company and opus.pro the site; "Opus AI" is the shorter name people search. The same company also makes Agent Opus, a separate AI video agent whose paid credits are shared with OpusClip.
+Q: Is Opus AI free?
+A: There is a free plan: 60 minutes of source video a month with watermarked exports, no editing, and a 3-day window to export. There is also a 7-day Pro trial with no credit card. Paid plans start at $15/month. OpenShorts self-hosted is free with no watermark and no cap; OpenShorts Cloud is hosted from $12/month.
+Q: What is Agent Opus?
+A: An AI video agent from the makers of OpusClip, at agent.opus.pro, with its own Free, Pro and Max plans. Free comes with a one-time grant of 60 credits; Pro includes 300 credits a month and Max 1,500. Paid credits can be spent in either product.
+Q: Does Opus AI have an open source alternative?
+A: Yes. OpenShorts is MIT-licensed, self-hostable with Docker, and covers the same core job: AI moment detection, face-tracked 9:16 reframing and word-level burned-in subtitles, plus dubbing into 30+ languages with your own ElevenLabs key.
+
+## Vizard AI review: what it does, what it costs, and its limits
+
+URL: https://www.openshorts.app/vizard-ai
+
+Vizard AI review, October 2026: what the clipper does, the free plan (60 credits, 720p, watermark), Creator from $14.50/month, pros, cons and the verdict.
+
+The main open source alternative to Vizard is OpenShorts: MIT-licensed and free to self-host with no watermark or cap, or hosted from $12/month for 150 minutes. Vizard is cheaper per minute at volume (600 minutes for $29/month, $14.50 billed yearly); OpenShorts is cheaper to start and the only one you can run on your own machine. Checked October 2026 Prices and plans read on vizard.ai; vendors change them without notice.
+
+Vizard AI is the browser-based video clipper at vizard.ai. It transcribes a long video, proposes the moments worth posting, reframes them to vertical and hands you a timeline to fix captions and cut points before you export.
+Free plan: 60 credits a month (one per uploaded minute), 720p exports up to 10 minutes, watermarked, kept 3 days. Paid: Creator at $29/month, or $14.50/month billed yearly, from 600 credits.
+Verdict: a good editor with fair yearly pricing, for people who want to touch every clip. If you want clips without the timeline, or to self-host, look at an unattended clipper.
+
+Q: Is Vizard AI free?
+A: Partly. The free plan gives 60 credits a month (one credit is one minute of uploaded video), uploads up to 60 minutes, and 720p exports of up to 10 minutes with a watermark, kept for 3 days. Paid plans start at $29/month, or $14.50/month billed yearly. OpenShorts self-hosted is free with no watermark and no cap; OpenShorts Cloud clips your first video free up to 30 minutes, then 20 minutes a month.
+Q: What are Vizard AI's main limitations?
+A: On the free plan: 60 credits a month, 720p exports capped at 10 minutes, a watermark and 3-day storage, with transcripts as TXT only. On every plan: billing per uploaded minute, a workflow built around editing each clip in a timeline, and no self-hosting. Checked October 2026.
+Q: What are the best Vizard AI alternatives?
+A: It depends on why you are leaving. For an open source tool you can self-host, OpenShorts (MIT, free with no watermark or cap when self-hosted, hosted from $12/month). For caption design, Submagic. For the fastest link-to-clips path, Klap. For per-minute credits with a bigger caption library, Opus Clip.
+Q: What is Vizard AI used for?
+A: Turning long recordings into short vertical clips, with an emphasis on editing them afterwards: it finds the moments, transcribes them and gives you a timeline for the captions and the clip boundaries. It is also used as a video-to-text tool, because the transcript comes out of the same job.
+Q: How much does Vizard AI cost?
+A: Creator is $29/month, or $14.50/month billed yearly, from 600 credits a month with 4K exports and no watermark. Business is $39/month, or $19.50/month billed yearly, with a shared workspace and team seats at $5/month each. One credit is one minute of uploaded video. Checked October 2026.
+Q: Does Vizard AI have an API?
+A: Yes. The API is included in every paid plan and draws from the same credits as the web app, with videos up to 600 minutes and 10 GB. Above 10,000 minutes a month it is a sales conversation.
+Q: Does Vizard AI convert video to text?
+A: Yes. It transcribes the video and gives you the text alongside the clips and subtitles, from a YouTube link or an upload. The free plan (60 credits a month) downloads it as TXT; paid plans, from $14.50/month billed yearly ($29 monthly), add SRT. OpenShorts returns a word-level transcript with every job, free when self-hosted.
+
+## Source
+
+- Source code: https://github.com/mutonby/openshorts (MIT licence, self-hostable with Docker Compose).

@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy Policy | OpenShorts</title>
+<meta name="description" content="What OpenShorts stores (email, billing reference, the videos you process), for how long, which providers touch it, and your GDPR rights.">
+<link rel="canonical" href="https://www.openshorts.app/privacy">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="alternate" hreflang="en" href="https://www.openshorts.app/privacy">
+<link rel="alternate" hreflang="es" href="https://www.openshorts.app/privacidad">
+<link rel="alternate" hreflang="x-default" href="https://www.openshorts.app/privacy">
+<link rel="icon" type="image/png" href="/logo-openshorts.png">
+<link rel="stylesheet" href="/fonts.css">
+
+<script>
+  window.op = window.op || function () { var n = []; return new Proxy(function () { arguments.length && n.push([].slice.call(arguments)); }, { get: function (t, r) { return "q" === r ? n : function () { n.push([r].concat([].slice.call(arguments))); }; }, has: function (t, r) { return "q" === r; } }); }();
+  window.__osAnalyticsInit = (function () {
+    var started = false;
+    return function () {
+      if (started) return false;
+      var apiUrl = "";
+      var clientId = "";
+      var unset = function (v) { return !v || v.charAt(0) === "%"; };
+      if (unset(apiUrl) || unset(clientId)) return false;
+      var ANALYTICS_HOSTS = /^(www\.)?openshorts\.app$/;
+      if (!ANALYTICS_HOSTS.test(location.hostname)) return false;
+      started = true;
+      window.op("init", {
+        apiUrl: apiUrl,
+        clientId: clientId,
+        trackScreenViews: true,
+        trackOutgoingLinks: true,
+        trackAttributes: true,
+      });
+      var s = document.createElement("script");
+      s.src = "/op1.js";
+      s.defer = true;
+      s.async = true;
+      document.head.appendChild(s);
+      return true;
+    };
+  })();
+  window.__osAnalyticsInit();
+</script>
+
+<script>
+  (function () {
+    try {
+      var K = "os_attrib";
+      if (localStorage.getItem(K)) return;
+      var q = new URLSearchParams(location.search);
+      var r = document.referrer || "";
+      if (r.indexOf(location.origin) === 0) r = "";
+      localStorage.setItem(K, JSON.stringify({
+        referrer: r,
+        landing_path: location.pathname + location.search,
+        utm_source: q.get("utm_source") || "",
+        utm_medium: q.get("utm_medium") || "",
+        utm_campaign: q.get("utm_campaign") || ""
+      }));
+    } catch (e) { /* private mode */ }
+  })();
+</script>
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.openshorts.app/privacy">
+<meta property="og:title" content="Privacy Policy | OpenShorts">
+<meta property="og:description" content="What OpenShorts stores (email, billing reference, the videos you process), for how long, which providers touch it, and your GDPR rights.">
+<meta property="og:image" content="https://www.openshorts.app/og-image.png">
+<meta property="og:site_name" content="OpenShorts">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Privacy Policy | OpenShorts">
+<meta name="twitter:description" content="What OpenShorts stores (email, billing reference, the videos you process), for how long, which providers touch it, and your GDPR rights.">
+<meta name="twitter:image" content="https://www.openshorts.app/og-image.png">
+<style>
+:root{
+  --paper:oklch(13% 0.014 265);--paper2:oklch(16.5% 0.015 265);--paper3:oklch(20% 0.016 265);
+  --ink:oklch(96% 0.006 262);--ink2:oklch(86% 0.01 262);--muted:oklch(64% 0.012 262);
+  --rule:oklch(96% 0.006 262 / .08);--rule2:oklch(96% 0.006 262 / .14);
+  --brass:oklch(76% 0.17 50);--ok:oklch(75% 0.11 150);
+  --display:"Instrument Serif",ui-serif,Georgia,serif;
+  --body:"Geist",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink2);font-family:var(--body);
+  font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--ink2);text-decoration:underline;text-underline-offset:3px;
+  text-decoration-color:var(--rule2)}
+a:hover{color:var(--ink);text-decoration-color:var(--brass)}
+.wrap{max-width:56rem;margin:0 auto;padding:0 1.5rem}
+main{padding:3rem 0 4rem}
+.crumbs{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem}
+.crumbs a{text-decoration:none;color:var(--muted)}
+.crumbs a:hover{color:var(--brass)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2.1rem,4.5vw,3.2rem);
+  line-height:1.08;letter-spacing:-.03em;color:var(--ink);margin:0 0 1rem}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,2.6vw,2rem);
+  line-height:1.15;letter-spacing:-.02em;color:var(--ink);margin:3rem 0 .85rem}
+h3{font-size:1.05rem;font-weight:600;color:var(--ink);margin:2rem 0 .5rem}
+p{margin:0 0 1.1rem}
+.byline{font-size:.8rem;color:var(--muted);border-bottom:1px solid var(--rule);
+  padding-bottom:1.5rem;margin-bottom:2rem}
+.byline .sep{opacity:.4;margin:0 .5rem}
+.shot{margin:1.6rem 0}
+.shot img{width:100%;height:auto;display:block;border:1px solid var(--rule2);border-radius:8px}
+.shot figcaption{font-size:.85rem;color:var(--muted);margin-top:.5rem}
+.video,.diagram{margin:1.6rem 0}
+.video iframe{width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px;display:block;background:var(--paper2)}
+.diagram svg{width:100%;max-width:460px;height:auto;display:block;margin:0 auto}
+.video figcaption,.diagram figcaption{font-size:.85rem;color:var(--muted);margin-top:.5rem}
+.tldr{background:var(--paper2);border:1px solid var(--rule2);border-left:3px solid var(--brass);
+  border-radius:10px;padding:1.4rem 1.5rem;margin:0 0 2.5rem}
+.tldr .label{font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--brass);display:block;margin-bottom:.6rem}
+.tldr p{margin:0 0 .7rem;color:var(--ink2)}
+.tldr p:last-child{margin-bottom:0}
+ul,ol{margin:0 0 1.1rem;padding-left:1.25rem}
+li{margin-bottom:.45rem}
+table{width:100%;border-collapse:collapse;margin:1.25rem 0 1.5rem;font-size:.9rem;
+  display:block;overflow-x:auto;white-space:nowrap}
+@media(min-width:52rem){table{display:table;white-space:normal}}
+.glance table{display:table;white-space:normal;table-layout:fixed;overflow-wrap:break-word}
+.glance th:first-child{width:26%}
+@media(max-width:40rem){.glance table{font-size:.8rem}.glance th,.glance td{padding:.55rem .45rem}}
+th,td{text-align:left;padding:.7rem .9rem;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:.7rem;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);font-weight:500}
+td.os{color:var(--ink)}
+.yes{color:var(--ok)}
+.note{border:1px solid var(--rule2);border-radius:10px;padding:1.1rem 1.25rem;
+  margin:1.5rem 0;background:var(--paper2)}
+.note .label{font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);display:block;margin-bottom:.5rem}
+.note p:last-child{margin-bottom:0}
+.checked{font-family:var(--mono);font-size:.7rem;color:var(--muted);
+  letter-spacing:.05em;margin-bottom:1.5rem}
+.faq dt{font-weight:600;color:var(--ink);margin-top:1.75rem}
+.faq dd{margin:.5rem 0 0}
+.sources{font-size:.85rem;color:var(--muted)}
+.sources li{margin-bottom:.35rem}
+.tm-note{font-size:.8rem;color:var(--muted);margin-top:1.2rem}
+.cluster{display:grid;gap:.75rem;grid-template-columns:1fr;margin:1.25rem 0}
+@media(min-width:40rem){.cluster{grid-template-columns:1fr 1fr}}
+.cluster a{display:block;border:1px solid var(--rule);border-radius:10px;padding:.9rem 1.1rem;
+  text-decoration:none;background:var(--paper2)}
+.cluster a:hover{border-color:var(--rule2)}
+.cluster strong{display:block;color:var(--ink);font-weight:500;margin-bottom:.15rem}
+.cluster span{font-size:.85rem;color:var(--muted)}
+.cta-box{border:1px solid var(--rule2);border-left:3px solid var(--brass);border-radius:10px;
+  background:var(--paper2);padding:1.25rem 1.4rem;margin:2rem 0;
+  display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center;justify-content:space-between}
+.cta-box .copy{flex:1 1 18rem}
+.cta-box .label{font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--brass);display:block;margin-bottom:.4rem}
+.cta-box strong{display:block;font-family:var(--display);font-weight:400;font-size:1.2rem;
+  line-height:1.25;color:var(--ink);margin-bottom:.35rem}
+.cta-box p{margin:0;font-size:.9rem;color:var(--muted)}
+.cta-box .btn{background:var(--brass);color:oklch(17% 0.03 50);padding:.65rem 1.2rem;
+  border-radius:8px;font-size:.9rem;font-weight:500;text-decoration:none;white-space:nowrap}
+.cta-act{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem}
+.cta-micro{font-size:.72rem;color:var(--muted);max-width:18rem;line-height:1.4}
+.best-alts ol{margin:0 0 .4rem}
+.plans .btn-primary{display:inline-block;text-decoration:none;white-space:nowrap}
+.cta-box .btn:hover{color:oklch(17% 0.03 50);filter:brightness(1.06)}
+.lede{font-size:1.05rem;color:var(--ink2);max-width:44rem;margin:0 0 1.5rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tool{background:var(--paper2);border:1px solid var(--rule2);border-radius:14px;padding:1.25rem;margin:0 0 2.5rem}
+.tool-row{display:flex;flex-wrap:wrap;gap:.6rem}
+.tool input[type=url],.tool input[type=text],.tool textarea,.tool select{background:var(--paper);color:var(--ink);
+  border:1px solid var(--rule2);border-radius:9px;padding:.75rem .9rem;font:inherit;font-size:1rem;min-width:0}
+.tool input[type=url]{flex:1 1 20rem}
+.tool textarea{width:100%;resize:vertical;line-height:1.5}
+.tool input:focus-visible,.tool textarea:focus-visible,.tool select:focus-visible,.tool button:focus-visible{
+  outline:2px solid var(--brass);outline-offset:2px}
+.btn-primary{background:var(--brass);color:oklch(17% 0.03 50);border:0;border-radius:9px;padding:.75rem 1.2rem;
+  font:inherit;font-weight:600;font-size:.95rem;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block}
+.btn-primary:disabled{opacity:.55;cursor:wait}
+.btn-ghost,.tool-actions button{background:transparent;color:var(--ink2);border:1px solid var(--rule2);border-radius:8px;
+  padding:.45rem .8rem;font:inherit;font-size:.85rem;cursor:pointer}
+.btn-ghost:hover,.tool-actions button:hover{border-color:var(--brass);color:var(--ink)}
+.tool-hint{font-size:.85rem;color:var(--muted);margin:.7rem 0 0}
+.tool-status{margin-top:1rem;font-size:.95rem}
+.tool-status[data-kind=error]{color:oklch(75% 0.15 25)}
+.tool-status[data-kind=busy]{color:var(--muted)}
+.tool-status[data-kind=warn]{border:1px solid var(--rule2);border-left:3px solid var(--brass);border-radius:10px;padding:1rem 1.1rem;background:var(--paper)}
+.tool-status[data-kind=warn] p{margin:0 0 .7rem}
+.tool-meta{margin:1.2rem 0 .6rem}
+.tool-meta strong{display:block;color:var(--ink);font-weight:500}
+.tool-meta span{font-size:.82rem;color:var(--muted)}
+.tool-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.8rem}
+.tool-actions label{font-size:.85rem;color:var(--muted);display:flex;gap:.35rem;align-items:center}
+.tool-actions select{padding:.45rem .6rem;font-size:.85rem;max-width:14rem}
+.transcript{max-height:26rem;overflow:auto;background:var(--paper);border:1px solid var(--rule);border-radius:10px;
+  padding:.9rem 1rem;font-size:.92rem;line-height:1.55}
+.transcript p{margin:0 0 .35rem}
+.transcript .ts{font-family:var(--mono);font-size:.75rem;color:var(--brass);text-decoration:none;margin-right:.35rem}
+.cta-inline{display:flex;flex-wrap:wrap;gap:.75rem 1rem;align-items:center;justify-content:space-between;
+  margin-top:1rem;padding-top:1rem;border-top:1px solid var(--rule)}
+.cta-inline p{margin:0;font-size:.9rem;color:var(--muted);flex:1 1 18rem}
+.modes{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .9rem;border:0;padding:0}
+.modes label{border:1px solid var(--rule2);border-radius:999px;padding:.4rem .95rem;font-size:.9rem;cursor:pointer;color:var(--ink2)}
+.modes input{position:absolute;opacity:0}
+.modes label:has(input:checked){background:var(--brass);color:oklch(17% 0.03 50);border-color:var(--brass)}
+.modes label:has(input:focus-visible){outline:2px solid var(--brass);outline-offset:2px}
+.field{display:block;margin:0 0 .8rem}
+.field span{display:block;font-size:.8rem;color:var(--muted);margin-bottom:.3rem}
+.field input{width:100%}
+.out{margin-top:1.2rem}
+.out-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:.85rem;color:var(--muted);margin-bottom:.6rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{background:var(--paper);border:1px solid var(--rule2);color:var(--ink2);border-radius:999px;padding:.3rem .75rem;font:inherit;font-size:.85rem;cursor:pointer}
+.chip:hover{border-color:var(--brass)}
+.title-list{padding:0;list-style:none;margin:0}
+.title-opt{width:100%;display:grid;grid-template-columns:1fr auto;gap:.1rem 1rem;text-align:left;background:var(--paper);
+  border:1px solid var(--rule);border-radius:9px;padding:.65rem .85rem;margin-bottom:.4rem;font:inherit;color:var(--ink);cursor:pointer}
+.title-opt:hover{border-color:var(--brass)}
+.title-opt .meta{grid-column:1;font-size:.75rem;color:var(--muted)}
+.title-opt .cp{grid-row:1/3;grid-column:2;align-self:center;font-size:.8rem;color:var(--muted)}
+.desc-out{min-height:16rem}
+.drop{display:block;border:1.5px dashed var(--rule2);border-radius:12px;padding:1.6rem 1rem;text-align:center;cursor:pointer;background:var(--paper)}
+.drop[data-over]{border-color:var(--brass)}
+.drop strong{display:block;color:var(--ink);font-weight:500}
+.drop small{color:var(--muted)}
+.opts{display:grid;gap:.9rem;grid-template-columns:1fr;margin:1rem 0}
+@media(min-width:40rem){.opts{grid-template-columns:1fr 1fr}}
+.opts fieldset{border:0;padding:0;margin:0}
+.opts legend{font-size:.8rem;color:var(--muted);margin-bottom:.35rem}
+.progress{height:6px;background:var(--paper);border-radius:99px;overflow:hidden;margin-top:1rem}
+.progress span{display:block;height:100%;width:0;background:var(--brass);transition:width .2s}
+.vc-result{display:grid;gap:1rem;grid-template-columns:1fr;align-items:start;margin-top:1.2rem}
+@media(min-width:40rem){.vc-result{grid-template-columns:14rem 1fr}}
+.vc-result video{width:100%;max-height:26rem;background:#000;border-radius:10px}
+.tools-grid{display:grid;gap:.9rem;grid-template-columns:1fr;margin:1.5rem 0 2.5rem}
+@media(min-width:44rem){.tools-grid{grid-template-columns:1fr 1fr 1fr}}
+.tools-grid a{display:block;border:1px solid var(--rule2);border-radius:12px;padding:1.1rem 1.2rem;text-decoration:none;background:var(--paper2)}
+.tools-grid a:hover{border-color:var(--brass)}
+.tools-grid strong{display:block;color:var(--ink);font-weight:500;margin-bottom:.3rem}
+.tools-grid span{font-size:.88rem;color:var(--muted)}
+[hidden]{display:none!important}
+footer.site{border-top:1px solid var(--rule);padding:2.5rem 0;font-size:.85rem;color:var(--muted)}
+footer.site a{color:var(--muted)}
+footer.site .cols{display:grid;gap:1.5rem 2rem;grid-template-columns:repeat(auto-fill,minmax(11.5rem,1fr));margin-bottom:1.75rem}
+footer.site .col-title{font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin:0 0 .6rem}
+footer.site ul{list-style:none;padding:0;margin:0}
+footer.site li{margin:0 0 .4rem}
+footer.site .more{margin:0 0 1rem;line-height:1.9}
+footer.site .more a{margin-right:.9rem;white-space:nowrap}
+
+.osn{position:sticky;top:0;z-index:50;background:oklch(13% 0.014 265);border-bottom:1px solid oklch(96% 0.006 262 / .08);
+  font-family:"Geist",ui-sans-serif,system-ui,-apple-system,sans-serif;font-size:.875rem;line-height:1.4}
+.osn *{box-sizing:border-box}
+.osn a{text-decoration:none}
+.osn-bar{max-width:72rem;margin:0 auto;padding:0 1.5rem;height:4rem;display:flex;align-items:center;gap:1.5rem;position:relative}
+.osn-brand{display:flex;align-items:center;gap:.6rem;font-family:"Instrument Serif",ui-serif,Georgia,serif;font-size:1.25rem;
+  letter-spacing:-.01em;color:oklch(96% 0.006 262);text-transform:lowercase;white-space:nowrap;flex-shrink:0}
+.osn-brand img{width:28px;height:28px;display:block}
+.osn-menu{flex:1;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;min-width:0}
+.osn-list{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:1.4rem}
+.osn-item{margin:0;position:relative}
+.osn-top,.osn-dd>summary,.osn-login{color:oklch(64% 0.012 262);text-transform:lowercase;white-space:nowrap;cursor:pointer;transition:color .15s}
+.osn-top:hover,.osn-dd>summary:hover,.osn-dd[open]>summary,.osn-login:hover{color:oklch(96% 0.006 262)}
+.osn-top:focus-visible,.osn-dd>summary:focus-visible,.osn-login:focus-visible,.osn-cta:focus-visible,.osn-brand:focus-visible,
+.osn-panel a:focus-visible{outline:2px solid oklch(76% 0.17 50);outline-offset:3px;border-radius:4px}
+.osn-dd>summary{list-style:none;display:flex;align-items:center;gap:.3rem;user-select:none}
+.osn-dd>summary::-webkit-details-marker{display:none}
+.osn-chev{transition:transform .15s;opacity:.8}
+.osn-dd[open] .osn-chev{transform:rotate(180deg)}
+.osn-gh{display:flex;align-items:center}
+.osn-gh-label{display:none}
+.osn-panel{list-style:none;margin:0;padding:.4rem;position:absolute;top:calc(100% + 1.1rem);left:-.9rem;min-width:16rem;
+  background:oklch(16.5% 0.015 265);border:1px solid oklch(96% 0.006 262 / .14);border-radius:10px;
+  box-shadow:0 18px 40px -12px rgb(0 0 0 / .6)}
+.osn-panel li{margin:0}
+.osn-panel a{display:block;padding:.5rem .7rem;border-radius:7px;color:oklch(86% 0.01 262);text-transform:lowercase;white-space:nowrap}
+.osn-panel a:hover{background:oklch(20% 0.016 265);color:oklch(96% 0.006 262)}
+.osn-panel small{display:block;font-size:.75rem;color:oklch(64% 0.012 262)}
+.osn-cta{background:oklch(76% 0.17 50);color:oklch(17% 0.03 50);padding:.5rem 1.1rem;border-radius:8px;font-weight:500;
+  white-space:nowrap;text-transform:lowercase;flex-shrink:0;transition:filter .15s}
+.osn-cta:hover{filter:brightness(1.08);color:oklch(17% 0.03 50)}
+.osn-toggle{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;margin:0}
+.osn-burger{display:none;color:oklch(86% 0.01 262);cursor:pointer;padding:.4rem;margin-right:-.4rem;border-radius:6px}
+.osn-toggle:focus-visible+.osn-burger{outline:2px solid oklch(76% 0.17 50);outline-offset:2px}
+@media (min-width:64rem) and (max-width:74.99rem){.osn-bar{gap:1rem}.osn-menu{gap:1rem}.osn-list{gap:1rem}}
+@media (max-width:63.99rem){
+  .osn-bar{padding:0 1rem;gap:.75rem}
+  .osn-brand{margin-right:auto;font-size:1.1rem}
+  .osn-cta{order:2;padding:.45rem .85rem}
+  .osn-burger{display:flex;order:3}
+  .osn-menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;
+    background:oklch(13% 0.014 265);border-bottom:1px solid oklch(96% 0.006 262 / .14);padding:.5rem 1rem 1rem;
+    max-height:calc(100dvh - 4rem);overflow-y:auto}
+  .osn-toggle:checked~.osn-menu{display:flex}
+  .osn-list{flex-direction:column;align-items:stretch;gap:0}
+  .osn-item{border-bottom:1px solid oklch(96% 0.006 262 / .08)}
+  .osn-top,.osn-dd>summary{display:flex;justify-content:space-between;padding:.85rem .25rem;font-size:1rem;color:oklch(86% 0.01 262)}
+  .osn-gh{justify-content:flex-start;gap:.5rem}
+  .osn-gh-label{display:inline}
+  .osn-panel{position:static;min-width:0;border:0;box-shadow:none;background:transparent;padding:0 0 .6rem}
+  .osn-panel a{white-space:normal;padding:.55rem .5rem}
+  .osn-login{display:block;text-align:center;margin-top:1rem;padding:.7rem;border:1px solid oklch(96% 0.006 262 / .14);border-radius:8px;
+    color:oklch(86% 0.01 262);font-size:1rem}
+}
+@media (prefers-reduced-motion:reduce){.osn-chev,.osn-cta,.osn-top{transition:none}}
+
+
+.facts{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));margin:0 0 2.25rem}
+.fact{background:var(--paper2);border:1px solid var(--rule2);border-radius:12px;padding:1rem 1.1rem}
+.fact .k{font-family:var(--mono);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block}
+.fact .v{font-family:var(--display);font-size:1.7rem;line-height:1.15;color:var(--ink);display:block;margin:.35rem 0 .2rem}
+.fact .s{font-size:.82rem;color:var(--muted);line-height:1.45;display:block}
+.summary{font-size:1.08rem;line-height:1.7;color:var(--ink2);margin:0 0 2rem;max-width:46rem}
+.summary p{margin:0 0 .8rem}
+.summary p:first-child{font-size:1.18rem;color:var(--ink)}
+.demo{margin:1.5rem 0 .6rem;border:1px solid var(--rule2);border-radius:14px;overflow:hidden;background:#0b0b0f}
+.demo video{width:100%;height:auto;display:block;aspect-ratio:16/9}
+.demo + .calc-note{margin-bottom:1.75rem}
+.calc{background:var(--paper2);border:1px solid var(--rule2);border-radius:14px;padding:1.25rem 1.25rem 1rem;margin:1.5rem 0 1rem}
+.calc-head{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.calc-head label{font-size:.9rem;color:var(--ink2);display:flex;flex-direction:column;gap:.4rem;flex:1 1 16rem}
+.calc-head output{font-family:var(--display);font-size:1.6rem;color:var(--ink)}
+.calc input[type=range]{width:100%;accent-color:var(--brass)}
+.calc .billing{display:flex;gap:.35rem}
+.calc .billing button{background:transparent;border:1px solid var(--rule2);color:var(--ink2);border-radius:999px;padding:.35rem .85rem;font:inherit;font-size:.85rem;cursor:pointer}
+.calc .billing button[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:oklch(17% 0.03 50)}
+.bars{list-style:none;padding:0;margin:0}
+.bars li{display:grid;grid-template-columns:8.5rem 1fr;gap:.25rem 1rem;align-items:center;padding:.6rem 0;border-top:1px solid var(--rule);margin:0}
+.bars .bt{font-weight:500;color:var(--ink);line-height:1.3}
+.bars .bt small{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
+@media(max-width:36rem){.bars li{grid-template-columns:1fr}.bars .bt small{display:inline;margin-left:.4rem}}
+.bars .track{position:relative;height:1.9rem;background:var(--paper);border-radius:6px;overflow:hidden}
+.bars .fill{position:absolute;inset:0 auto 0 0;background:oklch(64% 0.012 262 / .35);border-radius:6px;min-width:2px;transition:width .25s}
+.bars li.us .fill{background:var(--brass)}
+.bars .val{position:absolute;left:.6rem;top:50%;transform:translateY(-50%);font-size:.85rem;color:var(--ink);white-space:nowrap}
+.bars li.us .val{color:oklch(17% 0.03 50);font-weight:600}
+.bars li.us .val.ext{color:var(--brass)}
+.bars .val.ext{color:var(--ink)}
+.calc-note{font-size:.8rem;color:var(--muted);margin:.75rem 0 0}
+.flow{display:grid;gap:1rem;grid-template-columns:1fr;margin:1.5rem 0}
+@media(min-width:44rem){.flow{grid-template-columns:1fr 1fr}}
+.lane{background:var(--paper2);border:1px solid var(--rule2);border-radius:14px;padding:1.1rem 1.2rem}
+.lane.us{border-color:oklch(76% 0.17 50 / .55)}
+.lane h3{margin:0 0 .8rem;font-family:var(--display);font-weight:400;font-size:1.3rem}
+.lane ol{list-style:none;padding:0;margin:0;counter-reset:s}
+.lane li{position:relative;padding:.55rem 0 .55rem 2.3rem;margin:0;border-top:1px dashed var(--rule2);font-size:.92rem}
+.lane li:first-child{border-top:0}
+.lane li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:.5rem;width:1.6rem;height:1.6rem;border-radius:50%;
+  display:grid;place-items:center;font-family:var(--mono);font-size:.72rem;background:var(--paper3);color:var(--ink2)}
+.lane li.you::after{content:"you";font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;
+  margin-left:.5rem;padding:.1rem .45rem;border-radius:999px;background:oklch(76% 0.17 50 / .18);color:var(--brass)}
+.lane.us li::before{background:oklch(76% 0.17 50 / .2);color:var(--brass)}
+.verdict{display:grid;gap:1rem;grid-template-columns:1fr;margin:1.5rem 0}
+@media(min-width:44rem){.verdict{grid-template-columns:1fr 1fr}}
+.verdict div{border:1px solid var(--rule2);border-radius:14px;padding:1.1rem 1.2rem;background:var(--paper2)}
+.verdict .us{border-color:oklch(76% 0.17 50 / .55)}
+.verdict strong{display:block;font-family:var(--display);font-weight:400;font-size:1.3rem;color:var(--ink);margin-bottom:.6rem}
+.verdict ul{margin:0;padding-left:1.1rem}
+.verdict li{font-size:.92rem}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.openshorts.app/#organization","name":"OpenShorts","url":"https://www.openshorts.app","logo":{"@type":"ImageObject","url":"https://www.openshorts.app/logo-openshorts.png"},"sameAs":["https://github.com/mutonby/openshorts","https://pypi.org/project/openshorts/","https://glama.ai/mcp/servers/@mutonby/openshorts","https://creatorstoolbox.com/tools/openshorts"]},{"@type":"BreadcrumbList","@id":"https://www.openshorts.app/privacy#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.openshorts.app"},{"@type":"ListItem","position":2,"name":"Privacy Policy"}]},{"@type":"Article","@id":"https://www.openshorts.app/privacy#article","headline":"Privacy Policy","description":"What OpenShorts stores (email, billing reference, the videos you process), for how long, which providers touch it, and your GDPR rights.","datePublished":"2026-09-04","dateModified":"2026-11-17","inLanguage":"en-US","mainEntityOfPage":"https://www.openshorts.app/privacy","author":{"@id":"https://www.openshorts.app/#organization"},"publisher":{"@id":"https://www.openshorts.app/#organization"},"image":"https://www.openshorts.app/og-image.png"}]}</script>
+</head>
+<body>
+<header class="osn" data-osn>
+<div class="osn-bar">
+  <a class="osn-brand" href="/"><img src="/logo-openshorts.png" alt="OpenShorts logo" width="28" height="28"><span>openshorts</span></a>
+  <input type="checkbox" id="osn-toggle" class="osn-toggle" aria-label="Menu">
+  <label for="osn-toggle" class="osn-burger" title="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></label>
+  <nav class="osn-menu" aria-label="Main">
+    <ul class="osn-list"><li class="osn-item"><details class="osn-dd" data-osn-dd><summary>Platforms<svg class="osn-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="osn-panel"><li><a href="/platforms">All platforms</a></li><li><a href="/platforms/youtube">YouTube clip maker</a></li><li><a href="/platforms/youtube-shorts">YouTube Shorts maker</a></li><li><a href="/platforms/tiktok">TikTok clip maker</a></li><li><a href="/platforms/instagram-reels">AI reels maker<small>Instagram &amp; Facebook</small></a></li><li><a href="/platforms/twitch">Twitch clip maker</a></li><li><a href="/platforms/kick">Kick clip maker</a></li></ul></details></li><li class="osn-item"><details class="osn-dd" data-osn-dd><summary>Use cases<svg class="osn-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="osn-panel"><li><a href="/use-cases">All use cases</a></li><li><a href="/podcast-to-shorts">Podcast clip maker</a></li><li><a href="/use-cases/sermons">Sermon clip maker</a></li><li><a href="/gta-5-clips">GTA 5 clips<small>Gaming</small></a></li><li><a href="/gta-6-clips">GTA 6 clips<small>Console captures</small></a></li><li><a href="/wow-forever-clips">WoW Forever clips<small>Raids and streams</small></a></li><li><a href="/auto-reframe">Auto reframe 9:16</a></li><li><a href="/youtube-automation">YouTube automation<small>Autopilot</small></a></li><li><a href="/ai-ugc-video-generator">AI UGC video ads<small>AI actors</small></a></li><li><a href="/how-to">How-to guides<small>Clip, self-host, automate</small></a></li></ul></details></li><li class="osn-item"><details class="osn-dd" data-osn-dd><summary>Compare<svg class="osn-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="osn-panel"><li><a href="/alternatives">All alternatives</a></li><li><a href="/alternatives/opus-clip">Opus Clip alternative</a></li><li><a href="/alternatives/klap">Klap alternative</a></li><li><a href="/alternatives/vizard">Vizard alternative</a></li><li><a href="/alternatives/submagic">Submagic alternative</a></li><li><a href="/opus-clip-pricing">Opus Clip pricing</a></li><li><a href="/free-ai-clipping-tools-compared">Free AI clipping tools compared</a></li><li><a href="/free-ai-clip-generator">Free AI clip generator</a></li></ul></details></li><li class="osn-item"><details class="osn-dd" data-osn-dd><summary>Free tools<svg class="osn-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="osn-panel"><li><a href="/tools">All free tools</a></li><li><a href="/youtube-transcript-generator">YouTube transcript generator</a></li><li><a href="/tools/tiktok-transcript-generator">TikTok transcript generator</a></li><li><a href="/tools/ai-thumbnail-maker">AI thumbnail maker</a></li><li><a href="/youtube-tag-generator">Tag &amp; title generator</a></li><li><a href="/video-aspect-ratio-converter">Video to 9:16 converter</a></li><li><a href="/mcp">MCP &amp; API</a></li><li><a href="/automate-shorts-api">Automate Shorts API</a></li></ul></details></li><li class="osn-item"><a class="osn-top" href="/#pricing">Pricing</a></li><li class="osn-item"><a class="osn-top" href="/self-hosted-ai-clip-maker">Open source</a></li><li class="osn-item"><a class="osn-top osn-gh" href="https://github.com/mutonby/openshorts" rel="noopener" aria-label="OpenShorts on GitHub" title="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg><span class="osn-gh-label">GitHub</span></a></li></ul>
+    <a class="osn-login" href="/#app?login=1">Log in</a>
+  </nav>
+  <a class="osn-cta" href="/#app" title="First video free up to 30 min, no card. No watermark from $12/month, or self-host free (MIT).">Get free clips</a>
+</div>
+</header>
+<script>(function(){var h=document.querySelector('[data-osn]');if(!h)return;
+function dds(){return Array.prototype.slice.call(h.querySelectorAll('[data-osn-dd]'))}
+h.addEventListener('toggle',function(e){if(!e.target.open)return;dds().forEach(function(d){if(d!==e.target)d.open=false})},true);
+document.addEventListener('click',function(e){dds().forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false})});
+document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;dds().forEach(function(d){if(!d.open)return;d.open=false;var s=d.querySelector('summary');if(s&&d.contains(document.activeElement))s.focus()});var t=h.querySelector('.osn-toggle');if(t&&t.checked)t.checked=false});
+})()</script>
+<main><div class="wrap">
+<div class="crumbs"><a href="https://www.openshorts.app/">Home</a> <span aria-hidden="true">/</span> Privacy Policy</div>
+<h1>Privacy Policy</h1>
+
+
+<div class="byline">
+  By the OpenShorts team<span class="sep">·</span>
+  Published <time datetime="2026-09-04">2026-09-04</time><span class="sep">·</span>
+  Updated <time datetime="2026-11-17">2026-11-17</time>
+</div>
+<div class="summary"><p>We store your email, your billing reference and the videos you process — nothing beyond what the service needs.</p><p>No advertising trackers: audience measurement is first-party, served from our own domain, and stays off until you accept it in the banner. BYOK API keys are obfuscated in your own browser and never reach our servers.</p><p>Your content is never used to train AI models. Free-plan clips are deleted after 7 days.</p></div>
+
+
+
+
+<h2>1. Who is responsible</h2>
+<p>The data controller is TONVI TECH SL (CIF B-19780394), Calle Puerta del Mar
+18, 5th floor, 29005 Málaga, Spain — the company behind OpenShorts
+(openshorts.app). For anything about your data, write to <a href="mailto:info@openshorts.app">info@openshorts.app</a>.
+This policy is also available in <a href="/privacidad">Spanish</a>; for
+residents of Spain, the Spanish version prevails in case of discrepancy.</p>
+
+<h2>2. What we process, why, and on what legal basis</h2>
+<h3>Your account</h3>
+<p>Your email address (and, if you sign in with Google, your Google account
+identifier), sign-up and last-login dates. We use passwordless magic links, so
+we never store a password. Basis: performance of the contract (Art. 6.1.b
+GDPR).</p>
+<h3>Billing</h3>
+<p>Payments run entirely on Stripe: we store your Stripe customer reference,
+plan and subscription state, never your card number. Invoicing data is kept
+because tax law requires it. Basis: contract (Art. 6.1.b) and legal obligation
+(Art. 6.1.c).</p>
+<h3>The videos you process</h3>
+<p>The videos you upload or instruct us to fetch, their transcripts, and the
+clips generated from them are processed to deliver exactly the job you
+requested. Basis: contract (Art. 6.1.b). Where a video contains personal data
+of other people (their image, their voice), you are the controller of that
+data and we act as your processor on your instructions — see Section 6 of the
+<a href="/terms">Terms of Service</a>.</p>
+<h3>Your rights declaration</h3>
+<p>Each time you submit a job you confirm you have the rights to the content.
+We keep that declaration with its date, your browser identifier and your IP
+address <em>truncated to its network</em> (the last part is discarded, so it
+identifies a network and not a device), as evidence of diligence in case of
+copyright or image-rights disputes. It is stored with the project it belongs
+to, and is deleted with your account. Basis: legitimate interest in
+establishing and defending legal claims (Art. 6.1.f).</p>
+<h3>Service emails, and the one that is not</h3>
+<p>We email you magic links, receipts, renewal reminders, clip-ready notices
+and warnings before clips are deleted. These are part of the service, not
+marketing. Basis: contract (Art. 6.1.b). One message is different: if you are
+on the free plan and run out of minutes, we send a single email suggesting an
+upgrade. That one is a commercial communication (Art. 21.2 of Spanish Law
+34/2002, which permits it about our own similar products to our own
+customers), it carries an unsubscribe link and a one-click unsubscribe header
+in every send, and refusing it stops it permanently while leaving the service
+messages untouched. We do not run a newsletter and we never sell or rent your
+address.</p>
+<h3>Product analytics</h3>
+<p>We measure how the app is used with OpenPanel, running on an instance we
+operate ourselves; the measurement script is served from this domain, not from
+a third party. <strong>Nothing loads until you accept the "audience
+measurement" category in the cookie banner</strong>, and rejecting it is one
+click in the same banner — you can change your mind any time from the
+"cookies" link in the footer. We send the account's internal identifier (a
+random uuid) with these events so we can tell first-time from repeat use; we
+do <em>not</em> send your email address. No advertising pixels, no cross-site
+tracking, nothing shared with anyone. Basis: your consent (Art. 6.1.a GDPR and
+Art. 22.2 of Law 34/2002); withdraw it at any time in the banner or by
+emailing <a href="mailto:info@openshorts.app">info@openshorts.app</a>.</p>
+<h3>Security and anti-abuse</h3>
+<p>Server logs, IP-based rate limits and fraud signals, kept to protect the
+service and its users. Basis: legitimate interest (Art. 6.1.f). Application
+logs are kept in the container's rotating log for no more than 7 days and are
+not aggregated elsewhere; they do not contain your email address.</p>
+<p>We do not process special categories of data (Art. 9 GDPR) as part of the
+service, we make no automated decisions with legal effects on you (Art. 22
+GDPR), and <strong>we do not use your content or your data to train AI models
+— ours or anyone else's — nor sell it.</strong></p>
+
+<h2>3. Cookies and local storage</h2>
+<p>We set no third-party cookies and load no third-party script on page load.
+What the site stores falls into two groups.</p>
+<p><strong>Strictly necessary — always on, no consent required.</strong> All of
+it is first-party and lives in your browser's local storage, not in a cookie:
+your session token (keeps you signed in), a short-lived media token (lets your
+browser fetch your own clips and thumbnails, which are not public), your
+interface preferences (last-used editor settings, tab, language), the
+first-visit referrer we record once at sign-up, and — if you use
+bring-your-own-key mode — your AI provider API keys. Those keys are
+<em>obfuscated</em>, not encrypted: the value is scrambled so it is not
+readable at a glance in developer tools, which is not the same as
+cryptographic protection, and anyone with access to your browser profile could
+recover them. They are sent only to perform your own jobs and are never stored
+on our servers. Your consent record itself is also stored here.</p>
+<p><strong>Audience measurement — always on, first-party only.</strong> OpenPanel
+(see section 2) writes an anonymous visitor identifier. The script is served
+from this domain; the instance is ours, the data is never shared and never used
+cross-site, which under the AEPD/CNIL criteria exempts it from prior consent.
+The consent banner is only shown to visitors in the EEA, the UK and Switzerland;
+identifiers live no longer than 13 months and raw data no longer than 25
+months. "Reject all" and "Accept all" sit side by side in the banner, and the
+"cookies" link in the footer reopens it so you can withdraw consent as easily
+as you gave it.</p>
+<p><strong>Marketing.</strong> We use no advertising or remarketing trackers.
+The category exists in the banner so that if we ever add one it starts
+switched off.</p>
+
+<h2>4. Who receives data (processors) and where</h2>
+<p>Every provider we use, what each one receives, and where it is. The
+machine-readable version of this list, with the transfer safeguard for each,
+is kept in the public repository at
+<a href="https://github.com/mutonby/openshorts/blob/main/docs/compliance/subprocessors.md">docs/compliance/subprocessors.md</a>
+and changes are recorded there.</p>
+<ul>
+<li><strong>Google (Gemini API)</strong> — AI analysis to select moments,
+layouts, titles and thumbnails. It receives your video's transcript and
+sampled frames (which may show faces), the reference photo you pick for a
+thumbnail, and — only when the "screencast" layout check runs — the source
+video file itself, which we delete from Google's file store as soon as the
+answer comes back rather than letting it expire there. Google's paid API terms
+prohibit using customer data to train models. USA.</li>
+<li><strong>xAI (Grok API)</strong> — text-only AI analysis to select
+moments and write titles, with Google Gemini answering any request it does
+not. It receives your video's transcript (text only: never frames, images,
+audio or the video file). USA.</li>
+<li><strong>ElevenLabs</strong> — AI dubbing and AI voices, only when you ask
+for it. Receives the clip's audio, which means the voice of whoever is
+speaking in it. USA.</li>
+<li><strong>fal.ai</strong> — the image and video models behind AI Shorts
+(Flux for actor images, Kling and Hailuo for the talking avatar). Receives the
+actor photo you upload or generate — which may be a photograph of a real
+person — and the audio to lip-sync it to. USA.</li>
+<li><strong>Stripe</strong> — payments and invoicing. USA/EU.</li>
+<li><strong>Cloudflare R2 and Amazon Web Services S3</strong> — storage of your
+clips and project files (and, on paid plans, of each job's source video for 30
+days). EU/USA regions.</li>
+<li><strong>Cloudflare</strong> — DNS and CDN in front of the website, so it
+sees the IP address and request metadata of every visitor. USA/global.</li>
+<li><strong>Hetzner and Contabo</strong> — the servers the service runs on.
+Germany.</li>
+<li><strong>Download proxies (DataImpulse and static ISP proxies)</strong> —
+when a video platform refuses our servers directly, the download is routed
+through a commercial proxy. It sees the URL of the video and carries its
+bytes; it receives no account data of yours.</li>
+<li><strong>Upload-Post</strong> — publishing to social accounts you connect,
+only on your instruction, and the custodian of the platform tokens those
+connections produce. Operated by TONVI TECH SL under this same policy.</li>
+<li><strong>Aikount</strong> — our own invoicing system, which issues the
+Spanish legal invoice for your payment and therefore receives your billing
+name, address and email from Stripe. Operated by TONVI TECH SL, servers in
+Germany.</li>
+<li><strong>OpenPanel</strong> — first-party audience measurement, exempt
+from prior consent (section 3). The instance is ours and runs on our own servers in Germany;
+the script is served from this domain.</li>
+<li><strong>Namecheap Private Email</strong> — delivery of service emails.
+USA.</li>
+<li><strong>Google (sign in with Google)</strong> — only if you choose it, and
+only the "openid email profile" scope, so we learn your address and Google
+account id and nothing else. USA.</li>
+</ul>
+<p>Two things we deliberately do <em>not</em> send anywhere: our internal
+operational alerts identify you by the first characters of your account
+identifier, never by your email address or the title of your video; and the
+face detection that decides where to crop runs on our own servers and
+produces no biometric template.</p>
+<p>Where a provider processes data outside the European Economic Area, the
+transfer relies on the EU–US Data Privacy Framework where the provider is
+certified and, in any case, on the European Commission's Standard Contractual
+Clauses (Art. 46.2.c GDPR) as a fallback, together with the provider's
+technical safeguards. We prefer EU regions where the provider offers them.</p>
+
+<h2>5. How long we keep things</h2>
+<ul>
+<li>Free-plan clips: 7 days, then permanently deleted (we warn you by email
+first).</li>
+<li>Paid-plan projects and clips: while your subscription is active, plus 7
+days.</li>
+<li>Account data: while your account exists; after deletion, only what is
+needed to meet legal obligations or resolve disputes.</li>
+<li>Invoicing data: 6 years (Spanish commercial law).</li>
+<li>Rights declarations: up to 5 years with the project they belong to,
+matching the statute of limitations for civil claims, and deleted with your
+account if you delete it sooner.</li>
+<li>Working files on the processing server (the source download, the working
+copies): 1 hour after the job finishes. Uploads waiting for a job: 6 hours.</li>
+<li>Paid plans only: the source video of each job, in our storage provider, for
+30 days after the job finishes (then deleted in the next daily clean-up), so
+you can keep extending cuts and reframing clips; deleted sooner with your
+account, or with your library when your subscription ends.</li>
+<li>Generated thumbnails and the video frames sampled to make them: 24 hours
+after you last downloaded one.</li>
+<li>Photos you upload to drive an AI actor: deleted with the job that used
+them, within the hour.</li>
+<li>Application logs: 7 days in the container's rotating log.</li>
+<li>Encrypted database backups: 30 days, after which a deletion you made is
+also gone from every copy.</li>
+<li>Analytics identifiers: 13 months; raw analytics data: 25 months.</li>
+</ul>
+<p>The full, per-item version of this table, written against the actual code
+that enforces it, is in the public repository at
+<a href="https://github.com/mutonby/openshorts/blob/main/docs/compliance/retencion.md">docs/compliance/retencion.md</a>.</p>
+
+<h2>6. Your rights</h2>
+<p>You can ask us for access, rectification, erasure, restriction, portability
+of your data, and object to processing based on legitimate interest — email
+<a href="mailto:info@openshorts.app">info@openshorts.app</a> or <a href="mailto:info@openshorts.app">info@openshorts.app</a> from your account address; we answer
+within one month. Two of these you can exercise yourself, right now, without
+asking anyone: <strong>Account → Download my data</strong> gives you a JSON
+file with everything our database holds about you plus a download link for
+every clip in your library (Art. 20), and <strong>Account → Delete account</strong>
+erases it (Art. 17). You do not need to ask us to erase your account: <strong>Account →
+Delete account</strong> in the dashboard does it yourself, immediately and
+permanently, taking your projects, clips, transcripts, API keys and social
+connections with it and cancelling any active subscription. Two things survive
+it, both listed in section 5: your invoices, which tax law requires us to keep,
+and a record that the deletion happened, which identifies you by a one-way hash
+of your email address rather than by the address itself.
+If you believe we are mishandling your data, you can complain to the Spanish
+supervisory authority (AEPD, aepd.es) or to the authority of your own EU
+country.</p>
+
+<h2>7. California residents (CCPA/CPRA)</h2>
+<p>If you live in California, this section is your notice at collection. In the
+last twelve months we have collected these categories of personal information:
+identifiers (the email address you sign in with); commercial information (your
+plan, your minute balance and the Stripe reference for your payments, never
+your card number); internet activity (first-party, self-hosted analytics about
+how the app is used); and audio and visual information (the videos you upload
+or link, their audio, the clips we produce and their transcripts). We collect
+them to run the service you asked for, to bill it, to keep it secure and to
+meet our legal obligations, as detailed in section 2. The sources are you and,
+where you paste a link, the platform you took the video from.</p>
+<p><strong>We do not sell your personal information, and we do not share it for
+cross-context behavioural advertising.</strong> We have not done so in the
+preceding twelve months, and we do not do it with the data of anyone under 16.
+We disclose data to service providers only, for the purposes and to the
+recipients listed in section 4, under contracts that stop them using it for
+anything else.</p>
+<p>Our reframing detects faces and subjects inside the picture so it knows where
+to crop. That happens on our own servers, is never used to recognise or
+identify anyone, and produces no faceprint or other identifier that could match
+a person across videos. We do not use sensitive personal information to infer
+characteristics about you, so the right to limit its use does not arise.</p>
+<p>You have the right to know what we collect and to receive a copy of it, to
+have it corrected, to have it deleted, and not to be discriminated against for
+exercising any of these rights: we do not offer a worse service, a higher price
+or fewer features to anyone who does. Exercise them by emailing
+<a href="mailto:info@openshorts.app">info@openshorts.app</a> from your account address, or delete everything yourself
+with <strong>Account → Delete account</strong>. We verify a request by the
+control you have over the account email, which is the same credential you sign
+in with, and we answer within 45 days. An authorised agent may act for you if
+they provide your written permission.</p>
+
+<h2>8. Age</h2>
+<p>The service is not directed at children. You must be at least 16, or the
+age of digital consent in your country if higher, to create an account, and
+you are asked to confirm that when you sign up. If you believe a minor has
+created an account, write to <a href="mailto:info@openshorts.app">info@openshorts.app</a> and we will delete it.</p>
+
+<h2>8 bis. AI-generated content</h2>
+<p>Dubbing, AI Shorts and AI thumbnails produce synthetic content. We mark
+what we generate in a machine-readable way — a metadata tag on video files and
+an XMP <code>DigitalSourceType: trainedAlgorithmicMedia</code> marking on
+generated images — as required by Art. 50(2) of Regulation (EU) 2024/1689 (the
+AI Act). That marking does not always survive a platform re-encoding your
+upload, so when you publish synthetic content you are the one who must turn on
+the platform's own AI-content label (Art. 50(4)); the app reminds you at the
+moment you post. Cloning a voice or animating a photograph of a real person
+without their agreement is prohibited by the
+<a href="/terms">Terms of Service</a>, and both features ask you to confirm
+you have that agreement before they run.</p>
+
+<h2>9. Changes</h2>
+<p>If we change this policy in any meaningful way we will tell you by email or
+in-app before the change takes effect, and the date on this page always
+reflects the current version.</p>
+
+
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div>
+      <p class="col-title">Platforms</p>
+      <ul><li><a href="/platforms">All platforms</a></li><li><a href="/platforms/youtube">YouTube clip maker</a></li><li><a href="/platforms/youtube-shorts">YouTube Shorts maker</a></li><li><a href="/platforms/tiktok">TikTok clip maker</a></li><li><a href="/platforms/instagram-reels">AI reel generator</a></li><li><a href="/platforms/twitch">Twitch clip maker</a></li><li><a href="/platforms/kick">Kick clip maker</a></li><li><a href="/youtube-to-shorts-converter">YouTube to Shorts converter</a></li></ul>
+    </div>
+    <div>
+      <p class="col-title">Use cases</p>
+      <ul><li><a href="/use-cases">All use cases</a></li><li><a href="/podcast-to-shorts">Podcast to Shorts</a></li><li><a href="/use-cases/sermons">Sermon clip maker</a></li><li><a href="/gta-5-clips">GTA 5 clips</a></li><li><a href="/gta-6-clips">GTA 6 clips</a></li><li><a href="/wow-forever-clips">WoW Forever clips</a></li><li><a href="/auto-reframe">Auto reframe</a></li><li><a href="/youtube-automation">YouTube automation</a></li><li><a href="/ai-ugc-video-generator">AI UGC video generator</a></li></ul>
+    </div>
+    <div>
+      <p class="col-title">Compare</p>
+      <ul><li><a href="/alternatives">Alternatives compared</a></li><li><a href="/alternatives/opus-clip">Opus Clip alternative</a></li><li><a href="/alternatives/klap">Klap alternative</a></li><li><a href="/alternatives/vizard">Vizard alternative</a></li><li><a href="/alternatives/submagic">Submagic alternative</a></li><li><a href="/opus-clip-pricing">Opus Clip pricing</a></li><li><a href="/free-ai-clipping-tools-compared">Free AI clipping tools compared</a></li><li><a href="/free-ai-clip-generator">Free AI clip generator</a></li><li><a href="/alternativas">Alternativas (ES)</a></li></ul>
+    </div>
+    <div>
+      <p class="col-title">Free tools</p>
+      <ul><li><a href="/tools">All free tools</a></li><li><a href="/youtube-transcript-generator">YouTube transcript generator</a></li><li><a href="/tools/tiktok-transcript-generator">TikTok transcript generator</a></li><li><a href="/youtube-tag-generator">YouTube tag and title generator</a></li><li><a href="/video-aspect-ratio-converter">Video to 9:16 converter</a></li><li><a href="/tools/ai-thumbnail-maker">AI thumbnail maker</a></li></ul>
+    </div>
+    <div>
+      <p class="col-title">Guides</p>
+      <ul><li><a href="/how-to">All guides</a></li><li><a href="/how-to/clip-a-youtube-video">How to clip a YouTube video</a></li><li><a href="/how-to/make-youtube-shorts">How to make YouTube Shorts</a></li><li><a href="/how-to/youtube-shorts-aspect-ratio">YouTube Shorts aspect ratio</a></li><li><a href="/how-to/instagram-reel-dimensions">Instagram Reel dimensions</a></li><li><a href="/how-to/make-a-reel-on-facebook">How to make a Reel on Facebook</a></li><li><a href="/how-to/best-time-to-post-youtube-shorts">Best time to post YouTube Shorts</a></li><li><a href="/how-openshorts-works">How it works</a></li><li><a href="/self-hosted-ai-clip-maker">Self-hosted AI clip maker</a></li><li><a href="/mcp">MCP server and API</a></li><li><a href="/automate-shorts-api">Automate shorts with the API</a></li><li><a href="/n8n-youtube-shorts-automation">n8n YouTube Shorts automation</a></li></ul>
+    </div>
+  </div>
+  <p class="more"><span class="col-title">OpenShorts:</span> <a href="https://www.openshorts.app/">OpenShorts</a> <a href="/pricing">Pricing</a> <a href="/open-source-ai-video-generator">Open source AI video generator</a> <a href="/blog">Blog</a> <a href="https://github.com/mutonby/openshorts" rel="noopener">Source on GitHub</a></p>
+  <p class="more"><span class="col-title">More comparisons:</span> <a href="/opus-ai">Opus AI</a> <a href="/vizard-ai">Vizard AI</a> <a href="/alternatives/vidyo-ai">Vidyo.ai (Quso)</a> <a href="/alternatives/2short">2short AI</a> <a href="/alternatives/sendshort">SendShort</a> <a href="/alternatives/choppity">Choppity</a> <a href="/alternatives/getmunch">Munch</a> <a href="/opusclip-vs-vizard">OpusClip vs Vizard</a> <a href="/alternatives/arcads">Arcads alternative</a></p>
+  <p>OpenShorts self-hosted is free and open source under MIT. OpenShorts Cloud
+  is the hosted service: your first video free up to 30 minutes, then 20 free
+  minutes a month, paid plans from $12/month.
+  Last updated 2026-10-05.</p>
+</div></footer>
+
+</body>
+</html>

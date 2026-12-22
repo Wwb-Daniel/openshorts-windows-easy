@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YouTube Clipper: Clip a YouTube Video With AI | OpenShorts</title>
+<meta name="description" content="Clip a YouTube video from its link: AI picks the 15-60 s moments, reframes them to 9:16 and adds captions. First video free up to 30 min, watermarked.">
+<link rel="canonical" href="https://www.openshorts.app/platforms/youtube">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="icon" type="image/png" href="/logo-openshorts.png">
+<link rel="stylesheet" href="/fonts.css">
+
+<script>
+  window.op = window.op || function () { var n = []; return new Proxy(function () { arguments.length && n.push([].slice.call(arguments)); }, { get: function (t, r) { return "q" === r ? n : function () { n.push([r].concat([].slice.call(arguments))); }; }, has: function (t, r) { return "q" === r; } }); }();
+  window.__osAnalyticsInit = (function () {
+    var started = false;
+    return function () {
+      if (started) return false;
+      var apiUrl = "";
+      var clientId = "";
+      var unset = function (v) { return !v || v.charAt(0) === "%"; };
+      if (unset(apiUrl) || unset(clientId)) return false;
+      var ANALYTICS_HOSTS = /^(www\.)?openshorts\.app$/;
+      if (!ANALYTICS_HOSTS.test(location.hostname)) return false;
+      started = true;
+      window.op("init", {
+        apiUrl: apiUrl,
+        clientId: clientId,
+        trackScreenViews: true,
+        trackOutgoingLinks: true,
+        trackAttributes: true,
+      });
+      var s = document.createElement("script");
+      s.src = "/op1.js";
+      s.defer = true;
+      s.async = true;
+      document.head.appendChild(s);
+      return true;
+    };
+  })();
+  window.__osAnalyticsInit();
+</script>
+
+<script>
+  (function () {
+    try {
+      var K = "os_attrib";
+      if (localStorage.getItem(K)) return;
+      var q = new URLSearchParams(location.search);
+      var r = document.referrer || "";
+      if (r.indexOf(location.origin) === 0) r = "";
+      localStorage.setItem(K, JSON.stringify({
+        referrer: r,
+        landing_path: location.pathname + location.search,
+        utm_source: q.get("utm_source") || "",
+        utm_medium: q.get("utm_medium") || "",
+        utm_campaign: q.get("utm_campaign") || ""
+      }));
+    } catch (e) { /* private mode */ }
+  })();
+</script>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.openshorts.app/platforms/youtube">
+<meta property="og:title" content="YouTube Clipper: Clip a YouTube Video With AI | OpenShorts">
+<meta property="og:description" content="Clip a YouTube video from its link: AI picks the 15-60 s moments, reframes them to 9:16 and adds captions. First video free up to 30 min, watermarked.">
+<meta property="og:image" content="https://www.openshorts.app/og-image.png">
+<meta property="og:site_name" content="OpenShorts">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="YouTube Clipper: Clip a YouTube Video With AI | OpenShorts">
+<meta name="twitter:description" content="Clip a YouTube video from its link: AI picks the 15-60 s moments, reframes them to 9:16 and adds captions. First video free up to 30 min, watermarked.">
+<meta name="twitter:image" content="https://www.openshorts.app/og-image.png">
+<style>
+:root{
+  --paper:oklch(13% 0.014 265);--paper2:oklch(16.5% 0.015 265);--paper3:oklch(20% 0.016 265);
+  --ink:oklch(96% 0.006 262);--ink2:oklch(86% 0.01 262);--muted:oklch(64% 0.012 262);
+  --rule:oklch(96% 0.006 262 / .08);--rule2:oklch(96% 0.006 262 / .14);
+  --brass:oklch(76% 0.17 50);--ok:oklch(75% 0.11 150);
+  --display:"Instrument Serif",ui-serif,Georgia,serif;
+  --body:"Geist",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink2);font-family:var(--body);
+  font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--ink2);text-decoration:underline;text-underline-offset:3px;
+  text-decoration-color:var(--rule2)}
+a:hover{color:var(--ink);text-decoration-color:var(--brass)}
+.wrap{max-width:56rem;margin:0 auto;padding:0 1.5rem}
+main{padding:3rem 0 4rem}
+.crumbs{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem}
+.crumbs a{text-decoration:none;color:var(--muted)}
+.crumbs a:hover{color:var(--brass)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2.1rem,4.5vw,3.2rem);
+  line-height:1.08;letter-spacing:-.03em;color:var(--ink);margin:0 0 1rem}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,2.6vw,2rem);
+  line-height:1.15;letter-spacing:-.02em;color:var(--ink);margin:3rem 0 .85rem}
+h3{font-size:1.05rem;font-weight:600;color:var(--ink);margin:2rem 0 .5rem}
+p{margin:0 0 1.1rem}
+.byline{font-size:.8rem;color:var(--muted);border-bottom:1px solid var(--rule);
+  padding-bottom:1.5rem;margin-bottom:2rem}
+.byline .sep{opacity:.4;margin:0 .5rem}
+.shot{margin:1.6rem 0}
+.shot img{width:100%;height:auto;display:block;border:1px solid var(--rule2);border-radius:8px}
+.shot figcaption{font-size:.85rem;color:var(--muted);margin-top:.5rem}
+.video,.diagram{margin:1.6rem 0}
+.video iframe{width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px;display:block;background:var(--paper2)}
+.diagram svg{width:100%;max-width:460px;height:auto;display:block;margin:0 auto}
+.video figcaption,.diagram figcaption{font-size:.85rem;color:var(--muted);margin-top:.5rem}
+.tldr{background:var(--paper2);border:1px solid var(--rule2);border-left:3px solid var(--brass);
+  border-radius:10px;padding:1.4rem 1.5rem;margin:0 0 2.5rem}
+.tldr .label{font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--brass);display:block;margin-bottom:.6rem}
+.tldr p{margin:0 0 .7rem;color:var(--ink2)}
+.tldr p:last-child{margin-bottom:0}
+ul,ol{margin:0 0 1.1rem;padding-left:1.25rem}
+li{margin-bottom:.45rem}
+table{width:100%;border-collapse:collapse;margin:1.25rem 0 1.5rem;font-size:.9rem;
+  display:block;overflow-x:auto;white-space:nowrap}
+@media(min-width:52rem){table{display:table;white-space:normal}}
+.glance table{display:table;white-space:normal;table-layout:fixed;overflow-wrap:break-word}
+.glance th:first-child{width:26%}
+@media(max-width:40rem){.glance table{font-size:.8rem}.glance th,.glance td{padding:.55rem .45rem}}
+th,td{text-align:left;padding:.7rem .9rem;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:.7rem;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);font-weight:500}
+td.os{color:var(--ink)}
+.yes{color:var(--ok)}
+.note{border:1px solid var(--rule2);border-radius:10px;padding:1.1rem 1.25rem;
+  margin:1.5rem 0;background:var(--paper2)}
+.note .label{font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);display:block;margin-bottom:.5rem}
+.note p:last-child{margin-bottom:0}
+.checked{font-family:var(--mono);font-size:.7rem;color:var(--muted);
+  letter-spacing:.05em;margin-bottom:1.5rem}
+.faq dt{font-weight:600;color:var(--ink);margin-top:1.75rem}
+.faq dd{margin:.5rem 0 0}
+.sources{font-size:.85rem;color:var(--muted)}
+.sources li{margin-bottom:.35rem}
+.tm-note{font-size:.8rem;color:var(--muted);margin-top:1.2rem}
+.cluster{display:grid;gap:.75rem;grid-template-columns:1fr;margin:1.25rem 0}
+@media(min-width:40rem){.cluster{grid-template-columns:1fr 1fr}}
+.cluster a{display:block;border:1px solid var(--rule);border-radius:10px;padding:.9rem 1.1rem;
+  text-decoration:none;background:var(--paper2)}
+.cluster a:hover{border-color:var(--rule2)}
+.cluster strong{display:block;color:var(--ink);font-weight:500;margin-bottom:.15rem}
+.cluster span{font-size:.85rem;color:var(--muted)}
+.cta-box{border:1px solid var(--rule2);border-left:3px solid var(--brass);border-radius:10px;
+  background:var(--paper2);padding:1.25rem 1.4rem;margin:2rem 0;
+  display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center;justify-content:space-between}
+.cta-box .copy{flex:1 1 18rem}
+.cta-box .label{font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--brass);display:block;margin-bottom:.4rem}
+.cta-box strong{display:block;font-family:var(--display);font-weight:400;font-size:1.2rem;
+  line-height:1.25;color:var(--ink);margin-bottom:.35rem}
+.cta-box p{margin:0;font-size:.9rem;color:var(--muted)}
+.cta-box .btn{background:var(--brass);color:oklch(17% 0.03 50);padding:.65rem 1.2rem;
+  border-radius:8px;font-size:.9rem;font-weight:500;text-decoration:none;white-space:nowrap}
+.cta-act{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem}
+.cta-micro{font-size:.72rem;color:var(--muted);max-width:18rem;line-height:1.4}
+.best-alts ol{margin:0 0 .4rem}
+.plans .btn-primary{display:inline-block;text-decoration:none;white-space:nowrap}
+.cta-box .btn:hover{color:oklch(17% 0.03 50);filter:brightness(1.06)}
+.lede{font-size:1.05rem;color:var(--ink2);max-width:44rem;margin:0 0 1.5rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tool{background:var(--paper2);border:1px solid var(--rule2);border-radius:14px;padding:1.25rem;margin:0 0 2.5rem}
+.tool-row{display:flex;flex-wrap:wrap;gap:.6rem}
+.tool input[type=url],.tool input[type=text],.tool textarea,.tool select{background:var(--paper);color:var(--ink);
+  border:1px solid var(--rule2);border-radius:9px;padding:.75rem .9rem;font:inherit;font-size:1rem;min-width:0}
+.tool input[type=url]{flex:1 1 20rem}
+.tool textarea{width:100%;resize:vertical;line-height:1.5}
+.tool input:focus-visible,.tool textarea:focus-visible,.tool select:focus-visible,.tool button:focus-visible{
+  outline:2px solid var(--brass);outline-offset:2px}
+.btn-primary{background:var(--brass);color:oklch(17% 0.03 50);border:0;border-radius:9px;padding:.75rem 1.2rem;
+  font:inherit;font-weight:600;font-size:.95rem;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block}
+.btn-primary:disabled{opacity:.55;cursor:wait}
+.btn-ghost,.tool-actions button{background:transparent;color:var(--ink2);border:1px solid var(--rule2);border-radius:8px;
+  padding:.45rem .8rem;font:inherit;font-size:.85rem;cursor:pointer}
+.btn-ghost:hover,.tool-actions button:hover{border-color:var(--brass);color:var(--ink)}
+.tool-hint{font-size:.85rem;color:var(--muted);margin:.7rem 0 0}
+.tool-status{margin-top:1rem;font-size:.95rem}
+.tool-status[data-kind=error]{color:oklch(75% 0.15 25)}
+.tool-status[data-kind=busy]{color:var(--muted)}
+.tool-status[data-kind=warn]{border:1px solid var(--rule2);border-left:3px solid var(--brass);border-radius:10px;padding:1rem 1.1rem;background:var(--paper)}
+.tool-status[data-kind=warn] p{margin:0 0 .7rem}
+.tool-meta{margin:1.2rem 0 .6rem}
+.tool-meta strong{display:block;color:var(--ink);font-weight:500}
+.tool-meta span{font-size:.82rem;color:var(--muted)}
+.tool-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.8rem}
+.tool-actions label{font-size:.85rem;color:var(--muted);display:flex;gap:.35rem;align-items:center}
+.tool-actions select{padding:.45rem .6rem;font-size:.85rem;max-width:14rem}
+.transcript{max-height:26rem;overflow:auto;background:var(--paper);border:1px solid var(--rule);border-radius:10px;
+  padding:.9rem 1rem;font-size:.92rem;line-height:1.55}
+.transcript p{margin:0 0 .35rem}
+.transcript .ts{font-family:var(--mono);font-size:.75rem;color:var(--brass);text-decoration:none;margin-right:.35rem}
+.cta-inline{display:flex;flex-wrap:wrap;gap:.75rem 1rem;align-items:center;justify-content:space-between;
+  margin-top:1rem;padding-top:1rem;border-top:1px solid var(--rule)}
+.cta-inline p{margin:0;font-size:.9rem;color:var(--muted);flex:1 1 18rem}
+.modes{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .9rem;border:0;padding:0}
+.modes label{border:1px solid var(--rule2);border-radius:999px;padding:.4rem .95rem;font-size:.9rem;cursor:pointer;color:var(--ink2)}
+.modes input{position:absolute;opacity:0}
+.modes label:has(input:checked){background:var(--brass);color:oklch(17% 0.03 50);border-color:var(--brass)}
+.modes label:has(input:focus-visible){outline:2px solid var(--brass);outline-offset:2px}
+.field{display:block;margin:0 0 .8rem}
+.field span{display:block;font-size:.8rem;color:var(--muted);margin-bottom:.3rem}
+.field input{width:100%}
+.out{margin-top:1.2rem}
+.out-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:.85rem;color:var(--muted);margin-bottom:.6rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{background:var(--paper);border:1px solid var(--rule2);color:var(--ink2);border-radius:999px;padding:.3rem .75rem;font:inherit;font-size:.85rem;cursor:pointer}
+.chip:hover{border-color:var(--brass)}
+.title-list{padding:0;list-style:none;margin:0}
+.title-opt{width:100%;display:grid;grid-template-columns:1fr auto;gap:.1rem 1rem;text-align:left;background:var(--paper);
+  border:1px solid var(--rule);border-radius:9px;padding:.65rem .85rem;margin-bottom:.4rem;font:inherit;color:var(--ink);cursor:pointer}
+.title-opt:hover{border-color:var(--brass)}
+.title-opt .meta{grid-column:1;font-size:.75rem;color:var(--muted)}
+.title-opt .cp{grid-row:1/3;grid-column:2;align-self:center;font-size:.8rem;color:var(--muted)}
+.desc-out{min-height:16rem}
+.drop{display:block;border:1.5px dashed var(--rule2);border-radius:12px;padding:1.6rem 1rem;text-align:center;cursor:pointer;background:var(--paper)}
+.drop[data-over]{border-color:var(--brass)}
+.drop strong{display:block;color:var(--ink);font-weight:500}
+.drop small{color:var(--muted)}
+.opts{display:grid;gap:.9rem;grid-template-columns:1fr;margin:1rem 0}
+@media(min-width:40rem){.opts{grid-template-columns:1fr 1fr}}
+.opts fieldset{border:0;padding:0;margin:0}
+.opts legend{font-size:.8rem;color:var(--muted);margin-bottom:.35rem}
+.progress{height:6px;background:var(--paper);border-radius:99px;overflow:hidden;margin-top:1rem}
+.progress span{display:block;height:100%;width:0;background:var(--brass);transition:width .2s}
+.vc-result{display:grid;gap:1rem;grid-template-columns:1fr;align-items:start;margin-top:1.2rem}
+@media(min-width:40rem){.vc-result{grid-template-columns:14rem 1fr}}
+.vc-result video{width:100%;max-height:26rem;background:#000;border-radius:10px}
+.tools-grid{display:grid;gap:.9rem;grid-template-columns:1fr;margin:1.5rem 0 2.5rem}
+@media(min-width:44rem){.tools-grid{grid-template-columns:1fr 1fr 1fr}}
+.tools-grid a{display:block;border:1px solid var(--rule2);border-radius:12px;padding:1.1rem 1.2rem;text-decoration:none;background:var(--paper2)}
+.tools-grid a:hover{border-color:var(--brass)}
+.tools-grid strong{display:block;color:var(--ink);font-weight:500;margin-bottom:.3rem}
+.tools-grid span{font-size:.88rem;color:var(--muted)}
+[hidden]{display:none!important}
+footer.site{border-top:1px solid var(--rule);padding:2.5rem 0;font-size:.85rem;color:var(--muted)}
+footer.site a{color:var(--muted)}
+footer.site .cols{display:grid;gap:1.5rem 2rem;grid-template-columns:repeat(auto-fill,minmax(11.5rem,1fr));margin-bottom:1.75rem}
+footer.site .col-title{font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin:0 0 .6rem}
+footer.site ul{list-style:none;padding:0;margin:0}
+footer.site li{margin:0 0 .4rem}
+footer.site .more{margin:0 0 1rem;line-height:1.9}
+footer.site .more a{margin-right:.9rem;white-space:nowrap}
+
+.osn{position:sticky;top:0;z-index:50;background:oklch(13% 0.014 265);border-bottom:1px solid oklch(96% 0.006 262 / .08);
+  font-family:"Geist",ui-sans-serif,system-ui,-apple-system,sans-serif;font-size:.875rem;line-height:1.4}
+.osn *{box-sizing:border-box}
+.osn a{text-decoration:none}
+.osn-bar{max-width:72rem;margin:0 auto;padding:0 1.5rem;height:4rem;display:flex;align-items:center;gap:1.5rem;position:relative}
+.osn-brand{display:flex;align-items:center;gap:.6rem;font-family:"Instrument Serif",ui-serif,Georgia,serif;font-size:1.25rem;
+  letter-spacing:-.01em;color:oklch(96% 0.006 262);text-transform:lowercase;white-space:nowrap;flex-shrink:0}
+.osn-brand img{width:28px;height:28px;display:block}
+.osn-menu{flex:1;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;min-width:0}
+.osn-list{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:1.4rem}
+.osn-item{margin:0;position:relative}
+.osn-top,.osn-dd>summary,.osn-login{color:oklch(64% 0.012 262);text-transform:lowercase;white-space:nowrap;cursor:pointer;transition:color .15s}
+.osn-top:hover,.osn-dd>summary:hover,.osn-dd[open]>summary,.osn-login:hover{color:oklch(96% 0.006 262)}
+.osn-top:focus-visible,.osn-dd>summary:focus-visible,.osn-login:focus-visible,.osn-cta:focus-visible,.osn-brand:focus-visible,
+.osn-panel a:focus-visible{outline:2px solid oklch(76% 0.17 50);outline-offset:3px;border-radius:4px}
+.osn-dd>summary{list-style:none;display:flex;align-items:center;gap:.3rem;user-select:none}
+.osn-dd>summary::-webkit-details-marker{display:none}
+.osn-chev{transition:transform .15s;opacity:.8}
+.osn-dd[open] .osn-chev{transform:rotate(180deg)}
+.osn-gh{display:flex;align-items:center}
+.osn-gh-label{display:none}
+.osn-panel{list-style:none;margin:0;padding:.4rem;position:absolute;top:calc(100% + 1.1rem);left:-.9rem;min-width:16rem;
+  background:oklch(16.5% 0.015 265);border:1px solid oklch(96% 0.006 262 / .14);border-radius:10px;
+  box-shadow:0 18px 40px -12px rgb(0 0 0 / .6)}
+.osn-panel li{margin:0}
+.osn-panel a{display:block;padding:.5rem .7rem;border-radius:7px;color:oklch(86% 0.01 262);text-transform:lowercase;white-space:nowrap}
+.osn-panel a:hover{background:oklch(20% 0.016 265);color:oklch(96% 0.006 262)}
+.osn-panel small{display:block;font-size:.75rem;color:oklch(64% 0.012 262)}
+.osn-cta{background:oklch(76% 0.17 50);color:oklch(17% 0.03 50);padding:.5rem 1.1rem;border-radius:8px;font-weight:500;
+  white-space:nowrap;text-transform:lowercase;flex-shrink:0;transition:filter .15s}
+.osn-cta:hover{filter:brightness(1.08);color:oklch(17% 0.03 50)}
+.osn-toggle{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;margin:0}
+.osn-burger{display:none;color:oklch(86% 0.01 262);cursor:pointer;padding:.4rem;margin-right:-.4rem;border-radius:6px}
+.osn-toggle:focus-visible+.osn-burger{outline:2px solid oklch(76% 0.17 50);outline-offset:2px}
+@media (min-width:64rem) and (max-width:74.99rem){.osn-bar{gap:1rem}.osn-menu{gap:1rem}.osn-list{gap:1rem}}
+@media (max-width:63.99rem){
+  .osn-bar{padding:0 1rem;gap:.75rem}
+  .osn-brand{margin-right:auto;font-size:1.1rem}
+  .osn-cta{order:2;padding:.45rem .85rem}
+  .osn-burger{display:flex;order:3}
+  .osn-menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;
+    background:oklch(13% 0.014 265);border-bottom:1px solid oklch(96% 0.006 262 / .14);padding:.5rem 1rem 1rem;
+    max-height:calc(100dvh - 4rem);overflow-y:auto}
+  .osn-toggle:checked~.osn-menu{display:flex}
+  .osn-list{flex-direction:column;align-items:stretch;gap:0}
+  .osn-item{border-bottom:1px solid oklch(96% 0.006 262 / .08)}
+  .osn-top,.osn-dd>summary{display:flex;justify-content:space-between;padding:.85rem .25rem;font-size:1rem;color:oklch(86% 0.01 262)}
+  .osn-gh{justify-content:flex-start;gap:.5rem}
+  .osn-gh-label{display:inline}
+  .osn-panel{position:static;min-width:0;border:0;box-shadow:none;background:transparent;padding:0 0 .6rem}
+  .osn-panel a{white-space:normal;padding:.55rem .5rem}
+  .osn-login{display:block;text-align:center;margin-top:1rem;padding:.7rem;border:1px solid oklch(96% 0.006 262 / .14);border-radius:8px;
+    color:oklch(86% 0.01 262);font-size:1rem}
+}
+@media (prefers-reduced-motion:reduce){.osn-chev,.osn-cta,.osn-top{transition:none}}
+
+
+.facts{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));margin:0 0 2.25rem}
+.fact{background:var(--paper2);border:1px solid var(--rule2);border-radius:12px;padding:1rem 1.1rem}
+.fact .k{font-family:var(--mono);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block}
+.fact .v{font-family:var(--display);font-size:1.7rem;line-height:1.15;color:var(--ink);display:block;margin:.35rem 0 .2rem}
+.fact .s{font-size:.82rem;color:var(--muted);line-height:1.45;display:block}
+.summary{font-size:1.08rem;line-height:1.7;color:var(--ink2);margin:0 0 2rem;max-width:46rem}
+.summary p{margin:0 0 .8rem}
+.summary p:first-child{font-size:1.18rem;color:var(--ink)}
+.demo{margin:1.5rem 0 .6rem;border:1px solid var(--rule2);border-radius:14px;overflow:hidden;background:#0b0b0f}
+.demo video{width:100%;height:auto;display:block;aspect-ratio:16/9}
+.demo + .calc-note{margin-bottom:1.75rem}
+.calc{background:var(--paper2);border:1px solid var(--rule2);border-radius:14px;padding:1.25rem 1.25rem 1rem;margin:1.5rem 0 1rem}
+.calc-head{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.calc-head label{font-size:.9rem;color:var(--ink2);display:flex;flex-direction:column;gap:.4rem;flex:1 1 16rem}
+.calc-head output{font-family:var(--display);font-size:1.6rem;color:var(--ink)}
+.calc input[type=range]{width:100%;accent-color:var(--brass)}
+.calc .billing{display:flex;gap:.35rem}
+.calc .billing button{background:transparent;border:1px solid var(--rule2);color:var(--ink2);border-radius:999px;padding:.35rem .85rem;font:inherit;font-size:.85rem;cursor:pointer}
+.calc .billing button[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:oklch(17% 0.03 50)}
+.bars{list-style:none;padding:0;margin:0}
+.bars li{display:grid;grid-template-columns:8.5rem 1fr;gap:.25rem 1rem;align-items:center;padding:.6rem 0;border-top:1px solid var(--rule);margin:0}
+.bars .bt{font-weight:500;color:var(--ink);line-height:1.3}
+.bars .bt small{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
+@media(max-width:36rem){.bars li{grid-template-columns:1fr}.bars .bt small{display:inline;margin-left:.4rem}}
+.bars .track{position:relative;height:1.9rem;background:var(--paper);border-radius:6px;overflow:hidden}
+.bars .fill{position:absolute;inset:0 auto 0 0;background:oklch(64% 0.012 262 / .35);border-radius:6px;min-width:2px;transition:width .25s}
+.bars li.us .fill{background:var(--brass)}
+.bars .val{position:absolute;left:.6rem;top:50%;transform:translateY(-50%);font-size:.85rem;color:var(--ink);white-space:nowrap}
+.bars li.us .val{color:oklch(17% 0.03 50);font-weight:600}
+.bars li.us .val.ext{color:var(--brass)}
+.bars .val.ext{color:var(--ink)}
+.calc-note{font-size:.8rem;color:var(--muted);margin:.75rem 0 0}
+.flow{display:grid;gap:1rem;grid-template-columns:1fr;margin:1.5rem 0}
+@media(min-width:44rem){.flow{grid-template-columns:1fr 1fr}}
+.lane{background:var(--paper2);border:1px solid var(--rule2);border-radius:14px;padding:1.1rem 1.2rem}
+.lane.us{border-color:oklch(76% 0.17 50 / .55)}
+.lane h3{margin:0 0 .8rem;font-family:var(--display);font-weight:400;font-size:1.3rem}
+.lane ol{list-style:none;padding:0;margin:0;counter-reset:s}
+.lane li{position:relative;padding:.55rem 0 .55rem 2.3rem;margin:0;border-top:1px dashed var(--rule2);font-size:.92rem}
+.lane li:first-child{border-top:0}
+.lane li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:.5rem;width:1.6rem;height:1.6rem;border-radius:50%;
+  display:grid;place-items:center;font-family:var(--mono);font-size:.72rem;background:var(--paper3);color:var(--ink2)}
+.lane li.you::after{content:"you";font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;
+  margin-left:.5rem;padding:.1rem .45rem;border-radius:999px;background:oklch(76% 0.17 50 / .18);color:var(--brass)}
+.lane.us li::before{background:oklch(76% 0.17 50 / .2);color:var(--brass)}
+.verdict{display:grid;gap:1rem;grid-template-columns:1fr;margin:1.5rem 0}
+@media(min-width:44rem){.verdict{grid-template-columns:1fr 1fr}}
+.verdict div{border:1px solid var(--rule2);border-radius:14px;padding:1.1rem 1.2rem;background:var(--paper2)}
+.verdict .us{border-color:oklch(76% 0.17 50 / .55)}
+.verdict strong{display:block;font-family:var(--display);font-weight:400;font-size:1.3rem;color:var(--ink);margin-bottom:.6rem}
+.verdict ul{margin:0;padding-left:1.1rem}
+.verdict li{font-size:.92rem}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.openshorts.app/#organization","name":"OpenShorts","url":"https://www.openshorts.app","logo":{"@type":"ImageObject","url":"https://www.openshorts.app/logo-openshorts.png"},"sameAs":["https://github.com/mutonby/openshorts","https://pypi.org/project/openshorts/","https://glama.ai/mcp/servers/@mutonby/openshorts","https://creatorstoolbox.com/tools/openshorts"]},{"@type":"BreadcrumbList","@id":"https://www.openshorts.app/platforms/youtube#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.openshorts.app"},{"@type":"ListItem","position":2,"name":"Platforms","item":"https://www.openshorts.app/platforms"},{"@type":"ListItem","position":3,"name":"YouTube clip maker"}]},{"@type":"WebPage","@id":"https://www.openshorts.app/platforms/youtube#webpage","name":"YouTube clip maker: clip a YouTube video from its link","description":"Clip a YouTube video from its link: AI picks the 15-60 s moments, reframes them to 9:16 and adds captions. First video free up to 30 min, watermarked.","url":"https://www.openshorts.app/platforms/youtube","inLanguage":"en-US","publisher":{"@id":"https://www.openshorts.app/#organization"},"dateModified":"2026-12-01"},{"@type":"FAQPage","@id":"https://www.openshorts.app/platforms/youtube#faq","mainEntity":[{"@type":"Question","name":"Is this YouTube clip maker free?","acceptedAnswer":{"@type":"Answer","text":"On OpenShorts Cloud the free plan clips your first video whole up to 30 minutes, then 20 minutes of source video a month, with a watermark and no credit card. Paid plans start at $12/month and remove the watermark. The self-hosted edition is free and open source under MIT, with no watermark and no cap, on your own hardware and API keys."}},{"@type":"Question","name":"Do free clips have a watermark?","acceptedAnswer":{"@type":"Answer","text":"Yes, on the hosted free plan. Upgrading to a paid plan removes it, including from the clips you already made: the clean file is kept alongside the marked copy, so nothing is rendered again. The self-hosted edition never adds one."}},{"@type":"Question","name":"Do I need a credit card to start?","acceptedAnswer":{"@type":"Answer","text":"No. You sign in with Google or an email link and the free minutes are there. A card is only asked for when you choose a paid plan."}},{"@type":"Question","name":"How many clips does one YouTube video give?","acceptedAnswer":{"@type":"Answer","text":"It depends on the length and on how much of it stands alone. A video between about 12 minutes and half an hour is asked for 6 to 12 clips. A longer one is asked for more, at least one for every five minutes and up to 60 per video (an hour gives 12 to 24), and it returns fewer rather than padding when the material does not hold them. You can pin an exact number from 1 to 15 in the advanced options. On the free Cloud plan a video gives its 2 to 4 best clips."}},{"@type":"Question","name":"How long can the YouTube video be?","acceptedAnswer":{"@type":"Answer","text":"There is no fixed maximum on the link itself; the limit that matters is your minute balance on Cloud. On the free plan a source longer than your balance is clipped from the start up to what you have left (your first video is clipped whole up to 30 minutes). The minimum is 45 seconds of material. You can also pick just a stretch of a long video and pay only for that stretch."}},{"@type":"Question","name":"How long is each clip?","acceptedAnswer":{"@type":"Answer","text":"Between 15 and 60 seconds by default. In the advanced options you can set the minimum anywhere from 5 to 175 seconds and the maximum from 10 to 180 seconds, which covers the 3-minute ceiling of a YouTube Short."}},{"@type":"Question","name":"What format are the clips?","acceptedAnswer":{"@type":"Answer","text":"MP4 files in 9:16, at least 1080 pixels wide (1080x1920 from a 1080p source), with captions and the hook burned in. Each clip also comes with an AI-written title and description."}},{"@type":"Question","name":"Which YouTube links work?","acceptedAnswer":{"@type":"Answer","text":"Any link to one public video: watch pages, youtu.be links, Shorts, embeds and the replays of finished livestreams. Playlists, channels and search pages are refused because they are not one video; open the video and paste its own link. Private and members-only videos cannot be fetched."}},{"@type":"Question","name":"Can I clip someone else's YouTube video?","acceptedAnswer":{"@type":"Answer","text":"Only with the rights to it: your own channel, a client's channel you manage, a guest's episode with their permission, or licensed and public-domain footage. Every job asks you to confirm that. Reposting other people's videos without permission is copyright infringement and the platforms remove it."}},{"@type":"Question","name":"Can I use it as a YouTube trimmer to cut one part of a video?","acceptedAnswer":{"@type":"Answer","text":"Partly. After you paste the link, \"clip only part of it\" sets a start and an end on two sliders in 5-second steps (the stretch has to be at least a minute long), and only that stretch is analysed and counted against your minutes. The AI then cuts its clips from inside it, and the clip editor lets you trim or extend each clip on word boundaries. What it does not do is export one exact, hand-picked segment as it is; for that, the guide on how to clip a YouTube video covers YouTube Studio and ffmpeg."}},{"@type":"Question","name":"Do I need to download the YouTube video first?","acceptedAnswer":{"@type":"Answer","text":"No. Paste the link and OpenShorts fetches the video itself, so there is no downloader or converter step. Only for private or members-only videos do you download the file from YouTube Studio and upload it instead."}},{"@type":"Question","name":"Can it auto clip every new video on my channel?","acceptedAnswer":{"@type":"Answer","text":"Yes, with Autopilot on a paid plan (from $12/month). It checks your connected channel about once an hour and clips each new video on its own: only videos published after you switch it on, at most one a day, up to the minute cap you set. With autopublish on, it schedules the best clips one a day."}},{"@type":"Question","name":"How is it different from Opus Clip or Vizard?","acceptedAnswer":{"@type":"Answer","text":"All three take a YouTube link and return vertical clips. Opus Clip and Vizard are closed cloud products with free plans of 60 credits a month (checked 5 October 2026); OpenShorts is open source and can be self-hosted, and its hosted plans are billed monthly from $12. Vizard has the more complete hand-editing timeline, and Opus Clip the larger caption-style library."}}]},{"@type":"HowTo","@id":"https://www.openshorts.app/platforms/youtube#howto","name":"How to clip a YouTube video into vertical clips with AI","description":"Turn a YouTube video into 9:16 clips with captions by pasting its link into OpenShorts.","tool":[{"@type":"HowToTool","name":"OpenShorts (OpenShorts Cloud in the browser, or self-hosted with Docker)"}],"step":[{"@type":"HowToStep","position":1,"name":"Paste the YouTube link","text":"Copy the address of the video (a watch link, a youtu.be share link, a Shorts link or the replay of a finished livestream) and paste it in the box. OpenShorts fetches the video itself, so there is nothing to download first."},{"@type":"HowToStep","position":2,"name":"The AI finds the moments","text":"The audio is transcribed word by word and the video is scanned for cuts. Google Gemini then scores the whole transcript in windows of about 90 seconds, shortlists the strongest and cuts each moment so it opens on a complete thought, 15 to 60 seconds long unless you set other limits."},{"@type":"HowToStep","position":3,"name":"Reframe, caption, export or post","text":"Each clip is reframed to 9:16 so the speaker stays in the frame, captions are burned in from the word-level transcript and a hook line is drawn over the opening seconds. Download the MP4s, or post them to YouTube Shorts, TikTok and Instagram from the dashboard."}]},{"@type":"SoftwareApplication","@id":"https://www.openshorts.app/platforms/youtube#app","name":"OpenShorts YouTube clip maker","description":"Paste a YouTube link and get vertical 9:16 clips with captions and hooks, picked by AI from the whole video.","url":"https://www.openshorts.app/platforms/youtube","applicationCategory":"MultimediaApplication","operatingSystem":"Web browser (OpenShorts Cloud); Docker (self-hosted)","isAccessibleForFree":true,"publisher":{"@id":"https://www.openshorts.app/#organization"},"offers":[{"@type":"Offer","name":"OpenShorts Cloud free plan","price":"0","priceCurrency":"USD","description":"First video clipped whole up to 30 minutes, then 20 minutes a month, with a watermark. No credit card."},{"@type":"Offer","name":"OpenShorts Cloud Starter","price":"12","priceCurrency":"USD","description":"150 minutes a month, no watermark.","priceSpecification":{"@type":"UnitPriceSpecification","price":"12","priceCurrency":"USD","unitText":"MONTH"}}]}]}</script>
+</head>
+<body>
+<header class="osn" data-osn>
+<div class="osn-bar">
+  <a class="osn-brand" href="/"><img src="/logo-openshorts.png" alt="OpenShorts logo" width="28" height="28"><span>openshorts</span></a>
+  <input type="checkbox" id="osn-toggle" class="osn-toggle" aria-label="Menu">
+  <label for="osn-toggle" class="osn-burger" title="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></label>
+  <nav class="osn-menu" aria-label="Main">
+    <ul class="osn-list"><li class="osn-item"><details class="osn-dd" data-osn-dd><summary>Platforms<svg class="osn-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="osn-panel"><li><a href="/platforms">All platforms</a></li><li><a href="/platforms/youtube">YouTube clip maker</a></li><li><a href="/platforms/youtube-shorts">YouTube Shorts maker</a></li><li><a href="/platforms/tiktok">TikTok clip maker</a></li><li><a href="/platforms/instagram-reels">AI reels maker<small>Instagram &amp; Facebook</small></a></li><li><a href="/platforms/twitch">Twitch clip maker</a></li><li><a href="/platforms/kick">Kick clip maker</a></li></ul></details></li><li class="osn-item"><details class="osn-dd" data-osn-dd><summary>Use cases<svg class="osn-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="osn-panel"><li><a href="/use-cases">All use cases</a></li><li><a href="/podcast-to-shorts">Podcast clip maker</a></li><li><a href="/use-cases/sermons">Sermon clip maker</a></li><li><a href="/gta-5-clips">GTA 5 clips<small>Gaming</small></a></li><li><a href="/gta-6-clips">GTA 6 clips<small>Console captures</small></a></li><li><a href="/wow-forever-clips">WoW Forever clips<small>Raids and streams</small></a></li><li><a href="/auto-reframe">Auto reframe 9:16</a></li><li><a href="/youtube-automation">YouTube automation<small>Autopilot</small></a></li><li><a href="/ai-ugc-video-generator">AI UGC video ads<small>AI actors</small></a></li><li><a href="/how-to">How-to guides<small>Clip, self-host, automate</small></a></li></ul></details></li><li class="osn-item"><details class="osn-dd" data-osn-dd><summary>Compare<svg class="osn-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="osn-panel"><li><a href="/alternatives">All alternatives</a></li><li><a href="/alternatives/opus-clip">Opus Clip alternative</a></li><li><a href="/alternatives/klap">Klap alternative</a></li><li><a href="/alternatives/vizard">Vizard alternative</a></li><li><a href="/alternatives/submagic">Submagic alternative</a></li><li><a href="/opus-clip-pricing">Opus Clip pricing</a></li><li><a href="/free-ai-clipping-tools-compared">Free AI clipping tools compared</a></li><li><a href="/free-ai-clip-generator">Free AI clip generator</a></li></ul></details></li><li class="osn-item"><details class="osn-dd" data-osn-dd><summary>Free tools<svg class="osn-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="osn-panel"><li><a href="/tools">All free tools</a></li><li><a href="/youtube-transcript-generator">YouTube transcript generator</a></li><li><a href="/tools/tiktok-transcript-generator">TikTok transcript generator</a></li><li><a href="/tools/ai-thumbnail-maker">AI thumbnail maker</a></li><li><a href="/youtube-tag-generator">Tag &amp; title generator</a></li><li><a href="/video-aspect-ratio-converter">Video to 9:16 converter</a></li><li><a href="/mcp">MCP &amp; API</a></li><li><a href="/automate-shorts-api">Automate Shorts API</a></li></ul></details></li><li class="osn-item"><a class="osn-top" href="/#pricing">Pricing</a></li><li class="osn-item"><a class="osn-top" href="/self-hosted-ai-clip-maker">Open source</a></li><li class="osn-item"><a class="osn-top osn-gh" href="https://github.com/mutonby/openshorts" rel="noopener" aria-label="OpenShorts on GitHub" title="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg><span class="osn-gh-label">GitHub</span></a></li></ul>
+    <a class="osn-login" href="/#app?login=1">Log in</a>
+  </nav>
+  <a class="osn-cta" href="/#app" title="First video free up to 30 min, no card. No watermark from $12/month, or self-host free (MIT).">Get free clips</a>
+</div>
+</header>
+<script>(function(){var h=document.querySelector('[data-osn]');if(!h)return;
+function dds(){return Array.prototype.slice.call(h.querySelectorAll('[data-osn-dd]'))}
+h.addEventListener('toggle',function(e){if(!e.target.open)return;dds().forEach(function(d){if(d!==e.target)d.open=false})},true);
+document.addEventListener('click',function(e){dds().forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false})});
+document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;dds().forEach(function(d){if(!d.open)return;d.open=false;var s=d.querySelector('summary');if(s&&d.contains(document.activeElement))s.focus()});var t=h.querySelector('.osn-toggle');if(t&&t.checked)t.checked=false});
+})()</script>
+<main><div class="wrap">
+<div class="crumbs"><a href="https://www.openshorts.app/">Home</a> <span aria-hidden="true">/</span> <a href="/platforms">Platforms</a> <span aria-hidden="true">/</span> YouTube clip maker</div>
+<h1>YouTube clip maker: clip a YouTube video from its link</h1>
+<p class="lede">OpenShorts is an AI YouTube clip maker: paste a YouTube link and it picks the 3 to 15 strongest moments of 15 to 60 seconds, reframes each one to 9:16 around the person speaking and burns in captions, ready for Shorts, TikTok and Reels. Your first video is free up to 30 minutes (watermarked, no card); no watermark from $12/month, or self-host it free under MIT.</p>
+
+<section class="tool" id="tool" aria-label="YouTube video link">
+  <form id="pl-form" class="tool-row" autocomplete="off" novalidate>
+    <label for="pl-url" class="sr">YouTube video link</label>
+    <input id="pl-url" name="url" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=...">
+    <button type="submit" class="btn-primary">Get clips</button>
+  </form>
+  <p class="tool-hint">First video free up to 30 min, then 20 min a month, watermarked, no card. No watermark from $12/month, or self-host free under MIT.</p>
+  <p class="tool-hint">No link? <a id="pl-upload" href="/#app">Upload the file in the app</a> instead. Sources need at least 45 seconds of material.</p>
+  <div id="pl-status" class="tool-status" role="status" aria-live="polite" hidden></div>
+</section>
+<div class="byline">
+  By the OpenShorts team<span class="sep">·</span>
+  Published <time datetime="2026-10-28">2026-10-28</time><span class="sep">·</span>
+  Updated <time datetime="2026-12-01">2026-12-01</time>
+</div>
+<div class="summary"><p>Paste the link of a 40-minute interview and OpenShorts reads all of it: a transcript with a timestamp on every word, a map of the camera cuts, and a score for each 90-second stretch. The ten best stretches go to a second pass that cuts the clips, and for a source that long it is asked for 6 to 12 of them, each 15 to 60 seconds, each opening on a sentence rather than halfway through one.</p><p>Every clip comes back vertical, captioned and with a hook line over the first seconds, ready to post as a Short, a TikTok or a Reel. You never download the YouTube video or upload it again.</p></div>
+
+
+
+<div class="cta-box">
+  <div class="copy">
+    <span class="label">Clip a video</span>
+    <strong>One link in, a set of vertical clips out</strong>
+    <p>Free plan: your first video clipped whole up to 30 minutes, then 20 minutes a month, with a watermark and no credit card. Paid plans start at $12/month with no watermark, and the self-hosted edition is free under MIT.</p>
+  </div>
+  <div class="cta-act">
+    <a class="btn" href="https://www.openshorts.app/#app" onclick="window.op&amp;&amp;window.op('track','SeoCtaClick',{page:'/platforms/youtube'})">Get free clips</a>
+    <small class="cta-micro">First video free up to 30 min · no card · no watermark from $12/month, or self-host free (MIT)</small>
+  </div>
+</div>
+
+
+<h2>How the YouTube clip maker works</h2>
+<h3>1. Paste the YouTube link</h3>
+<p>Copy the address of the video (a watch link, a youtu.be share link, a Shorts link or the replay of a finished livestream) and paste it in the box. OpenShorts fetches the video itself, so there is nothing to download first.</p>
+<h3>2. The AI finds the moments</h3>
+<p>The audio is transcribed word by word and the video is scanned for cuts. Google Gemini then scores the whole transcript in windows of about 90 seconds, shortlists the strongest and cuts each moment so it opens on a complete thought, 15 to 60 seconds long unless you set other limits.</p>
+<h3>3. Reframe, caption, export or post</h3>
+<p>Each clip is reframed to 9:16 so the speaker stays in the frame, captions are burned in from the word-level transcript and a hook line is drawn over the opening seconds. Download the MP4s, or post them to YouTube Shorts, TikTok and Instagram from the dashboard.</p>
+
+<h2>What one real job looks like</h2>
+<p>The clip below came out of a 39-minute interview pasted as a YouTube link,
+untouched. Nobody chose the moment, set a crop or typed a caption: Gemini
+picked the passage from the transcript, the face tracker kept the speaker in a
+frame a third the width of the original, and the words on screen are the
+transcript's own, timed word by word.</p>
+
+<figure class="demo">
+  <video src="/demo/case-talk.mp4" poster="/screens/case-talk.webp" autoplay muted loop playsinline preload="none" width="960" height="540"
+    aria-label="Original video next to the vertical clip OpenShorts made from it"></video>
+</figure>
+<p class="calc-note">Real OpenShorts output, not a mock-up. A 39-minute interview: Gemini picked the moment, the crop follows the speaker, and the captions come from the word-level transcript. Source: <a href="https://www.youtube.com/watch?v=aqFhllJJzoQ" rel="noopener">Startup Founder &amp; CEO Mark Bush on How to Overcome Adversity</a>, Foundation for Economic Education, CC BY.</p>
+<p>That is the default path. Everything in it can be overridden afterwards: the
+clip editor shows which stretches of the source a clip was cut from and lets
+you trim, extend, split or reorder them, snapped to word boundaries; the
+reframe editor lets you move the crop scene by scene where the tracker chose
+wrong; captions can be restyled and the hook rewritten.</p>
+
+<h2>YouTube clips versus clips made from a YouTube video</h2>
+<p>YouTube has its own <strong>Clip</strong> button, and it is worth knowing
+what YouTube clips are before choosing a tool. A YouTube clip is a 5 to 60 second
+selection that stays on YouTube: it plays from the original video, it can only
+be watched by people who can watch that video, and you share it as a link. It
+is a bookmark with a start and an end, not a file. It stays horizontal, has no
+burned-in captions and cannot be posted to TikTok or Instagram.</p>
+<p>A video clip maker for YouTube produces new videos. What comes out of OpenShorts is a set of
+separate MP4 files in 9:16, each one reframed, captioned and titled, that you
+keep like any other export and can upload anywhere. When people search for a
+"YouTube video clip converter" this is usually what they mean: turn the long
+horizontal upload into short vertical pieces, not save a timestamp.</p>
+<p>If you only need one moment and would rather cut it by hand, <a
+href="/how-to/clip-a-youtube-video">how to clip a YouTube video</a> walks
+through the four free ways: the Clip button, YouTube Studio, ffmpeg, and an AI
+clipper for Shorts.</p>
+
+<h2>Cutting one part of a YouTube video: trimmer, cutter or clipper</h2>
+<p>People who search for a YouTube trimmer or a YouTube video cutter usually
+want one thing: a specific stretch out of a long video, as a file. A YouTube
+clipper like this one starts from the other end, finding the moments for you,
+but you can point it at the stretch you mean. On OpenShorts Cloud, once you
+paste the link the app shows how long the video is and how many minutes it will
+use, and <strong>clip only part of it</strong> opens two sliders, from and to,
+in 5-second steps. The stretch must run at least a minute, and only that stretch
+is downloaded, analysed and counted against your minutes.</p>
+<p>The AI then cuts its clips from inside that stretch, and the advanced
+options set how many (an exact number from 1 to 15) and how long. Each clip can
+be trimmed, extended or split afterwards in the clip editor, on word boundaries,
+so it starts and ends on a whole sentence. What OpenShorts does not do is export
+a frame-exact segment you marked by hand, untouched and horizontal: YouTube
+Studio's trim tool or a one-line ffmpeg command does that, and the <a
+href="/how-to/clip-a-youtube-video">guide to clipping a YouTube video</a> covers
+both.</p>
+
+<h2>Which links it takes</h2>
+<p>Anything that points at <strong>one</strong> public video works: a
+<code>watch?v=</code> page, a <code>youtu.be</code> share link (with or
+without a timestamp), a Shorts link, an embed link, or the replay of a
+livestream once it has ended. The box above checks the shape before sending you
+on, because the server refuses the rest anyway: a playlist, a channel, an
+<code>@handle</code> page or a search results page is not one video, and
+walking through every video behind it is never what you meant.</p>
+<p>What cannot be fetched: private videos, members-only videos and anything
+YouTube puts behind a sign-in, such as age-restricted uploads. For those,
+download the file from YouTube Studio if it is yours and upload it in the app
+instead. Uploads work on every plan, the free one included.</p>
+
+<h2>Works with links from other sites too</h2>
+<p>The same box takes public video links from YouTube, Vimeo, TikTok, X (Twitter), Twitch, Kick, Facebook, Instagram, Dailymotion, Reddit and Streamable. Some of those have
+their own page here because they behave differently
+(<a href="/platforms/twitch">Twitch</a> and <a href="/platforms/kick">Kick</a>
+VODs run for hours, <a href="/platforms/tiktok">TikTok</a> and
+<a href="/platforms/instagram-reels">Instagram</a> are usually destinations rather than
+sources). The rest work exactly like a YouTube link:</p>
+<ul>
+<li><strong>Vimeo:</strong> public videos and links to a single video in a showcase. Password-protected Vimeo links cannot be fetched; download the file and upload it.</li>
+<li><strong>X (Twitter):</strong> the link of a post that carries a video. Long uploads are where clipping pays off.</li>
+<li><strong>Facebook:</strong> public videos and the replays of public Facebook Lives, which is where many churches, local newsrooms and webinar hosts stream.</li>
+<li><strong>Reddit:</strong> the link of a video post, including <code>v.redd.it</code> links.</li>
+<li><strong>Dailymotion</strong> and <strong>Streamable:</strong> any public video link.</li>
+</ul>
+<p>If a site is not on that list the box tells you so and still lets you try,
+because the downloader behind it understands far more sites than the ones we
+test. When a link fails, uploading the file is the fallback that always works.</p>
+
+<h2>Choosing how many clips, and how long</h2>
+<p>By default the length of the video decides. The scoring pass shortlists
+roughly one window per 90 seconds of source, capped at ten, and the cutting
+pass is asked for a number of clips that grows with that shortlist: three to
+six for a two-minute video, four to ten for five minutes, six to twelve for
+anything past about twelve minutes. Those are targets for the model, and an
+empty answer is accepted where a padded one would not be. The floor is
+enforced in code rather than left to the prompt, so a long video does not
+collapse to a single clip.</p>
+<p>Open <strong>advanced options</strong> to override any of it: an exact
+number of clips from 1 to 15, a minimum length from 5 to 175 seconds and a
+maximum from 10 to 180. And for a long video where you only care about one
+part, <strong>clip only part of it</strong> lets you pick the start and the end,
+so only that stretch is analysed and only that stretch counts against your
+minutes.</p>
+
+
+<h2>Free tier compared</h2>
+<p class="checked">Competitor plans checked 5 October 2026, 9 December 2026 on their public pricing pages.</p>
+<table>
+<thead><tr><th>Tool</th><th>Free plan</th><th>Paid from</th></tr></thead>
+<tbody>
+<tr><td class="os">OpenShorts Cloud</td><td class="os">First video up to 30 min, then 20 min/month. Watermark, no credit card</td><td class="os">$12/month, 150 min, no watermark</td></tr>
+<tr><td class="os">OpenShorts self-hosted</td><td class="os">Free under MIT. No watermark, no cap; your hardware and API keys</td><td class="os">$0</td></tr>
+<tr><td>Opus Clip</td><td>60 min/mo. Watermarked, export within 3 days</td><td>$15/month</td></tr>
+<tr><td>Vizard</td><td>60 min/mo. 720p, watermark, exports up to 10 min</td><td>$14.50/month billed yearly ($29 monthly)</td></tr>
+<tr><td>Klap</td><td>1 video. To try it, no ongoing free tier</td><td>$14.50/month billed yearly</td></tr>
+<tr><td>2short.ai</td><td>30 min/mo. No watermark, YouTube links only</td><td>$9.90/month</td></tr>
+</tbody>
+</table>
+<p>The meter is what to compare, more than the free allowance. Opus Clip and
+Vizard count every minute of the video you import, whatever number of clips
+you keep; Klap counts clips; 2short.ai counts hours analysed and takes YouTube
+links only on its free plan. OpenShorts Cloud also counts source minutes, which
+is why picking a stretch of a long video matters there, and the self-hosted
+edition counts nothing.</p>
+
+<h2 id="autopilot">Auto clip: every new upload clipped on its own</h2>
+<p>Auto clipping means software watches a long video, picks the moments that
+stand on their own and cuts them into short vertical clips, which is what this
+page does for any link you paste. <strong>Autopilot</strong> does it for every
+new upload on your YouTube channel without you opening anything: connect the
+channel once and it checks about once an hour, clips each new video through the
+same pipeline, emails you when the clips are ready and, if you turn on
+autopublish, schedules the best 1 to 5 of them one a day, at your hour and in
+your time zone, on the accounts you pick.</p>
+<p>The rules are conservative, because it spends your plan's minutes while you
+are not looking:</p>
+<ul>
+<li><strong>Only new videos.</strong> Switching it on never clips your back catalogue: only videos published after that moment, and only while they are at most 3 days old.</li>
+<li><strong>One automatic video a day.</strong> Publish three in a day and the others wait for you; you can still clip up to 5 more a day by hand from the same tab.</li>
+<li><strong>A cap per video.</strong> It clips the first 10, 20, 30, 45, 60 or 90 minutes of each video (30 by default), so a three-hour stream cannot empty your plan.</li>
+<li><strong>Shorts are skipped.</strong> A video that is already a Short is not clipped again.</li>
+<li><strong>Twitch too, read-only.</strong> Connect Twitch and each new past broadcast is clipped once the stream has ended, from the stretch your viewers clipped most rather than the first minutes; nothing is ever posted to Twitch.</li>
+</ul>
+<p>Autopilot runs on your plan's minutes, so it is in every paid plan from
+$12/month and not in the free one, where you clip by hand.
+Autopublish is off until you turn it on, and TikTok clips arrive as drafts you
+post from the app. The other ways to automate a channel (the n8n template, with a
+person approving each clip, or the API and MCP server for your own scripts) are
+on <a href="/youtube-automation">YouTube automation</a>.</p>
+
+<h2>What it does not do</h2>
+<ul>
+<li><strong>It does not clip a stream while it is live.</strong> Paste the replay once the broadcast has ended.</li>
+<li><strong>It does not fetch private, members-only or sign-in-only videos.</strong> Upload the file instead.</li>
+<li><strong>It does not take sources under 45 seconds.</strong> There has to be enough material to cut from; a video that is already a Short is better posted as it is.</li>
+<li><strong>It does not add stock B-roll or music.</strong> The clip is your footage, reframed and captioned.</li>
+<li><strong>It does not guarantee a clip count.</strong> A video with three good minutes gives fewer clips than one with thirty; the AI returns what stands alone.</li>
+<li><strong>The free plan is watermarked.</strong> The mark goes when you upgrade, from new and existing clips alike.</li>
+</ul>
+
+<h2>Whose videos you can clip</h2>
+<p>Your own, and those you have the rights to: your channel, the channels of
+clients you manage, a guest's episode with their blessing, licensed or
+public-domain footage. Each job asks you to confirm that before it starts.
+OpenShorts fetches what you point it at; it does not decide whether you are
+allowed to repost it, and YouTube, TikTok and Instagram all remove reuploads
+of other people's work when the owner complains. Channels that post famous
+creators' moments do it with the creator's permission, often through a
+clipping programme the creator runs, or at the risk of strikes.</p>
+
+<h2>Common questions</h2><dl class="faq"><dt>Is this YouTube clip maker free?</dt><dd>On OpenShorts Cloud the free plan clips your first video whole up to 30 minutes, then 20 minutes of source video a month, with a watermark and no credit card. Paid plans start at $12/month and remove the watermark. The self-hosted edition is free and open source under MIT, with no watermark and no cap, on your own hardware and API keys.</dd><dt>Do free clips have a watermark?</dt><dd>Yes, on the hosted free plan. Upgrading to a paid plan removes it, including from the clips you already made: the clean file is kept alongside the marked copy, so nothing is rendered again. The self-hosted edition never adds one.</dd><dt>Do I need a credit card to start?</dt><dd>No. You sign in with Google or an email link and the free minutes are there. A card is only asked for when you choose a paid plan.</dd><dt>How many clips does one YouTube video give?</dt><dd>It depends on the length and on how much of it stands alone. A video between about 12 minutes and half an hour is asked for 6 to 12 clips. A longer one is asked for more, at least one for every five minutes and up to 60 per video (an hour gives 12 to 24), and it returns fewer rather than padding when the material does not hold them. You can pin an exact number from 1 to 15 in the advanced options. On the free Cloud plan a video gives its 2 to 4 best clips.</dd><dt>How long can the YouTube video be?</dt><dd>There is no fixed maximum on the link itself; the limit that matters is your minute balance on Cloud. On the free plan a source longer than your balance is clipped from the start up to what you have left (your first video is clipped whole up to 30 minutes). The minimum is 45 seconds of material. You can also pick just a stretch of a long video and pay only for that stretch.</dd><dt>How long is each clip?</dt><dd>Between 15 and 60 seconds by default. In the advanced options you can set the minimum anywhere from 5 to 175 seconds and the maximum from 10 to 180 seconds, which covers the 3-minute ceiling of a YouTube Short.</dd><dt>What format are the clips?</dt><dd>MP4 files in 9:16, at least 1080 pixels wide (1080x1920 from a 1080p source), with captions and the hook burned in. Each clip also comes with an AI-written title and description.</dd><dt>Which YouTube links work?</dt><dd>Any link to one public video: watch pages, youtu.be links, Shorts, embeds and the replays of finished livestreams. Playlists, channels and search pages are refused because they are not one video; open the video and paste its own link. Private and members-only videos cannot be fetched.</dd><dt>Can I clip someone else's YouTube video?</dt><dd>Only with the rights to it: your own channel, a client's channel you manage, a guest's episode with their permission, or licensed and public-domain footage. Every job asks you to confirm that. Reposting other people's videos without permission is copyright infringement and the platforms remove it.</dd><dt>Can I use it as a YouTube trimmer to cut one part of a video?</dt><dd>Partly. After you paste the link, &quot;clip only part of it&quot; sets a start and an end on two sliders in 5-second steps (the stretch has to be at least a minute long), and only that stretch is analysed and counted against your minutes. The AI then cuts its clips from inside it, and the clip editor lets you trim or extend each clip on word boundaries. What it does not do is export one exact, hand-picked segment as it is; for that, the guide on how to clip a YouTube video covers YouTube Studio and ffmpeg.</dd><dt>Do I need to download the YouTube video first?</dt><dd>No. Paste the link and OpenShorts fetches the video itself, so there is no downloader or converter step. Only for private or members-only videos do you download the file from YouTube Studio and upload it instead.</dd><dt>Can it auto clip every new video on my channel?</dt><dd>Yes, with Autopilot on a paid plan (from $12/month). It checks your connected channel about once an hour and clips each new video on its own: only videos published after you switch it on, at most one a day, up to the minute cap you set. With autopublish on, it schedules the best clips one a day.</dd><dt>How is it different from Opus Clip or Vizard?</dt><dd>All three take a YouTube link and return vertical clips. Opus Clip and Vizard are closed cloud products with free plans of 60 credits a month (checked 5 October 2026); OpenShorts is open source and can be self-hosted, and its hosted plans are billed monthly from $12. Vizard has the more complete hand-editing timeline, and Opus Clip the larger caption-style library.</dd></dl>
+
+<h2>Sources</h2><ul class="sources"><li><a href="https://support.google.com/youtube/answer/10332730" rel="noopener">YouTube Help: Create and share clips</a> (clips are 5 to 60 seconds and play from the original video), checked 28 October 2026.</li><li>Competitor free plans and entry prices: our comparison data, checked 5 October 2026. See <a href="/alternatives">the full comparison</a>.</li><li>Clip counts, window size and the clip-count floor are in <code>clip_selection.py</code>; the length and count limits are the ones the API enforces. Source: <a href="https://github.com/mutonby/openshorts" rel="noopener">github.com/mutonby/openshorts</a>.</li></ul>
+
+<h2>More clip tools</h2><div class="cluster"><a href="/how-to/clip-a-youtube-video"><strong>How to clip a YouTube video: 4 free ways, from a link to a vertical Short</strong><span>Share a moment, Studio, ffmpeg, or AI-cut Shorts: four free ways.</span></a><a href="/platforms/youtube-shorts"><strong>YouTube Shorts maker: AI Shorts from your long videos</strong><span>Shorts from long videos: length, hooks, captions, posting, Autopilot.</span></a><a href="/auto-reframe"><strong>Auto reframe: horizontal to vertical video with AI speaker tracking</strong><span>AI tracking, stacked speakers and screens, versus a static crop.</span></a></div>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div>
+      <p class="col-title">Platforms</p>
+      <ul><li><a href="/platforms">All platforms</a></li><li><a href="/platforms/youtube">YouTube clip maker</a></li><li><a href="/platforms/youtube-shorts">YouTube Shorts maker</a></li><li><a href="/platforms/tiktok">TikTok clip maker</a></li><li><a href="/platforms/instagram-reels">AI reel generator</a></li><li><a href="/platforms/twitch">Twitch clip maker</a></li><li><a href="/platforms/kick">Kick clip maker</a></li><li><a href="/youtube-to-shorts-converter">YouTube to Shorts converter</a></li></ul>
+    </div>
+    <div>
+      <p class="col-title">Use cases</p>
+      <ul><li><a href="/use-cases">All use cases</a></li><li><a href="/podcast-to-shorts">Podcast to Shorts</a></li><li><a href="/use-cases/sermons">Sermon clip maker</a></li><li><a href="/gta-5-clips">GTA 5 clips</a></li><li><a href="/gta-6-clips">GTA 6 clips</a></li><li><a href="/wow-forever-clips">WoW Forever clips</a></li><li><a href="/auto-reframe">Auto reframe</a></li><li><a href="/youtube-automation">YouTube automation</a></li><li><a href="/ai-ugc-video-generator">AI UGC video generator</a></li></ul>
+    </div>
+    <div>
+      <p class="col-title">Compare</p>
+      <ul><li><a href="/alternatives">Alternatives compared</a></li><li><a href="/alternatives/opus-clip">Opus Clip alternative</a></li><li><a href="/alternatives/klap">Klap alternative</a></li><li><a href="/alternatives/vizard">Vizard alternative</a></li><li><a href="/alternatives/submagic">Submagic alternative</a></li><li><a href="/opus-clip-pricing">Opus Clip pricing</a></li><li><a href="/free-ai-clipping-tools-compared">Free AI clipping tools compared</a></li><li><a href="/free-ai-clip-generator">Free AI clip generator</a></li><li><a href="/alternativas">Alternativas (ES)</a></li></ul>
+    </div>
+    <div>
+      <p class="col-title">Free tools</p>
+      <ul><li><a href="/tools">All free tools</a></li><li><a href="/youtube-transcript-generator">YouTube transcript generator</a></li><li><a href="/tools/tiktok-transcript-generator">TikTok transcript generator</a></li><li><a href="/youtube-tag-generator">YouTube tag and title generator</a></li><li><a href="/video-aspect-ratio-converter">Video to 9:16 converter</a></li><li><a href="/tools/ai-thumbnail-maker">AI thumbnail maker</a></li></ul>
+    </div>
+    <div>
+      <p class="col-title">Guides</p>
+      <ul><li><a href="/how-to">All guides</a></li><li><a href="/how-to/clip-a-youtube-video">How to clip a YouTube video</a></li><li><a href="/how-to/make-youtube-shorts">How to make YouTube Shorts</a></li><li><a href="/how-to/youtube-shorts-aspect-ratio">YouTube Shorts aspect ratio</a></li><li><a href="/how-to/instagram-reel-dimensions">Instagram Reel dimensions</a></li><li><a href="/how-to/make-a-reel-on-facebook">How to make a Reel on Facebook</a></li><li><a href="/how-to/best-time-to-post-youtube-shorts">Best time to post YouTube Shorts</a></li><li><a href="/how-openshorts-works">How it works</a></li><li><a href="/self-hosted-ai-clip-maker">Self-hosted AI clip maker</a></li><li><a href="/mcp">MCP server and API</a></li><li><a href="/automate-shorts-api">Automate shorts with the API</a></li><li><a href="/n8n-youtube-shorts-automation">n8n YouTube Shorts automation</a></li></ul>
+    </div>
+  </div>
+  <p class="more"><span class="col-title">OpenShorts:</span> <a href="https://www.openshorts.app/">OpenShorts</a> <a href="/pricing">Pricing</a> <a href="/open-source-ai-video-generator">Open source AI video generator</a> <a href="/blog">Blog</a> <a href="https://github.com/mutonby/openshorts" rel="noopener">Source on GitHub</a></p>
+  <p class="more"><span class="col-title">More comparisons:</span> <a href="/opus-ai">Opus AI</a> <a href="/vizard-ai">Vizard AI</a> <a href="/alternatives/vidyo-ai">Vidyo.ai (Quso)</a> <a href="/alternatives/2short">2short AI</a> <a href="/alternatives/sendshort">SendShort</a> <a href="/alternatives/choppity">Choppity</a> <a href="/alternatives/getmunch">Munch</a> <a href="/opusclip-vs-vizard">OpusClip vs Vizard</a> <a href="/alternatives/arcads">Arcads alternative</a></p>
+  <p>OpenShorts self-hosted is free and open source under MIT. OpenShorts Cloud
+  is the hosted service: your first video free up to 30 minutes, then 20 free
+  minutes a month, paid plans from $12/month.
+  Last updated 2026-10-05.</p>
+</div></footer>
+<script type="module" src="/assets/tool-paste-link-4b9a9137.js"></script>
+</body>
+</html>

@@ -1,14 +1,27 @@
-# 🎬 OpenShorts Easy (Edición Windows Sin Docker)
+# 🎬 OpenShorts Windows (Edición `.exe` — Sin Docker ni Node.js)
 
 Convierte cualquier enlace de **YouTube** (podcasts, entrevistas, streams o videos largos) en **clips verticales 9:16 listos para TikTok, Instagram Reels y YouTube Shorts**, con seguimiento facial automático, subtítulos sincronizados palabra por palabra y editor integrado.
 
-> **Sin Docker, sin suscripciones y sin marcas de agua.** Solo descargas, haces doble clic para instalar y pegas tu clave gratuita de Gemini.
+> **Sin Docker, sin Node.js, sin suscripciones y sin marcas de agua.** Descargas un solo `.exe`, haces clic en **Instalar e Iniciar**, pegas tu clave gratuita de Gemini y listo.
+
+---
+
+## ⬇️ Descarga directa (Recomendado — 1 solo archivo)
+
+👉 **[Descargar `OpenShorts.exe` desde Releases (v1.0.0)](https://github.com/Wwb-Daniel/openshorts-windows-easy/releases/latest)**
+
+### Cómo usarlo en 3 pasos:
+1. Descarga **`OpenShorts.exe`** desde el enlace de arriba y haz doble clic. *(Si Windows SmartScreen pregunta, pulsa "Más información" → "Ejecutar de todas formas", es un ejecutable open source compilado desde [`launcher/OpenShortsLauncher.cs`](./launcher/OpenShortsLauncher.cs)).*
+2. Pulsa **`Instalar e Iniciar OpenShorts`**. La primera vez instala todo automáticamente en `%LOCALAPPDATA%\OpenShorts` (`uv`, `FFmpeg`, Python 3.11, PyTorch CPU, Whisper y MediaPipe) y abre tu navegador en `http://127.0.0.1:8000/#app`.
+3. Entra en **`Settings`** (menú izquierdo), pega tu **Google Gemini API Key gratuita** ([créala aquí en Google AI Studio](https://aistudio.google.com/app/apikey)), vuelve a **`Clip Generator` → `Video URL`**, pega cualquier enlace de YouTube y pulsa **`Generate Clips`**.
+
+> La primera vez que proceses un video descargará automáticamente el modelo `faster-whisper` (~145 MB). En CPU un video de 7 minutos tarda unos 5–8 minutos en renderizar todos sus clips.
 
 ---
 
 ## 📹 Ejemplos reales generados con esta herramienta
 
-En la carpeta [`demo-clips/`](./demo-clips) tienes **4 clips reales** generados automáticamente a partir de una entrevista de *Luisito Comunica en The Wild Project* (`1080×1920`, subtítulos quemados y seguimiento facial):
+En la carpeta [`demo-clips/`](./demo-clips) (y también adjuntos en el [Release v1.0.0](https://github.com/Wwb-Daniel/openshorts-windows-easy/releases/latest)) tienes **4 clips reales** generados automáticamente a partir de una entrevista de *Luisito Comunica en The Wild Project* (`1080×1920`, subtítulos quemados y seguimiento facial):
 
 | # | Clip | Duración | Score Viral | Archivo |
 | :-: | :--- | :-: | :-: | :--- |
@@ -19,34 +32,19 @@ En la carpeta [`demo-clips/`](./demo-clips) tienes **4 clips reales** generados 
 
 ---
 
-## 🚀 Instalación en 3 pasos (Windows 10 / 11 — Sin Docker)
+## 🛠️ Opción alternativa (sin `.exe`, con scripts `.bat`)
 
-### Paso 1: Descargar este proyecto
-Haz clic en el botón verde **`Code` → `Download ZIP`**, descomprímelo en una carpeta (por ejemplo `C:\openshorts`), o clónalo con Git.
-
-### Paso 2: Instalar con doble clic
-Haz doble clic en **`INSTALAR.bat`**.  
-El instalador se encarga de todo automáticamente:
-- Instala `uv`, `FFmpeg` y `Node.js` (si no los tienes).
-- Crea el entorno de Python 3.11 e instala PyTorch CPU, Whisper, MediaPipe y YOLOv8 con versiones 100% compatibles con Windows.
-- Instala el panel web de React/Vite y crea tu archivo `.env`.
-
-> *Nota: si es la primera vez que instalas Node.js o FFmpeg en tu PC, puede pedirte cerrar y volver a abrir `INSTALAR.bat` una sola vez para recargar el PATH.*
-
-### Paso 3: Iniciar y pegar tu API Key gratuita
-1. Haz doble clic en **`INICIAR.bat`**. Se abrirá automáticamente tu navegador en `http://127.0.0.1:5175/#app`.
-2. Entra en **`Settings`** (menú izquierdo) y pega tu **Google Gemini API Key** (puedes crear una gratis en [Google AI Studio](https://aistudio.google.com/app/apikey)).
-3. Entra en **`Clip Generator` → `Video URL`**, pega cualquier enlace de YouTube, elige formato **`9:16`** y pulsa **`Generate Clips`**.
-
-> La primera vez que proceses un video descargará automáticamente el modelo `faster-whisper` (~145 MB). En CPU un video de 7 minutos tarda unos 5–8 minutos en renderizar todos sus clips.
+Si prefieres descargar el código en ZIP (`Code` → `Download ZIP`):
+1. Haz doble clic en **`INSTALAR.bat`**.
+2. Haz doble clic en **`INICIAR.bat`**.
 
 ---
 
 ## ✨ Qué mejoras incluye esta edición para Windows
 
-- **Instalación nativa sin Docker** (`INSTALAR.bat` + `INICIAR.bat` + `requirements-windows.txt`).
-- **Compatibilidad nativa con Windows:** shim de bloqueo de archivos (`fcntl.py`), corrección del bug offline de HuggingFace en `transcribe_backends.py`, guarda de `resource` en `main.py`, y soporte `mediapipe==0.10.21` + `numpy<2`.
-- **Enlace directo a proyectos:** soporta `#app?job=<id>` para abrir resultados guardados al instante.
+- **Ejecutable nativo `OpenShorts.exe`** (`.NET Framework 4.8` incluido en Windows 10/11, cero runtimes adicionales) con instalador visual, progreso en tiempo real y cierre limpio del servidor.
+- **Un solo puerto (`:8000`) sin Node.js:** el dashboard de React viene precompilado (`dashboard/dist/`) y servido directo por FastAPI.
+- **Compatibilidad nativa con Windows:** shim `fcntl.py`, corrección del bug offline de HuggingFace en `transcribe_backends.py`, guarda de `resource` en `main.py`, y dependencias validadas (`mediapipe==0.10.21` + `numpy<2`).
 - **Modo 100% local opcional:** compatible con **Ollama** o **LM Studio** (solo edita `LLM_BASE_URL` en `.env`).
 
 ---

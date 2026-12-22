@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI UGC Video Generator: AI Actors for Ads | OpenShorts</title>
+<meta name="description" content="Turn a product URL or description into a 20-25 s vertical UGC ad with a lip-synced AI actor, b-roll and captions. About $0.65 a video on your own keys.">
+<link rel="canonical" href="https://www.openshorts.app/ai-ugc-video-generator">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="icon" type="image/png" href="/logo-openshorts.png">
+<link rel="stylesheet" href="/fonts.css">
+
+<script>
+  window.op = window.op || function () { var n = []; return new Proxy(function () { arguments.length && n.push([].slice.call(arguments)); }, { get: function (t, r) { return "q" === r ? n : function () { n.push([r].concat([].slice.call(arguments))); }; }, has: function (t, r) { return "q" === r; } }); }();
+  window.__osAnalyticsInit = (function () {
+    var started = false;
+    return function () {
+      if (started) return false;
+      var apiUrl = "";
+      var clientId = "";
+      var unset = function (v) { return !v || v.charAt(0) === "%"; };
+      if (unset(apiUrl) || unset(clientId)) return false;
+      var ANALYTICS_HOSTS = /^(www\.)?openshorts\.app$/;
+      if (!ANALYTICS_HOSTS.test(location.hostname)) return false;
+      started = true;
+      window.op("init", {
+        apiUrl: apiUrl,
+        clientId: clientId,
+        trackScreenViews: true,
+        trackOutgoingLinks: true,
+        trackAttributes: true,
+      });
+      var s = document.createElement("script");
+      s.src = "/op1.js";
+      s.defer = true;
+      s.async = true;
+      document.head.appendChild(s);
+      return true;
+    };
+  })();
+  window.__osAnalyticsInit();
+</script>
+
+<script>
+  (function () {
+    try {
+      var K = "os_attrib";
+      if (localStorage.getItem(K)) return;
+      var q = new URLSearchParams(location.search);
+      var r = document.referrer || "";
+      if (r.indexOf(location.origin) === 0) r = "";
+      localStorage.setItem(K, JSON.stringify({
+        referrer: r,
+        landing_path: location.pathname + location.search,
+        utm_source: q.get("utm_source") || "",
+        utm_medium: q.get("utm_medium") || "",
+        utm_campaign: q.get("utm_campaign") || ""
+      }));
+    } catch (e) { /* private mode */ }
+  })();
+</script>
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.openshorts.app/ai-ugc-video-generator">
+<meta property="og:title" content="AI UGC Video Generator: AI Actors for Ads | OpenShorts">
+<meta property="og:description" content="Turn a product URL or description into a 20-25 s vertical UGC ad with a lip-synced AI actor, b-roll and captions. About $0.65 a video on your own keys.">
+<meta property="og:image" content="https://www.openshorts.app/og-image.png">
+<meta property="og:site_name" content="OpenShorts">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI UGC Video Generator: AI Actors for Ads | OpenShorts">
+<meta name="twitter:description" content="Turn a product URL or description into a 20-25 s vertical UGC ad with a lip-synced AI actor, b-roll and captions. About $0.65 a video on your own keys.">
+<meta name="twitter:image" content="https://www.openshorts.app/og-image.png">
+<style>
+:root{
+  --paper:oklch(13% 0.014 265);--paper2:oklch(16.5% 0.015 265);--paper3:oklch(20% 0.016 265);
+  --ink:oklch(96% 0.006 262);--ink2:oklch(86% 0.01 262);--muted:oklch(64% 0.012 262);
+  --rule:oklch(96% 0.006 262 / .08);--rule2:oklch(96% 0.006 262 / .14);
+  --brass:oklch(76% 0.17 50);--ok:oklch(75% 0.11 150);
+  --display:"Instrument Serif",ui-serif,Georgia,serif;
+  --body:"Geist",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink2);font-family:var(--body);
+  font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--ink2);text-decoration:underline;text-underline-offset:3px;
+  text-decoration-color:var(--rule2)}
+a:hover{color:var(--ink);text-decoration-color:var(--brass)}
+.wrap{max-width:56rem;margin:0 auto;padding:0 1.5rem}
+main{padding:3rem 0 4rem}
+.crumbs{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem}
+.crumbs a{text-decoration:none;color:var(--muted)}
+.crumbs a:hover{color:var(--brass)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2.1rem,4.5vw,3.2rem);
+  line-height:1.08;letter-spacing:-.03em;color:var(--ink);margin:0 0 1rem}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,2.6vw,2rem);
+  line-height:1.15;letter-spacing:-.02em;color:var(--ink);margin:3rem 0 .85rem}
+h3{font-size:1.05rem;font-weight:600;color:var(--ink);margin:2rem 0 .5rem}
+p{margin:0 0 1.1rem}
+.byline{font-size:.8rem;color:var(--muted);border-bottom:1px solid var(--rule);
+  padding-bottom:1.5rem;margin-bottom:2rem}
+.byline .sep{opacity:.4;margin:0 .5rem}
+.shot{margin:1.6rem 0}
+.shot img{width:100%;height:auto;display:block;border:1px solid var(--rule2);border-radius:8px}
+.shot figcaption{font-size:.85rem;color:var(--muted);margin-top:.5rem}
+.video,.diagram{margin:1.6rem 0}
+.video iframe{width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px;display:block;background:var(--paper2)}
+.diagram svg{width:100%;max-width:460px;height:auto;display:block;margin:0 auto}
+.video figcaption,.diagram figcaption{font-size:.85rem;color:var(--muted);margin-top:.5rem}
+.tldr{background:var(--paper2);border:1px solid var(--rule2);border-left:3px solid var(--brass);
+  border-radius:10px;padding:1.4rem 1.5rem;margin:0 0 2.5rem}
+.tldr .label{font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--brass);display:block;margin-bottom:.6rem}
+.tldr p{margin:0 0 .7rem;color:var(--ink2)}
+.tldr p:last-child{margin-bottom:0}
+ul,ol{margin:0 0 1.1rem;padding-left:1.25rem}
+li{margin-bottom:.45rem}
+table{width:100%;border-collapse:collapse;margin:1.25rem 0 1.5rem;font-size:.9rem;
+  display:block;overflow-x:auto;white-space:nowrap}
+@media(min-width:52rem){table{display:table;white-space:normal}}
+.glance table{display:table;white-space:normal;table-layout:fixed;overflow-wrap:break-word}
+.glance th:first-child{width:26%}
+@media(max-width:40rem){.glance table{font-size:.8rem}.glance th,.glance td{padding:.55rem .45rem}}
+th,td{text-align:left;padding:.7rem .9rem;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:.7rem;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);font-weight:500}
+td.os{color:var(--ink)}
+.yes{color:var(--ok)}
+.note{border:1px solid var(--rule2);border-radius:10px;padding:1.1rem 1.25rem;
+  margin:1.5rem 0;background:var(--paper2)}
+.note .label{font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);display:block;margin-bottom:.5rem}
+.note p:last-child{margin-bottom:0}
+.checked{font-family:var(--mono);font-size:.7rem;color:var(--muted);
+  letter-spacing:.05em;margin-bottom:1.5rem}
+.faq dt{font-weight:600;color:var(--ink);margin-top:1.75rem}
+.faq dd{margin:.5rem 0 0}
+.sources{font-size:.85rem;color:var(--muted)}
+.sources li{margin-bottom:.35rem}
+.tm-note{font-size:.8rem;color:var(--muted);margin-top:1.2rem}
+.cluster{display:grid;gap:.75rem;grid-template-columns:1fr;margin:1.25rem 0}
+@media(min-width:40rem){.cluster{grid-template-columns:1fr 1fr}}
+.cluster a{display:block;border:1px solid var(--rule);border-radius:10px;padding:.9rem 1.1rem;
+  text-decoration:none;background:var(--paper2)}
+.cluster a:hover{border-color:var(--rule2)}
+.cluster strong{display:block;color:var(--ink);font-weight:500;margin-bottom:.15rem}
+.cluster span{font-size:.85rem;color:var(--muted)}
+.cta-box{border:1px solid var(--rule2);border-left:3px solid var(--brass);border-radius:10px;
+  background:var(--paper2);padding:1.25rem 1.4rem;margin:2rem 0;
+  display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center;justify-content:space-between}
+.cta-box .copy{flex:1 1 18rem}
+.cta-box .label{font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--brass);display:block;margin-bottom:.4rem}
+.cta-box strong{display:block;font-family:var(--display);font-weight:400;font-size:1.2rem;
+  line-height:1.25;color:var(--ink);margin-bottom:.35rem}
+.cta-box p{margin:0;font-size:.9rem;color:var(--muted)}
+.cta-box .btn{background:var(--brass);color:oklch(17% 0.03 50);padding:.65rem 1.2rem;
+  border-radius:8px;font-size:.9rem;font-weight:500;text-decoration:none;white-space:nowrap}
+.cta-act{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem}
+.cta-micro{font-size:.72rem;color:var(--muted);max-width:18rem;line-height:1.4}
+.best-alts ol{margin:0 0 .4rem}
+.plans .btn-primary{display:inline-block;text-decoration:none;white-space:nowrap}
+.cta-box .btn:hover{color:oklch(17% 0.03 50);filter:brightness(1.06)}
+.lede{font-size:1.05rem;color:var(--ink2);max-width:44rem;margin:0 0 1.5rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tool{background:var(--paper2);border:1px solid var(--rule2);border-radius:14px;padding:1.25rem;margin:0 0 2.5rem}
+.tool-row{display:flex;flex-wrap:wrap;gap:.6rem}
+.tool input[type=url],.tool input[type=text],.tool textarea,.tool select{background:var(--paper);color:var(--ink);
+  border:1px solid var(--rule2);border-radius:9px;padding:.75rem .9rem;font:inherit;font-size:1rem;min-width:0}
+.tool input[type=url]{flex:1 1 20rem}
+.tool textarea{width:100%;resize:vertical;line-height:1.5}
+.tool input:focus-visible,.tool textarea:focus-visible,.tool select:focus-visible,.tool button:focus-visible{
+  outline:2px solid var(--brass);outline-offset:2px}
+.btn-primary{background:var(--brass);color:oklch(17% 0.03 50);border:0;border-radius:9px;padding:.75rem 1.2rem;
+  font:inherit;font-weight:600;font-size:.95rem;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block}
+.btn-primary:disabled{opacity:.55;cursor:wait}
+.btn-ghost,.tool-actions button{background:transparent;color:var(--ink2);border:1px solid var(--rule2);border-radius:8px;
+  padding:.45rem .8rem;font:inherit;font-size:.85rem;cursor:pointer}
+.btn-ghost:hover,.tool-actions button:hover{border-color:var(--brass);color:var(--ink)}
+.tool-hint{font-size:.85rem;color:var(--muted);margin:.7rem 0 0}
+.tool-status{margin-top:1rem;font-size:.95rem}
+.tool-status[data-kind=error]{color:oklch(75% 0.15 25)}
+.tool-status[data-kind=busy]{color:var(--muted)}
+.tool-status[data-kind=warn]{border:1px solid var(--rule2);border-left:3px solid var(--brass);border-radius:10px;padding:1rem 1.1rem;background:var(--paper)}
+.tool-status[data-kind=warn] p{margin:0 0 .7rem}
+.tool-meta{margin:1.2rem 0 .6rem}
+.tool-meta strong{display:block;color:var(--ink);font-weight:500}
+.tool-meta span{font-size:.82rem;color:var(--muted)}
+.tool-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.8rem}
+.tool-actions label{font-size:.85rem;color:var(--muted);display:flex;gap:.35rem;align-items:center}
+.tool-actions select{padding:.45rem .6rem;font-size:.85rem;max-width:14rem}
+.transcript{max-height:26rem;overflow:auto;background:var(--paper);border:1px solid var(--rule);border-radius:10px;
+  padding:.9rem 1rem;font-size:.92rem;line-height:1.55}
+.transcript p{margin:0 0 .35rem}
+.transcript .ts{font-family:var(--mono);font-size:.75rem;color:var(--brass);text-decoration:none;margin-right:.35rem}
+.cta-inline{display:flex;flex-wrap:wrap;gap:.75rem 1rem;align-items:center;justify-content:space-between;
+  margin-top:1rem;padding-top:1rem;border-top:1px solid var(--rule)}
+.cta-inline p{margin:0;font-size:.9rem;color:var(--muted);flex:1 1 18rem}
+.modes{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .9rem;border:0;padding:0}
+.modes label{border:1px solid var(--rule2);border-radius:999px;padding:.4rem .95rem;font-size:.9rem;cursor:pointer;color:var(--ink2)}
+.modes input{position:absolute;opacity:0}
+.modes label:has(input:checked){background:var(--brass);color:oklch(17% 0.03 50);border-color:var(--brass)}
+.modes label:has(input:focus-visible){outline:2px solid var(--brass);outline-offset:2px}
+.field{display:block;margin:0 0 .8rem}
+.field span{display:block;font-size:.8rem;color:var(--muted);margin-bottom:.3rem}
+.field input{width:100%}
+.out{margin-top:1.2rem}
+.out-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:.85rem;color:var(--muted);margin-bottom:.6rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{background:var(--paper);border:1px solid var(--rule2);color:var(--ink2);border-radius:999px;padding:.3rem .75rem;font:inherit;font-size:.85rem;cursor:pointer}
+.chip:hover{border-color:var(--brass)}
+.title-list{padding:0;list-style:none;margin:0}
+.title-opt{width:100%;display:grid;grid-template-columns:1fr auto;gap:.1rem 1rem;text-align:left;background:var(--paper);
+  border:1px solid var(--rule);border-radius:9px;padding:.65rem .85rem;margin-bottom:.4rem;font:inherit;color:var(--ink);cursor:pointer}
+.title-opt:hover{border-color:var(--brass)}
+.title-opt .meta{grid-column:1;font-size:.75rem;color:var(--muted)}
+.title-opt .cp{grid-row:1/3;grid-column:2;align-self:center;font-size:.8rem;color:var(--muted)}
+.desc-out{min-height:16rem}
+.drop{display:block;border:1.5px dashed var(--rule2);border-radius:12px;padding:1.6rem 1rem;text-align:center;cursor:pointer;background:var(--paper)}
+.drop[data-over]{border-color:var(--brass)}
+.drop strong{display:block;color:var(--ink);font-weight:500}
+.drop small{color:var(--muted)}
+.opts{display:grid;gap:.9rem;grid-template-columns:1fr;margin:1rem 0}
+@media(min-width:40rem){.opts{grid-template-columns:1fr 1fr}}
+.opts fieldset{border:0;padding:0;margin:0}
+.opts legend{font-size:.8rem;color:var(--muted);margin-bottom:.35rem}
+.progress{height:6px;background:var(--paper);border-radius:99px;overflow:hidden;margin-top:1rem}
+.progress span{display:block;height:100%;width:0;background:var(--brass);transition:width .2s}
+.vc-result{display:grid;gap:1rem;grid-template-columns:1fr;align-items:start;margin-top:1.2rem}
+@media(min-width:40rem){.vc-result{grid-template-columns:14rem 1fr}}
+.vc-result video{width:100%;max-height:26rem;background:#000;border-radius:10px}
+.tools-grid{display:grid;gap:.9rem;grid-template-columns:1fr;margin:1.5rem 0 2.5rem}
+@media(min-width:44rem){.tools-grid{grid-template-columns:1fr 1fr 1fr}}
+.tools-grid a{display:block;border:1px solid var(--rule2);border-radius:12px;padding:1.1rem 1.2rem;text-decoration:none;background:var(--paper2)}
+.tools-grid a:hover{border-color:var(--brass)}
+.tools-grid strong{display:block;color:var(--ink);font-weight:500;margin-bottom:.3rem}
+.tools-grid span{font-size:.88rem;color:var(--muted)}
+[hidden]{display:none!important}
+footer.site{border-top:1px solid var(--rule);padding:2.5rem 0;font-size:.85rem;color:var(--muted)}
+footer.site a{color:var(--muted)}
+footer.site .cols{display:grid;gap:1.5rem 2rem;grid-template-columns:repeat(auto-fill,minmax(11.5rem,1fr));margin-bottom:1.75rem}
+footer.site .col-title{font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin:0 0 .6rem}
+footer.site ul{list-style:none;padding:0;margin:0}
+footer.site li{margin:0 0 .4rem}
+footer.site .more{margin:0 0 1rem;line-height:1.9}
+footer.site .more a{margin-right:.9rem;white-space:nowrap}
+
+.osn{position:sticky;top:0;z-index:50;background:oklch(13% 0.014 265);border-bottom:1px solid oklch(96% 0.006 262 / .08);
+  font-family:"Geist",ui-sans-serif,system-ui,-apple-system,sans-serif;font-size:.875rem;line-height:1.4}
+.osn *{box-sizing:border-box}
+.osn a{text-decoration:none}
+.osn-bar{max-width:72rem;margin:0 auto;padding:0 1.5rem;height:4rem;display:flex;align-items:center;gap:1.5rem;position:relative}
+.osn-brand{display:flex;align-items:center;gap:.6rem;font-family:"Instrument Serif",ui-serif,Georgia,serif;font-size:1.25rem;
+  letter-spacing:-.01em;color:oklch(96% 0.006 262);text-transform:lowercase;white-space:nowrap;flex-shrink:0}
+.osn-brand img{width:28px;height:28px;display:block}
+.osn-menu{flex:1;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;min-width:0}
+.osn-list{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:1.4rem}
+.osn-item{margin:0;position:relative}
+.osn-top,.osn-dd>summary,.osn-login{color:oklch(64% 0.012 262);text-transform:lowercase;white-space:nowrap;cursor:pointer;transition:color .15s}
+.osn-top:hover,.osn-dd>summary:hover,.osn-dd[open]>summary,.osn-login:hover{color:oklch(96% 0.006 262)}
+.osn-top:focus-visible,.osn-dd>summary:focus-visible,.osn-login:focus-visible,.osn-cta:focus-visible,.osn-brand:focus-visible,
+.osn-panel a:focus-visible{outline:2px solid oklch(76% 0.17 50);outline-offset:3px;border-radius:4px}
+.osn-dd>summary{list-style:none;display:flex;align-items:center;gap:.3rem;user-select:none}
+.osn-dd>summary::-webkit-details-marker{display:none}
+.osn-chev{transition:transform .15s;opacity:.8}
+.osn-dd[open] .osn-chev{transform:rotate(180deg)}
+.osn-gh{display:flex;align-items:center}
+.osn-gh-label{display:none}
+.osn-panel{list-style:none;margin:0;padding:.4rem;position:absolute;top:calc(100% + 1.1rem);left:-.9rem;min-width:16rem;
+  background:oklch(16.5% 0.015 265);border:1px solid oklch(96% 0.006 262 / .14);border-radius:10px;
+  box-shadow:0 18px 40px -12px rgb(0 0 0 / .6)}
+.osn-panel li{margin:0}
+.osn-panel a{display:block;padding:.5rem .7rem;border-radius:7px;color:oklch(86% 0.01 262);text-transform:lowercase;white-space:nowrap}
+.osn-panel a:hover{background:oklch(20% 0.016 265);color:oklch(96% 0.006 262)}
+.osn-panel small{display:block;font-size:.75rem;color:oklch(64% 0.012 262)}
+.osn-cta{background:oklch(76% 0.17 50);color:oklch(17% 0.03 50);padding:.5rem 1.1rem;border-radius:8px;font-weight:500;
+  white-space:nowrap;text-transform:lowercase;flex-shrink:0;transition:filter .15s}
+.osn-cta:hover{filter:brightness(1.08);color:oklch(17% 0.03 50)}
+.osn-toggle{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;margin:0}
+.osn-burger{display:none;color:oklch(86% 0.01 262);cursor:pointer;padding:.4rem;margin-right:-.4rem;border-radius:6px}
+.osn-toggle:focus-visible+.osn-burger{outline:2px solid oklch(76% 0.17 50);outline-offset:2px}
+@media (min-width:64rem) and (max-width:74.99rem){.osn-bar{gap:1rem}.osn-menu{gap:1rem}.osn-list{gap:1rem}}
+@media (max-width:63.99rem){
+  .osn-bar{padding:0 1rem;gap:.75rem}
+  .osn-brand{margin-right:auto;font-size:1.1rem}
+  .osn-cta{order:2;padding:.45rem .85rem}
+  .osn-burger{display:flex;order:3}
+  .osn-menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;
+    background:oklch(13% 0.014 265);border-bottom:1px solid oklch(96% 0.006 262 / .14);padding:.5rem 1rem 1rem;
+    max-height:calc(100dvh - 4rem);overflow-y:auto}
+  .osn-toggle:checked~.osn-menu{display:flex}
+  .osn-list{flex-direction:column;align-items:stretch;gap:0}
+  .osn-item{border-bottom:1px solid oklch(96% 0.006 262 / .08)}
+  .osn-top,.osn-dd>summary{display:flex;justify-content:space-between;padding:.85rem .25rem;font-size:1rem;color:oklch(86% 0.01 262)}
+  .osn-gh{justify-content:flex-start;gap:.5rem}
+  .osn-gh-label{display:inline}
+  .osn-panel{position:static;min-width:0;border:0;box-shadow:none;background:transparent;padding:0 0 .6rem}
+  .osn-panel a{white-space:normal;padding:.55rem .5rem}
+  .osn-login{display:block;text-align:center;margin-top:1rem;padding:.7rem;border:1px solid oklch(96% 0.006 262 / .14);border-radius:8px;
+    color:oklch(86% 0.01 262);font-size:1rem}
+}
+@media (prefers-reduced-motion:reduce){.osn-chev,.osn-cta,.osn-top{transition:none}}
+
+
+.facts{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));margin:0 0 2.25rem}
+.fact{background:var(--paper2);border:1px solid var(--rule2);border-radius:12px;padding:1rem 1.1rem}
+.fact .k{font-family:var(--mono);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block}
+.fact .v{font-family:var(--display);font-size:1.7rem;line-height:1.15;color:var(--ink);display:block;margin:.35rem 0 .2rem}
+.fact .s{font-size:.82rem;color:var(--muted);line-height:1.45;display:block}
+.summary{font-size:1.08rem;line-height:1.7;color:var(--ink2);margin:0 0 2rem;max-width:46rem}
+.summary p{margin:0 0 .8rem}
+.summary p:first-child{font-size:1.18rem;color:var(--ink)}
+.demo{margin:1.5rem 0 .6rem;border:1px solid var(--rule2);border-radius:14px;overflow:hidden;background:#0b0b0f}
+.demo video{width:100%;height:auto;display:block;aspect-ratio:16/9}
+.demo + .calc-note{margin-bottom:1.75rem}
+.calc{background:var(--paper2);border:1px solid var(--rule2);border-radius:14px;padding:1.25rem 1.25rem 1rem;margin:1.5rem 0 1rem}
+.calc-head{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.calc-head label{font-size:.9rem;color:var(--ink2);display:flex;flex-direction:column;gap:.4rem;flex:1 1 16rem}
+.calc-head output{font-family:var(--display);font-size:1.6rem;color:var(--ink)}
+.calc input[type=range]{width:100%;accent-color:var(--brass)}
+.calc .billing{display:flex;gap:.35rem}
+.calc .billing button{background:transparent;border:1px solid var(--rule2);color:var(--ink2);border-radius:999px;padding:.35rem .85rem;font:inherit;font-size:.85rem;cursor:pointer}
+.calc .billing button[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:oklch(17% 0.03 50)}
+.bars{list-style:none;padding:0;margin:0}
+.bars li{display:grid;grid-template-columns:8.5rem 1fr;gap:.25rem 1rem;align-items:center;padding:.6rem 0;border-top:1px solid var(--rule);margin:0}
+.bars .bt{font-weight:500;color:var(--ink);line-height:1.3}
+.bars .bt small{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
+@media(max-width:36rem){.bars li{grid-template-columns:1fr}.bars .bt small{display:inline;margin-left:.4rem}}
+.bars .track{position:relative;height:1.9rem;background:var(--paper);border-radius:6px;overflow:hidden}
+.bars .fill{position:absolute;inset:0 auto 0 0;background:oklch(64% 0.012 262 / .35);border-radius:6px;min-width:2px;transition:width .25s}
+.bars li.us .fill{background:var(--brass)}
+.bars .val{position:absolute;left:.6rem;top:50%;transform:translateY(-50%);font-size:.85rem;color:var(--ink);white-space:nowrap}
+.bars li.us .val{color:oklch(17% 0.03 50);font-weight:600}
+.bars li.us .val.ext{color:var(--brass)}
+.bars .val.ext{color:var(--ink)}
+.calc-note{font-size:.8rem;color:var(--muted);margin:.75rem 0 0}
+.flow{display:grid;gap:1rem;grid-template-columns:1fr;margin:1.5rem 0}
+@media(min-width:44rem){.flow{grid-template-columns:1fr 1fr}}
+.lane{background:var(--paper2);border:1px solid var(--rule2);border-radius:14px;padding:1.1rem 1.2rem}
+.lane.us{border-color:oklch(76% 0.17 50 / .55)}
+.lane h3{margin:0 0 .8rem;font-family:var(--display);font-weight:400;font-size:1.3rem}
+.lane ol{list-style:none;padding:0;margin:0;counter-reset:s}
+.lane li{position:relative;padding:.55rem 0 .55rem 2.3rem;margin:0;border-top:1px dashed var(--rule2);font-size:.92rem}
+.lane li:first-child{border-top:0}
+.lane li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:.5rem;width:1.6rem;height:1.6rem;border-radius:50%;
+  display:grid;place-items:center;font-family:var(--mono);font-size:.72rem;background:var(--paper3);color:var(--ink2)}
+.lane li.you::after{content:"you";font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;
+  margin-left:.5rem;padding:.1rem .45rem;border-radius:999px;background:oklch(76% 0.17 50 / .18);color:var(--brass)}
+.lane.us li::before{background:oklch(76% 0.17 50 / .2);color:var(--brass)}
+.verdict{display:grid;gap:1rem;grid-template-columns:1fr;margin:1.5rem 0}
+@media(min-width:44rem){.verdict{grid-template-columns:1fr 1fr}}
+.verdict div{border:1px solid var(--rule2);border-radius:14px;padding:1.1rem 1.2rem;background:var(--paper2)}
+.verdict .us{border-color:oklch(76% 0.17 50 / .55)}
+.verdict strong{display:block;font-family:var(--display);font-weight:400;font-size:1.3rem;color:var(--ink);margin-bottom:.6rem}
+.verdict ul{margin:0;padding-left:1.1rem}
+.verdict li{font-size:.92rem}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.openshorts.app/#organization","name":"OpenShorts","url":"https://www.openshorts.app","logo":{"@type":"ImageObject","url":"https://www.openshorts.app/logo-openshorts.png"},"sameAs":["https://github.com/mutonby/openshorts","https://pypi.org/project/openshorts/","https://glama.ai/mcp/servers/@mutonby/openshorts","https://creatorstoolbox.com/tools/openshorts"]},{"@type":"BreadcrumbList","@id":"https://www.openshorts.app/ai-ugc-video-generator#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.openshorts.app"},{"@type":"ListItem","position":2,"name":"AI UGC video generator"}]},{"@type":"Article","@id":"https://www.openshorts.app/ai-ugc-video-generator#article","headline":"AI UGC video generator: product ads with lip-synced AI actors","description":"Turn a product URL or description into a 20-25 s vertical UGC ad with a lip-synced AI actor, b-roll and captions. About $0.65 a video on your own keys.","datePublished":"2026-10-29","dateModified":"2026-10-29","inLanguage":"en-US","mainEntityOfPage":"https://www.openshorts.app/ai-ugc-video-generator","author":{"@id":"https://www.openshorts.app/#organization"},"publisher":{"@id":"https://www.openshorts.app/#organization"},"image":"https://www.openshorts.app/og-image.png"},{"@type":"FAQPage","@id":"https://www.openshorts.app/ai-ugc-video-generator#faq","mainEntity":[{"@type":"Question","name":"How much does an AI UGC video cost?","acceptedAnswer":{"@type":"Answer","text":"About $0.65 a video in Low Cost mode and about $2 in Premium (the in-app estimate shows up to $2.50 for Premium), paid to fal.ai and ElevenLabs on your own keys. On OpenShorts Cloud the script and orchestration come out of your plan's minutes (the free plan included); plans run from $0 to $59/month. Self-hosted, OpenShorts itself is free under MIT and you also bring a Gemini key."}},{"@type":"Question","name":"Is there a free AI UGC video generator?","acceptedAnswer":{"@type":"Answer","text":"Not in the sense of free videos. On OpenShorts Cloud the research and the scripts run on the free plan, from its minutes, so you can get UGC scripts for nothing; the video itself (actor, lip-sync, voice, b-roll) is always billed by fal.ai and ElevenLabs on your own keys, about $0.65 a video in Low Cost mode. Paid Cloud plans start at $12/month; self-hosted, OpenShorts is free under MIT and you pay only those providers and your own Gemini key."}},{"@type":"Question","name":"Do I need my own API keys?","acceptedAnswer":{"@type":"Answer","text":"Yes, for the video. Generation always uses your fal.ai key (actor image, talking-head video, lip-sync, b-roll) and your ElevenLabs key (voice), on Cloud and self-hosted alike, and those providers bill you directly. On Cloud the Gemini part (research and scripts) and posting run on the managed keys; self-hosted, you supply a Gemini key too."}},{"@type":"Question","name":"What do I need to give it?","acceptedAnswer":{"@type":"Answer","text":"Either the product's website URL or a written description of up to 10,000 characters, or both (the description then adds context). With a URL, the page and up to 3 subpages are read and the product is researched on the web before the scripts are written."}},{"@type":"Question","name":"How long are the videos?","acceptedAnswer":{"@type":"Answer","text":"About 20 to 25 seconds, by design. Every script follows a fixed five-part structure (hook, problem, solution, demo, call to action), which is the length and shape of a typical short-form product ad."}},{"@type":"Question","name":"What format is the video?","acceptedAnswer":{"@type":"Answer","text":"A vertical 9:16 MP4 at 1080x1920, H.264 video with AAC audio, captions burned in. It fits TikTok, Instagram Reels and YouTube Shorts without any reframing."}},{"@type":"Question","name":"Can I use my own face or a real person as the actor?","acceptedAnswer":{"@type":"Answer","text":"Yes: upload a photo and it is animated and lip-synced to the voiceover. Only use a photo of yourself or of someone who has agreed to appear in your ads; animating a real person without consent can break the law and the platforms' rules."}},{"@type":"Question","name":"Which languages are supported?","acceptedAnswer":{"@type":"Answer","text":"English and Spanish. Scripts are written natively in the chosen language (casual US English, or Spanish), and the voice comes from ElevenLabs' multilingual model, so it is not a translation of an English script."}},{"@type":"Question","name":"What is the difference between Low Cost and Premium?","acceptedAnswer":{"@type":"Answer","text":"Low Cost animates the actor image with MiniMax Hailuo 2.3 Fast and then lip-syncs it with VEED Lipsync, for about $0.65 a video. Premium generates the talking head with Kling Avatar v2 from the image and the audio in one step, for about $2, with more natural movement. Both use the same script, voice, b-roll and captions."}},{"@type":"Question","name":"Is it an AI avatar video generator?","acceptedAnswer":{"@type":"Answer","text":"In the sense that it makes talking-head videos of an AI-generated person, yes. It is built for one job, short vertical product ads, rather than long presenter videos or training content, and it does not train a persistent avatar of you: each video is generated from a single image."}},{"@type":"Question","name":"Can I post the videos straight to social media?","acceptedAnswer":{"@type":"Answer","text":"Yes, to TikTok, Instagram, YouTube, Facebook, LinkedIn, Threads and Bluesky, now or scheduled, from the result screen. TikTok receives it as a draft you finish in the TikTok app, where you can add a trending sound. Each script also comes with a suggested caption."}},{"@type":"Question","name":"Do I have to label it as AI?","acceptedAnswer":{"@type":"Answer","text":"Rules differ by platform and by country, and they change. TikTok, YouTube and Instagram all have their own labels for realistic AI-generated content, and advertising rules generally forbid presenting an actor as a real customer. Check the current rules of the platform you post on; OpenShorts does not add a label for you."}}]},{"@type":"HowTo","@id":"https://www.openshorts.app/ai-ugc-video-generator#howto","name":"How to make an AI UGC video with an AI actor","description":"Turn a product URL or description into a vertical UGC-style ad with a lip-synced AI actor, b-roll and captions, using OpenShorts AI Shorts.","tool":[{"@type":"HowToTool","name":"OpenShorts (OpenShorts Cloud in the browser, or self-hosted with Docker)"}],"step":[{"@type":"HowToStep","position":1,"name":"Describe the product or paste its website","text":"Open the AI Shorts tab in the app. Paste the product's URL (the page and up to 3 of its subpages are read, and the product is researched on the web) or describe the business in your own words. Pick the language, the actor's gender, a script style and how many scripts you want."},{"@type":"HowToStep","position":2,"name":"Choose a script, an actor and a voice","text":"Each script is a 20 to 25 second ad in five beats: hook, problem, solution, demo, call to action. Pick one, edit the narration if you like, then choose an actor (from the gallery, from three new AI portraits, or your own photo) and a voice from your ElevenLabs account."},{"@type":"HowToStep","position":3,"name":"Generate, then download or post","text":"Choose Low Cost (about $0.65 a video) or Premium (about $2), billed by fal.ai and ElevenLabs on your keys. You get a 1080x1920 MP4 with the lip-synced actor, two b-roll inserts and burned-in captions, ready to download or post to TikTok, Instagram, YouTube, Facebook, LinkedIn, Threads and Bluesky."}]},{"@type":"SoftwareApplication","@id":"https://www.openshorts.app/ai-ugc-video-generator#app","name":"OpenShorts AI UGC video generator","description":"Vertical UGC-style product ads with lip-synced AI actors, from a URL or a description. Video generation is billed by fal.ai and ElevenLabs on your own keys, about $0.65 to $2 a video.","url":"https://www.openshorts.app/ai-ugc-video-generator","applicationCategory":"MultimediaApplication","operatingSystem":"Web browser (OpenShorts Cloud); Docker (self-hosted)","publisher":{"@id":"https://www.openshorts.app/#organization"},"offers":[{"@type":"Offer","name":"OpenShorts Cloud free plan","price":"0","priceCurrency":"USD","description":"Scripts and orchestration from the free minutes (first video up to 30 minutes, then 20 a month; clips watermarked). Video generation billed by fal.ai and ElevenLabs on your keys."},{"@type":"Offer","name":"OpenShorts Cloud Starter","price":"12","priceCurrency":"USD","description":"150 minutes a month, no watermark. Video generation billed by fal.ai and ElevenLabs on your keys.","priceSpecification":{"@type":"UnitPriceSpecification","price":"12","priceCurrency":"USD","unitText":"MONTH"}},{"@type":"Offer","name":"OpenShorts self-hosted (MIT)","price":"0","priceCurrency":"USD","description":"Free and open source; bring your own Gemini, fal.ai and ElevenLabs keys."}]}]}</script>
+</head>
+<body>
+<header class="osn" data-osn>
+<div class="osn-bar">
+  <a class="osn-brand" href="/"><img src="/logo-openshorts.png" alt="OpenShorts logo" width="28" height="28"><span>openshorts</span></a>
+  <input type="checkbox" id="osn-toggle" class="osn-toggle" aria-label="Menu">
+  <label for="osn-toggle" class="osn-burger" title="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></label>
+  <nav class="osn-menu" aria-label="Main">
+    <ul class="osn-list"><li class="osn-item"><details class="osn-dd" data-osn-dd><summary>Platforms<svg class="osn-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="osn-panel"><li><a href="/platforms">All platforms</a></li><li><a href="/platforms/youtube">YouTube clip maker</a></li><li><a href="/platforms/youtube-shorts">YouTube Shorts maker</a></li><li><a href="/platforms/tiktok">TikTok clip maker</a></li><li><a href="/platforms/instagram-reels">AI reels maker<small>Instagram &amp; Facebook</small></a></li><li><a href="/platforms/twitch">Twitch clip maker</a></li><li><a href="/platforms/kick">Kick clip maker</a></li></ul></details></li><li class="osn-item"><details class="osn-dd" data-osn-dd><summary>Use cases<svg class="osn-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="osn-panel"><li><a href="/use-cases">All use cases</a></li><li><a href="/podcast-to-shorts">Podcast clip maker</a></li><li><a href="/use-cases/sermons">Sermon clip maker</a></li><li><a href="/gta-5-clips">GTA 5 clips<small>Gaming</small></a></li><li><a href="/gta-6-clips">GTA 6 clips<small>Console captures</small></a></li><li><a href="/wow-forever-clips">WoW Forever clips<small>Raids and streams</small></a></li><li><a href="/auto-reframe">Auto reframe 9:16</a></li><li><a href="/youtube-automation">YouTube automation<small>Autopilot</small></a></li><li><a href="/ai-ugc-video-generator">AI UGC video ads<small>AI actors</small></a></li><li><a href="/how-to">How-to guides<small>Clip, self-host, automate</small></a></li></ul></details></li><li class="osn-item"><details class="osn-dd" data-osn-dd><summary>Compare<svg class="osn-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="osn-panel"><li><a href="/alternatives">All alternatives</a></li><li><a href="/alternatives/opus-clip">Opus Clip alternative</a></li><li><a href="/alternatives/klap">Klap alternative</a></li><li><a href="/alternatives/vizard">Vizard alternative</a></li><li><a href="/alternatives/submagic">Submagic alternative</a></li><li><a href="/opus-clip-pricing">Opus Clip pricing</a></li><li><a href="/free-ai-clipping-tools-compared">Free AI clipping tools compared</a></li><li><a href="/free-ai-clip-generator">Free AI clip generator</a></li></ul></details></li><li class="osn-item"><details class="osn-dd" data-osn-dd><summary>Free tools<svg class="osn-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="osn-panel"><li><a href="/tools">All free tools</a></li><li><a href="/youtube-transcript-generator">YouTube transcript generator</a></li><li><a href="/tools/tiktok-transcript-generator">TikTok transcript generator</a></li><li><a href="/tools/ai-thumbnail-maker">AI thumbnail maker</a></li><li><a href="/youtube-tag-generator">Tag &amp; title generator</a></li><li><a href="/video-aspect-ratio-converter">Video to 9:16 converter</a></li><li><a href="/mcp">MCP &amp; API</a></li><li><a href="/automate-shorts-api">Automate Shorts API</a></li></ul></details></li><li class="osn-item"><a class="osn-top" href="/#pricing">Pricing</a></li><li class="osn-item"><a class="osn-top" href="/self-hosted-ai-clip-maker">Open source</a></li><li class="osn-item"><a class="osn-top osn-gh" href="https://github.com/mutonby/openshorts" rel="noopener" aria-label="OpenShorts on GitHub" title="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg><span class="osn-gh-label">GitHub</span></a></li></ul>
+    <a class="osn-login" href="/#app?login=1">Log in</a>
+  </nav>
+  <a class="osn-cta" href="/#app" title="First video free up to 30 min, no card. No watermark from $12/month, or self-host free (MIT).">Get free clips</a>
+</div>
+</header>
+<script>(function(){var h=document.querySelector('[data-osn]');if(!h)return;
+function dds(){return Array.prototype.slice.call(h.querySelectorAll('[data-osn-dd]'))}
+h.addEventListener('toggle',function(e){if(!e.target.open)return;dds().forEach(function(d){if(d!==e.target)d.open=false})},true);
+document.addEventListener('click',function(e){dds().forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false})});
+document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;dds().forEach(function(d){if(!d.open)return;d.open=false;var s=d.querySelector('summary');if(s&&d.contains(document.activeElement))s.focus()});var t=h.querySelector('.osn-toggle');if(t&&t.checked)t.checked=false});
+})()</script>
+<main><div class="wrap">
+<div class="crumbs"><a href="https://www.openshorts.app/">Home</a> <span aria-hidden="true">/</span> AI UGC video generator</div>
+<h1>AI UGC video generator: product ads with lip-synced AI actors</h1>
+
+
+<div class="byline">
+  By the OpenShorts team<span class="sep">·</span>
+  Published <time datetime="2026-10-29">2026-10-29</time><span class="sep">·</span>
+  Updated <time datetime="2026-10-29">2026-10-29</time>
+</div>
+<div class="summary"><p>OpenShorts' AI Shorts turns a product URL or a short description into a vertical UGC-style ad: Gemini researches the product and writes 20 to 25 second scripts (hook, problem, solution, demo, call to action), an AI actor says it with lip-synced voice, two b-roll inserts cover the problem and the product, and the captions are burned in. Output is a 1080x1920 MP4 for TikTok, Reels and Shorts.</p><p>The video generation runs on your own fal.ai and ElevenLabs keys: about $0.65 a video in Low Cost mode and about $2 in Premium, billed by those providers. On OpenShorts Cloud the scripts come out of your plan's minutes, the free plan included; self-hosted, OpenShorts is free under MIT and you add a Gemini key.</p></div>
+
+
+
+<div class="cta-box">
+  <div class="copy">
+    <span class="label">AI Shorts</span>
+    <strong>A product link in, a UGC-style ad out</strong>
+    <p>Open AI Shorts in the app and add your fal.ai and ElevenLabs keys: about $0.65 a video billed by them. The script runs on your plan, free plan included; paid plans from $12/month.</p>
+  </div>
+  <div class="cta-act">
+    <a class="btn" href="https://www.openshorts.app/#app?tab=saasshorts" onclick="window.op&amp;&amp;window.op('track','SeoCtaClick',{page:'/ai-ugc-video-generator'})">Make a UGC video</a>
+    
+  </div>
+</div>
+
+<h2>What AI UGC is, and what this generator makes</h2>
+<p>UGC, user-generated content, is the style of ad that looks like a person
+talking to their phone camera about something they use, rather than a produced
+commercial. It works on TikTok and Reels because it looks like the posts around
+it. The AI Shorts tab makes that format without a person or a camera: an
+AI-generated actor delivers a script written for your product, with real
+lip movement, cut with b-roll and captioned the way short-form video is.</p>
+<p>Every video follows the same five-beat structure, because that is the shape a
+20-second product ad has to have:</p>
+<table>
+<thead><tr><th>Beat</th><th>Time</th><th>On screen</th></tr></thead>
+<tbody>
+<tr><td>Hook</td><td>0 to 5 s</td><td>The actor, talking to camera</td></tr>
+<tr><td>Problem</td><td>5 to 9 s</td><td>B-roll of the pain point, voice over it</td></tr>
+<tr><td>Solution</td><td>9 to 16 s</td><td>The actor presents the product</td></tr>
+<tr><td>Demo</td><td>16 to 21 s</td><td>B-roll of the product in use</td></tr>
+<tr><td>Call to action</td><td>21 to 25 s</td><td>The actor, pointing to the link in bio</td></tr>
+</tbody>
+</table>
+<p>The result is a vertical 9:16 MP4 at 1080x1920, H.264 with AAC audio, with
+captions burned in a few words at a time, the way short-form viewers expect
+to read them. Each script also comes with a suggested caption for the post.</p>
+<p>Put another way, it is a UGC AI video generator for one format only: the
+short vertical ad. The AI UGC scripts are written first and shown as text, so you
+choose the angle before anything is generated or paid for.</p>
+
+
+<h2>How to make an AI UGC video, in three steps</h2>
+<h3>1. Describe the product or paste its website</h3>
+<p>Open the AI Shorts tab in the app. Paste the product's URL (the page and up to 3 of its subpages are read, and the product is researched on the web) or describe the business in your own words. Pick the language, the actor's gender, a script style and how many scripts you want.</p>
+<h3>2. Choose a script, an actor and a voice</h3>
+<p>Each script is a 20 to 25 second ad in five beats: hook, problem, solution, demo, call to action. Pick one, edit the narration if you like, then choose an actor (from the gallery, from three new AI portraits, or your own photo) and a voice from your ElevenLabs account.</p>
+<h3>3. Generate, then download or post</h3>
+<p>Choose Low Cost (about $0.65 a video) or Premium (about $2), billed by fal.ai and ElevenLabs on your keys. You get a 1080x1920 MP4 with the lip-synced actor, two b-roll inserts and burned-in captions, ready to download or post to TikTok, Instagram, YouTube, Facebook, LinkedIn, Threads and Bluesky.</p>
+
+<h2>What you put in</h2>
+<ul>
+<li><strong>A website URL, a description, or both.</strong> With a URL, the page and up to 3 subpages are read and Gemini researches the product on the web, then extracts the value proposition, the audience, the pain points and the angles worth trying. With only a description (up to 10,000 characters), the scripts are written from what you say.</li>
+<li><strong>Language.</strong> English or Spanish, written natively in each rather than translated.</li>
+<li><strong>Actor.</strong> A woman or a man.</li>
+<li><strong>Style.</strong> UGC natural (authentic, talking to camera), educational, shock or discovery (a surprising opener), storytelling (a mini narrative arc) or before and after.</li>
+<li><strong>How many scripts.</strong> 1, 2, 3 or 5 per run (the API accepts up to 10). Each script takes a different pain point or angle, which is the point: you test angles, not one ad.</li>
+</ul>
+<p>It is not limited to software. The product analysis works from whatever the
+page or the description says, so a restaurant, a shop, an online course, a
+coaching practice or a local service gets scripts about its own customers'
+problems.</p>
+
+<h2>The AI actor and the voice</h2>
+<p>After you pick a script you choose who says it. There are three ways:</p>
+<ul>
+<li><strong>The actor gallery:</strong> portraits generated for earlier videos, ready to reuse so a series of ads keeps the same face.</li>
+<li><strong>Three new portraits:</strong> describe the person or keep the script's suggestion, and three options are generated (about $0.06 for the three).</li>
+<li><strong>Your own photo:</strong> upload a picture and that face is animated and lip-synced. Use only your own face or someone who has agreed to it.</li>
+</ul>
+<p>The voice is any voice in your ElevenLabs account, previewable before you
+generate, including voices you created there. The narration is shown as editable
+text, so you can fix a product name or change a line before anything is paid
+for. Speech is generated with ElevenLabs' multilingual model, and the captions
+are then transcribed from that audio so they match what is said word for word.</p>
+
+<h2>Low Cost or Premium</h2>
+<p>The two modes share the script, the voice, the b-roll and the captions; they
+differ in how the talking head is made. The estimates below are the ones the app
+shows before you generate, and the providers' own prices decide the final bill.</p>
+<table>
+<thead><tr><th>Step</th><th>Low Cost</th><th>Premium</th></tr></thead>
+<tbody>
+<tr><td>Actor image (Flux 2 Pro)</td><td>$0.05</td><td>$0.05</td></tr>
+<tr><td>Voice (ElevenLabs)</td><td>about $0.10</td><td>about $0.10</td></tr>
+<tr><td>Talking head</td><td>Hailuo 2.3 Fast image-to-video, $0.19, then VEED Lipsync, $0.20</td><td>Kling Avatar v2 from image and audio, about $1.69</td></tr>
+<tr><td>Two b-roll inserts</td><td>about $0.10</td><td>about $0.70</td></tr>
+<tr><td>Compositing and captions</td><td>$0 (FFmpeg)</td><td>$0 (FFmpeg)</td></tr>
+<tr><td><strong>Per video</strong></td><td><strong>about $0.65</strong></td><td><strong>about $2 to $2.50</strong></td></tr>
+</tbody>
+</table>
+<p>Low Cost is the one to test angles with: three Low Cost videos cost about what
+one Premium video does. Premium generates the face and the mouth together, so head
+movement and expression look more natural, and it is worth it for the script that
+won the test. The b-roll in both modes is an AI still image animated with a slow
+zoom and pan, which reads as motion in a feed without the price of generated
+video. A Premium talking head takes a few minutes to render; failed steps can be
+retried and reuse the parts already generated, so a failure late in the pipeline
+does not pay for the image and the voice twice.</p>
+
+<h2>What it costs, and who bills you</h2>
+<p>There are two bills, and keeping them apart is the honest way to describe it.</p>
+<p><strong>The video generation</strong> (actor image, talking head, lip-sync,
+b-roll, voice) is billed by fal.ai and ElevenLabs, to the keys you connect in
+Settings. That is true on OpenShorts Cloud and self-hosted alike: no plan
+includes it yet. The keys are kept in your browser and sent with each request.</p>
+<p><strong>The research, the scripts and the posting</strong> are OpenShorts. On
+Cloud they run on the managed Gemini and posting keys and each analysis run
+uses 1 minute of your plan's balance, which the free plan (your first video up
+to 30 minutes, then 20 minutes a month,
+watermarked clips, no card) covers too. Paid plans, from the
+<a href="/pricing">pricing table</a>:</p>
+
+<table>
+<thead><tr><th>Plan</th><th>Price</th><th>Minutes a month</th></tr></thead>
+<tbody>
+<tr><td>Cloud Free</td><td>$0, no card</td><td>First video up to 30 min, then 20 min. Clips watermarked</td></tr>
+<tr><td>Cloud Starter</td><td>$12/month</td><td>150, no watermark</td></tr>
+<tr><td>Cloud Creator</td><td>$29/month</td><td>300, no watermark</td></tr>
+<tr><td>Cloud Pro</td><td>$59/month</td><td>750, no watermark</td></tr>
+<tr><td>Self-hosted</td><td>$0, MIT</td><td>No meter; your hardware and your own API keys</td></tr>
+</tbody>
+</table>
+<p>Self-hosted, OpenShorts is free under MIT with no meter; you add your own
+Gemini key for the research and scripts, plus
+the same fal.ai and ElevenLabs keys.</p>
+
+<h2>AI UGC or a human creator</h2>
+<p>Hiring a UGC creator is usually quoted somewhere between $50 and $500 a video,
+depending on the creator and the usage rights. An AI UGC video here costs about
+$0.65 to $2 in generation, takes minutes instead of a
+brief, a shipment and a wait, and can be made in five variants to see which
+angle works before spending more.</p>
+<p>What the AI version cannot give you is the thing that makes UGC persuasive
+in the first place: a real person who really used the product. The actor has
+never held it, the b-roll is illustrative rather than footage of your product,
+and viewers who look closely can tell. The sensible split is to use AI UGC to
+find the hook and the angle cheaply, then put a real customer or creator on the
+script that won, and to never present an AI actor as a real customer.</p>
+
+<h2>Use cases</h2>
+<ul>
+<li><strong>Testing ad angles.</strong> Five scripts from five pain points, generated in Low Cost, posted or run as ads; keep the one that holds attention.</li>
+<li><strong>Apps and software.</strong> The original use: a URL in, ads about the problems the product solves.</li>
+<li><strong>E-commerce products.</strong> A product page becomes a hook, a problem and a reason to tap the link.</li>
+<li><strong>Restaurants and local businesses.</strong> A description of the place and what it is known for, in English or Spanish.</li>
+<li><strong>Coaches and course creators.</strong> Talking-head promos for a programme, without filming another one.</li>
+<li><strong>Agencies.</strong> First drafts of UGC concepts for a client, before a creator is booked.</li>
+</ul>
+
+<h2>Vertical formats, and where to post them</h2>
+<p>Every video is 9:16 at 1080x1920, the native shape of
+<a href="/platforms/tiktok">TikTok</a>, <a href="/platforms/instagram-reels">Instagram Reels</a>
+and <a href="/platforms/youtube-shorts">YouTube Shorts</a>, and about 20 to 25
+seconds, well inside the limits of all three. From the result screen you can
+post to TikTok, Instagram, YouTube, Facebook, LinkedIn, Threads and Bluesky at once or schedule it for a date and time.
+TikTok receives it as a draft, which you finish in the app; that is also where
+you add a trending sound, which posting through an API cannot. If you already
+have long videos of your own, the clip generator is the other half: it cuts real
+footage into Shorts and TikToks, while AI Shorts makes videos when there is no
+footage at all. For the thumbnail of the long video itself, see the
+<a href="/tools/ai-thumbnail-maker">AI thumbnail maker</a>.</p>
+
+<h2>Disclosure: saying it is AI</h2>
+<p>An AI actor is a synthetic person, and the platforms and advertising rules
+treat that as something viewers may need to know. TikTok, YouTube and Instagram
+each have their own label for realistic AI-generated content, with their own
+rules for when it is required, and advertising rules in many countries forbid
+presenting a paid or invented endorsement as a genuine customer review. Those
+rules change and differ by market, so check the current ones for where you post.
+OpenShorts does not add a label or a mark to the video; whether and how to
+disclose is your decision, and labelling it is rarely a disadvantage with an
+audience that can usually tell anyway.</p>
+
+<h2>Rights and what you are responsible for</h2>
+<ul>
+<li><strong>Faces.</strong> Generated actors are not real people. An uploaded photo must be you or someone who consented to being animated in an ad.</li>
+<li><strong>Claims.</strong> The script is written from your page and from web research. Read it before generating: you are the advertiser, and the claims in the ad are yours.</li>
+<li><strong>Providers' terms.</strong> The image, video and voice come from fal.ai's models and ElevenLabs, under your accounts and their terms, including what they allow for commercial use.</li>
+<li><strong>The public gallery is opt-in.</strong> A checkbox lets you share a finished video in the OpenShorts gallery; when ticked, the video, the product name and the script are public. It is off unless you tick it.</li>
+</ul>
+
+<h2>Compared with avatar video subscriptions (Arcads, SendShort)</h2>
+<p>Most AI avatar video tools sell a monthly subscription with a quota of videos
+or minutes. SendShort, for example, includes AI avatar videos from its
+Professional plan, $29/month, or $23/month billed yearly (checked 5 October 2026). OpenShorts works the other way
+round: the code is open source, there is no avatar quota, and you pay the
+generation providers per video on your own keys, so a month with two ads costs
+two ads. The trade-off is setup: two provider accounts and keys instead of one
+subscription, and a narrower product, built only for short vertical product ads.
+Weighing it against Arcads specifically? See <a href="/alternatives/arcads">the Arcads alternative</a>.</p>
+
+<h2>What it does not do</h2>
+<ul>
+<li><strong>It does not make long videos.</strong> Scripts are 20 to 25 seconds, by design.</li>
+<li><strong>It does not cover the generation cost on any plan yet.</strong> fal.ai and ElevenLabs bill you directly.</li>
+<li><strong>It does not write in languages other than English and Spanish.</strong></li>
+<li><strong>It does not add background music.</strong> Add a sound when you finish the post, as TikTok drafts invite you to.</li>
+<li><strong>It does not draw a separate hook headline on screen.</strong> The hook is spoken in the first seconds and appears in the captions.</li>
+<li><strong>It does not film your product.</strong> The b-roll is AI imagery of the problem and the product category, not your real interface or packaging.</li>
+<li><strong>It does not train a persistent avatar.</strong> Each video starts from one image; reuse a gallery actor to keep the same face across a series.</li>
+</ul>
+
+<h2>Common questions</h2><dl class="faq"><dt>How much does an AI UGC video cost?</dt><dd>About $0.65 a video in Low Cost mode and about $2 in Premium (the in-app estimate shows up to $2.50 for Premium), paid to fal.ai and ElevenLabs on your own keys. On OpenShorts Cloud the script and orchestration come out of your plan's minutes (the free plan included); plans run from $0 to $59/month. Self-hosted, OpenShorts itself is free under MIT and you also bring a Gemini key.</dd><dt>Is there a free AI UGC video generator?</dt><dd>Not in the sense of free videos. On OpenShorts Cloud the research and the scripts run on the free plan, from its minutes, so you can get UGC scripts for nothing; the video itself (actor, lip-sync, voice, b-roll) is always billed by fal.ai and ElevenLabs on your own keys, about $0.65 a video in Low Cost mode. Paid Cloud plans start at $12/month; self-hosted, OpenShorts is free under MIT and you pay only those providers and your own Gemini key.</dd><dt>Do I need my own API keys?</dt><dd>Yes, for the video. Generation always uses your fal.ai key (actor image, talking-head video, lip-sync, b-roll) and your ElevenLabs key (voice), on Cloud and self-hosted alike, and those providers bill you directly. On Cloud the Gemini part (research and scripts) and posting run on the managed keys; self-hosted, you supply a Gemini key too.</dd><dt>What do I need to give it?</dt><dd>Either the product's website URL or a written description of up to 10,000 characters, or both (the description then adds context). With a URL, the page and up to 3 subpages are read and the product is researched on the web before the scripts are written.</dd><dt>How long are the videos?</dt><dd>About 20 to 25 seconds, by design. Every script follows a fixed five-part structure (hook, problem, solution, demo, call to action), which is the length and shape of a typical short-form product ad.</dd><dt>What format is the video?</dt><dd>A vertical 9:16 MP4 at 1080x1920, H.264 video with AAC audio, captions burned in. It fits TikTok, Instagram Reels and YouTube Shorts without any reframing.</dd><dt>Can I use my own face or a real person as the actor?</dt><dd>Yes: upload a photo and it is animated and lip-synced to the voiceover. Only use a photo of yourself or of someone who has agreed to appear in your ads; animating a real person without consent can break the law and the platforms' rules.</dd><dt>Which languages are supported?</dt><dd>English and Spanish. Scripts are written natively in the chosen language (casual US English, or Spanish), and the voice comes from ElevenLabs' multilingual model, so it is not a translation of an English script.</dd><dt>What is the difference between Low Cost and Premium?</dt><dd>Low Cost animates the actor image with MiniMax Hailuo 2.3 Fast and then lip-syncs it with VEED Lipsync, for about $0.65 a video. Premium generates the talking head with Kling Avatar v2 from the image and the audio in one step, for about $2, with more natural movement. Both use the same script, voice, b-roll and captions.</dd><dt>Is it an AI avatar video generator?</dt><dd>In the sense that it makes talking-head videos of an AI-generated person, yes. It is built for one job, short vertical product ads, rather than long presenter videos or training content, and it does not train a persistent avatar of you: each video is generated from a single image.</dd><dt>Can I post the videos straight to social media?</dt><dd>Yes, to TikTok, Instagram, YouTube, Facebook, LinkedIn, Threads and Bluesky, now or scheduled, from the result screen. TikTok receives it as a draft you finish in the TikTok app, where you can add a trending sound. Each script also comes with a suggested caption.</dd><dt>Do I have to label it as AI?</dt><dd>Rules differ by platform and by country, and they change. TikTok, YouTube and Instagram all have their own labels for realistic AI-generated content, and advertising rules generally forbid presenting an actor as a real customer. Check the current rules of the platform you post on; OpenShorts does not add a label for you.</dd></dl>
+
+<h2>Sources</h2><ul class="sources"><li>Pipeline, models and per-step estimates: <code>saasshorts.py</code> and <code>dashboard/src/components/SaaShortsTab.jsx</code>; limits in <code>cloud/config.py</code>. Source: <a href="https://github.com/mutonby/openshorts" rel="noopener">github.com/mutonby/openshorts</a>.</li><li>Provider prices are the estimates the app shows, 29 October 2026; fal.ai and ElevenLabs set the final price on their own pricing pages.</li><li>SendShort plans: our comparison data, checked 5 October 2026. See <a href="/alternatives/sendshort">SendShort compared</a>.</li><li>OpenShorts plan prices and minutes: the <a href="/pricing">pricing table</a>.</li></ul>
+
+<h2>Related tools</h2><div class="cluster"><a href="/alternatives/arcads"><strong>A pay-per-video alternative to Arcads for AI UGC ads</strong><span>An open source alternative to Arcads: product URL in, 20-25 s UGC ad with a lip-synced AI actor out, about $0.65 a video on your own keys.</span></a><a href="/platforms/tiktok"><strong>TikTok clip maker: turn long videos into TikToks</strong><span>Long video to TikToks, and why they land in TikTok as drafts.</span></a><a href="/platforms/instagram-reels"><strong>AI reels maker: turn long videos into Instagram and Facebook Reels</strong><span>Reels posted straight to Instagram, Facebook Reels as files.</span></a></div>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div>
+      <p class="col-title">Platforms</p>
+      <ul><li><a href="/platforms">All platforms</a></li><li><a href="/platforms/youtube">YouTube clip maker</a></li><li><a href="/platforms/youtube-shorts">YouTube Shorts maker</a></li><li><a href="/platforms/tiktok">TikTok clip maker</a></li><li><a href="/platforms/instagram-reels">AI reel generator</a></li><li><a href="/platforms/twitch">Twitch clip maker</a></li><li><a href="/platforms/kick">Kick clip maker</a></li><li><a href="/youtube-to-shorts-converter">YouTube to Shorts converter</a></li></ul>
+    </div>
+    <div>
+      <p class="col-title">Use cases</p>
+      <ul><li><a href="/use-cases">All use cases</a></li><li><a href="/podcast-to-shorts">Podcast to Shorts</a></li><li><a href="/use-cases/sermons">Sermon clip maker</a></li><li><a href="/gta-5-clips">GTA 5 clips</a></li><li><a href="/gta-6-clips">GTA 6 clips</a></li><li><a href="/wow-forever-clips">WoW Forever clips</a></li><li><a href="/auto-reframe">Auto reframe</a></li><li><a href="/youtube-automation">YouTube automation</a></li><li><a href="/ai-ugc-video-generator">AI UGC video generator</a></li></ul>
+    </div>
+    <div>
+      <p class="col-title">Compare</p>
+      <ul><li><a href="/alternatives">Alternatives compared</a></li><li><a href="/alternatives/opus-clip">Opus Clip alternative</a></li><li><a href="/alternatives/klap">Klap alternative</a></li><li><a href="/alternatives/vizard">Vizard alternative</a></li><li><a href="/alternatives/submagic">Submagic alternative</a></li><li><a href="/opus-clip-pricing">Opus Clip pricing</a></li><li><a href="/free-ai-clipping-tools-compared">Free AI clipping tools compared</a></li><li><a href="/free-ai-clip-generator">Free AI clip generator</a></li><li><a href="/alternativas">Alternativas (ES)</a></li></ul>
+    </div>
+    <div>
+      <p class="col-title">Free tools</p>
+      <ul><li><a href="/tools">All free tools</a></li><li><a href="/youtube-transcript-generator">YouTube transcript generator</a></li><li><a href="/tools/tiktok-transcript-generator">TikTok transcript generator</a></li><li><a href="/youtube-tag-generator">YouTube tag and title generator</a></li><li><a href="/video-aspect-ratio-converter">Video to 9:16 converter</a></li><li><a href="/tools/ai-thumbnail-maker">AI thumbnail maker</a></li></ul>
+    </div>
+    <div>
+      <p class="col-title">Guides</p>
+      <ul><li><a href="/how-to">All guides</a></li><li><a href="/how-to/clip-a-youtube-video">How to clip a YouTube video</a></li><li><a href="/how-to/make-youtube-shorts">How to make YouTube Shorts</a></li><li><a href="/how-to/youtube-shorts-aspect-ratio">YouTube Shorts aspect ratio</a></li><li><a href="/how-to/instagram-reel-dimensions">Instagram Reel dimensions</a></li><li><a href="/how-to/make-a-reel-on-facebook">How to make a Reel on Facebook</a></li><li><a href="/how-to/best-time-to-post-youtube-shorts">Best time to post YouTube Shorts</a></li><li><a href="/how-openshorts-works">How it works</a></li><li><a href="/self-hosted-ai-clip-maker">Self-hosted AI clip maker</a></li><li><a href="/mcp">MCP server and API</a></li><li><a href="/automate-shorts-api">Automate shorts with the API</a></li><li><a href="/n8n-youtube-shorts-automation">n8n YouTube Shorts automation</a></li></ul>
+    </div>
+  </div>
+  <p class="more"><span class="col-title">OpenShorts:</span> <a href="https://www.openshorts.app/">OpenShorts</a> <a href="/pricing">Pricing</a> <a href="/open-source-ai-video-generator">Open source AI video generator</a> <a href="/blog">Blog</a> <a href="https://github.com/mutonby/openshorts" rel="noopener">Source on GitHub</a></p>
+  <p class="more"><span class="col-title">More comparisons:</span> <a href="/opus-ai">Opus AI</a> <a href="/vizard-ai">Vizard AI</a> <a href="/alternatives/vidyo-ai">Vidyo.ai (Quso)</a> <a href="/alternatives/2short">2short AI</a> <a href="/alternatives/sendshort">SendShort</a> <a href="/alternatives/choppity">Choppity</a> <a href="/alternatives/getmunch">Munch</a> <a href="/opusclip-vs-vizard">OpusClip vs Vizard</a> <a href="/alternatives/arcads">Arcads alternative</a></p>
+  <p>OpenShorts self-hosted is free and open source under MIT. OpenShorts Cloud
+  is the hosted service: your first video free up to 30 minutes, then 20 free
+  minutes a month, paid plans from $12/month.
+  Last updated 2026-10-05.</p>
+</div></footer>
+
+</body>
+</html>
